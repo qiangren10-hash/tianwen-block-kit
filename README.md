@@ -1,0 +1,94 @@
+# tianwen-block-kit
+
+让 AI 接入天问Block 图形化编程的通用工具包。一套知识库，三个平台版本，一个通用 MCP Server。
+
+天问Block 是好好搭搭（twen51）出品的单片机图形化编程 IDE，支持 STC 全系列 51、32 位 ARM、RISC-V（ASRPRO 语音、ESP32C3、CH32V003 等）。本工具包把"查官方资料 + 生成图形工程 + 扩展生态"的能力封装好，让 Claude / WorkBuddy / 豆包 / Trae / DeepSeek Harness 等都能接入。
+
+## 核心能力
+
+1. 查官方资料：封装天问官方两个 MCP 服务的 16 个工具（范例代码、芯片手册、Arduino 库、STC 手册/论坛），无需登录。
+2. 生成图形工程：天问 `.hd` 工程是纯文本 Blockly XML，可直接读写生成——用户在软件里打开即为图形编程模式。
+3. 多平台适配：同一套知识库，提供 MCP Server / SKILL.md / 智能体提示词 / 项目规则四种形态。
+
+## 仓库结构
+
+```
+tianwen-block-kit/
+├── knowledge-base/          # 共享知识库（9 篇 + 索引）
+│   ├── README.md
+│   ├── 01-overview.md       生态概览
+│   ├── 02-boards-and-chips.md  芯片标识对照
+│   ├── 03-mcp-tools-reference.md  16 个官方 MCP 工具
+│   ├── 04-hd-project-format.md  .hd 图形工程格式（核心）
+│   ├── 05-block-types-asrpro.md  ASRPRO 块类型速查
+│   ├── 06-dev-workflow.md    开发工作流
+│   ├── 07-extension-library.md  扩展库制作
+│   ├── 08-tianwen-skill-spec.md 元智技能规范
+│   └── 09-faq.md             FAQ
+├── universal/               # 通用版：任何 MCP 客户端
+│   ├── server.py           标准 MCP Server（stdio，19 个工具）
+│   ├── cli.py              零依赖命令行工具
+│   ├── tianwen_mcp_client.py  底层 MCP 客户端
+│   ├── hd_tool.py           .hd 工程处理
+│   ├── requirements.txt
+│   └── README.md
+├── deepseek-harness/        # DeepSeek Harness 版
+│   ├── README.md
+│   └── skills/tianwen-block/SKILL.md
+└── workbuddy-doubao/        # WorkBuddy + 豆包版
+    ├── README.md
+    ├── doubao-agent-prompt.md   豆包智能体人设 + 知识库清单
+    ├── .trae/rules/project_rules.md  Trae 项目规则
+    └── skills/tianwen-block/    WorkBuddy 技能
+        ├── SKILL.md
+        ├── references/
+        └── scripts/
+```
+
+## 快速开始
+
+### 通用 MCP Server（推荐）
+
+```bash
+cd universal
+pip install -r requirements.txt
+```
+
+客户端配置（command 用你的 python 路径）：
+```json
+{
+  "mcpServers": {
+    "tianwen": {
+      "command": "python",
+      "args": ["/绝对路径/universal/server.py"]
+    }
+  }
+}
+```
+
+### 零依赖 CLI
+
+```bash
+python universal/cli.py tools
+python universal/cli.py example-search LED stc8
+python universal/cli.py example-get stc8 "3-2.语音控制板载LED"
+python universal/cli.py hd-validate D:/your_project.hd
+```
+
+### 各平台安装
+
+- WorkBuddy：复制 `workbuddy-doubao/skills/tianwen-block/` 到 `~/.workbuddy/skills/`，详见 [workbuddy-doubao/README.md](workbuddy-doubao/README.md)
+- 豆包：按 [doubao-agent-prompt.md](workbuddy-doubao/doubao-agent-prompt.md) 创建智能体并上传知识库
+- Trae：复制 `.trae/rules/project_rules.md` 到项目规则目录
+- DeepSeek Harness：按 [deepseek-harness/README.md](deepseek-harness/README.md) 安装技能
+
+## 重要说明
+
+- 天问Block 无对外控制 API，AI 无法远程操控 IDE 或烧录硬件，只能产出规范文件由用户在软件内导入/编译。
+- 官方 MCP 服务地址：`http://zs.haohaodada.com/project/MTOKEN/mcp`、`https://help.stcaimcu.com/mcp`，无需登录。
+- 芯片标识用硬件英文标识（stc8 而非 stc8h）。
+- 所有资料来自实测验证，详见知识库。
+
+## License
+
+MIT

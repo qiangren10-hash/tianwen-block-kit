@@ -1,0 +1,97 @@
+---
+name: tianwen-block
+description: 天问Block（好好搭搭 twen51 出品的单片机图形化编程软件）开发接入技能。当用户要用天问Block做图形化编程、给 STC8/STC15/STC12/STC32G/ASRPRO/ESP32C3/CH32V003 等开发板写程序、查询天问范例代码或芯片手册、制作天问自定义图形扩展库或天问元智 AI 技能时，应使用本技能。涵盖官方 MCP 工具调用方法、天问工程目录与编译烧录流程、图形块→代码生成机制、扩展库 XML 规范、SKILL.md 技能规范。
+agent_created: true
+---
+
+# 天问Block 图形编程接入
+
+## 概述
+
+天问Block 是好好搭搭（twen51 / haohaodada）出品的单片机图形化编程 IDE，支持 STC 全系列 51 单片机、32 位 ARM、RISC-V 内核（ASRPRO 语音芯片、ESP32C3、CH32V003 等），通过拖拽图形积木块自动生成 C/C++ 代码，一键编译下载。本技能让 WorkBuddy 具备接入天问生态、产出符合天问规范的程序与扩展资源的能力。
+
+## 环境事实（用户本机）
+
+- 安装目录：`C:\twenblock`，版本 0.2.12，主程序 `twenblock.exe`
+- 当前主板：`asrpro`（语音芯片），下载方式串口，模式 `block`（图形），配置见 `C:\twenblock\board_config.json`
+- 已装主板目录：`asrpro, c51, stc12, stc15, stc8(在twen下), stc32g, stc32g144k, tw32f003, esp32c3, apm32f103, ch32v003, ch32v103, vision`
+- 每个主板目录结构：`lib/`（驱动库）、`memory/`、`modules/`（元智技能）、`myLib/`（自定义扩展库）、`out/`（编译产物 hex/bin/map）、`tools/`、`main.c`、`Makefile`、`build.bat`（编译）、`flash.bat`（烧录）、`rebuild.bat`
+- 官方资料库：https://www.yuque.com/twen51 ；AI 编程助手指南：https://www.yuque.com/twen51/ai
+
+## 接入天问的官方 MCP 工具
+
+天问官方提供两个 MCP 服务，已在 `~/.workbuddy/mcp.json` 配置为 `tianwen-mtoken` 与 `stc-manual`。若会话中工具可用（通常名为 `mcp__tianwen-mtoken__*` 与 `mcp__stc-manual__*`），优先用它们获取权威资料；若不可用，按"无 MCP 时的降级方案"处理。
+
+### tianwen-mtoken（10 个工具）
+- `example_list(chip)`：列出某芯片全部范例代码。**写程序前先调用**。
+- `example_search(query, chip, limit)`：按功能关键词搜范例名（LED、串口、PWM、定时器…）。
+- `example_get(chip, file)`：取某范例完整代码，作为实现标准参考。
+- `manual_list_sections(chip)`：列芯片数据手册章节。
+- `manual_get_section(chip, section)`：取某章节全文（section 传 `full` 取全部）。
+- `manual_search_content(query, chip, limit)`：手册全文子串搜索（对中文友好，多词空格分隔需同时命中）。
+- `arduino_search_libraries(query, count)` / `arduino_list_files(owner, repo, path)` / `arduino_get_file(owner, repo, path)` / `arduino_search_code(owner, repo, keyword, count)`：查 Arduino 生态扩展库源码，用于移植第三方传感器驱动。
+
+### stc-manual（6 个工具，STC 官方数据手册）
+- `list_files()`：列出所有可用 STC 手册文件。
+- `list_chapters(filename, chapter?)`：列章节目录。
+- `query_section(filename, title)`：按标题取正文。
+- `search_keyword(filename, chapter, keyword)`：章内子标题定位。
+- `search_forum(keywords, maxResults)` / `read_forum_post(tid, page)`：搜读 STC 官方论坛。
+
+### 芯片标识 chip（大小写不敏感，但必须严格用英文标识）
+支持：`apm32f103, asrpro, c51, ch32v003, ch32v103, esp32c3, PriStBoard, stc12, stc15, stc32g, stc32g144k, stc8, tw32f003, vision, wulink_python`。
+注意坑点：`stc8h` / `STC8H` 无效，正确是 `stc8`；`ch32v003` 有效。参数必须用硬件英文标识，不能用中文名或开发板商品名。
+
+### 无 MCP 时的降级方案
+MCP 需用户在连接器页信任后才会激活。若工具不可用，可直接用 Python 走 SSE/streamable-http 调用同样服务。可运行的参考实现见 `scripts/tianwen_mcp_client.py`（含 SSE 握手与 streamable-http 两种客户端）。
+
+## 标准开发工作流
+
+接到天问编程需求（如"用 ASRPRO 语音控制 LED""STC8H 点亮 LED""ESP32C3 读 DHT11"）时按此顺序：
+
+1. 确认芯片/主板：用户没说就用 `board_config.json` 的当前主板；跨芯片代码不通用，需切换主板重写。
+2. 查范例：`example_search` 找功能范例 → `example_get` 取完整代码。这是保证编译通过的关键，禁止凭空写寄存器配置。
+2. 查手册：涉及寄存器、时序、引脚复用时，用 `manual_search_content` 或 `manual_get_section`（或 stc-manual 工具）确认寄存器名、位定义、地址。
+3. 查外设库：需要第三方模块（OLED、DHT11、舵机等）时用 `arduino_search_libraries` → `arduino_list_files` → `arduino_get_file` / `arduino_search_code`。
+4. 产出代码：写到对应主板工作区，如 `C:\twenblock\<chip>\main.c`，遵循天问库函数与引脚定义。
+5. 编译烧录：天问侧由 `build.bat` 编译、`flash.bat` 烧录；asrpro 类语音芯片需先"生成模型"再手动下载。WorkBuddy 只生成源码文件，实际编译下载在软件内完成或提示用户用软件一键操作。
+6. 交付：把最终程序直接写回 `C:\twenblock\<chip>` 对应工程文件；成品若给用户留存，放 D 盘并把路径发给用户。
+
+## 核心能力 A：直接生成 / 修改 .hd 图形工程（图形编程模式）
+
+天问"图形编程"工程保存为 `.hd` 文件，本质是标准 Blockly XML 纯文本，可读可写——因此可以直接产出图形块工程，用户在天问Block里"打开项目"加载后就是图形编程模式。这是本技能最重要的能力，优先于输出 C 代码。
+
+- 格式规范、块类型字段表、连接结构、元数据说明见 `references/hd-project-format.md`，动手前先读。
+- 生成新工程 / 修改现有 .hd：用 `scripts/hd_tool.py`（list-blocks 列出块、validate 校验、也可作为拼装模板）。
+- 不确定某功能的块 type/字段时：① 读 `references/hd-project-format.md` 的 ASRPRO 块表；② 对照本机真实样本（`D:\课程教学\天问程序\*.hd`、`D:\舵机测试.hd` 等）；③ 不要臆造块类型。
+- 生成的 .hd 放 D 盘，把路径发给用户；.hd 只含图形块，编译产物在主板 `out/` 目录，实际编译下载在软件内完成。
+- 用户说"图形编程/积木块/拖拽/.hd 工程"时走这条；说"字符编程/直接写 C/代码模式"时才走纯代码流程。
+
+## 重要规则
+
+- 芯片标识必须精确匹配英文标识（小写），如 `stc8`、`asrpro`、`esp32c3`、`ch32v003`；写错芯片名工具会返回支持列表。
+- 不同芯片寄存器/API/引脚不同，代码不可跨芯片照搬。
+- ASRPRO 语音配置里的伪注释（如 `//{speak:...}`、`//{playid:...}`、`//{ID:...}`）是编译配置，不能删。
+- 引脚冲突、RAM 限制、分辨率边界等硬件约束必须先确认再写代码。
+- 需求不明确时先追问引脚、传感器型号等关键点，不要臆造引脚。
+- 天问Block 软件本身无对外控制 API，外部 AI 只能通过"产出规范的程序/扩展库/技能文件让用户导入软件"协作，不能远程操控 IDE 界面或一键烧录硬件。
+
+## 制作天问自定义图形扩展库
+
+图形块本质是 Blockly XML；扩展库由「图形块 XML 定义 + 代码生成模板 + .h 驱动库」组成。流程：天问Block 左下角"添加扩展"→"新建库"→配置模块的输入参数（假输入/值输入/语句输入）与代码生成位置→"XML文件编辑"里点"导入编辑区代码"→"生成库"导出。驱动 .h 放 `C:\twenblock\twen\myLib`，用 `#include "myLib/xxx.h"` 引用。扩展库通过"添加扩展→用户库→本地导入"测试。要点：XML 决定图形块在菜单里的显示样式；"输入参数"和"在哪里生成什么代码"是核心；库配置会在重开窗口时丢失，需定期重新点"生成库"导出备份。
+
+## 制作天问元智 AI 技能（SKILL.md）
+
+天问Block AI 版内置"天问元智"助手，支持在 `C:\twenblock\twen\modules\<主板>\` 下放自定义 SKILL.md 技能供 AI 调用（如 stc8h、asrpro 目录）。规范详见 `references/tianwen-skill-spec.md`：技能名用小写+连字符（如 `stc8h-oled`）、单一职责、含元数据 name/description、重要规则、快速入门、完整示例、API 参考。驱动库放 myLib，技能文档放 modules，避免头文件路径错误。
+
+## 无 MCP 时的降级方案
+
+若 MCP 工具未连接：① 优先读本机 `C:\twenblock\<主板>\` 下 `lib/`、实际范例文件和 `main.c` 作为参考；② 查本地知识文档 `references/` 与官方语雀；③ 明确告知用户哪些能力受限，不臆造芯片 API 或寄存器定义。
+
+## 资源
+
+- `references/hd-project-format.md`：.hd 图形工程 XML 格式、块类型字段表、生成/修改方法（图形编程核心参考）。
+- `references/tianwen-skill-spec.md`：天问元智 SKILL.md 技能的完整制作规范（来自官方 Models 技能制作指南）。
+- `scripts/hd_tool.py`：.hd 工程辅助（list 列块 / validate 校验 / set-field 改字段）。
+- `scripts/tianwen_mcp_client.py`：官方 MCP 降级客户端（无连接器时仍能查范例/手册）。
+- 官方 MCP 配置源：`C:\twenblock\mcp.json`、`C:\twenblock\twen\mcp.json`。

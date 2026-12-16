@@ -1,0 +1,68 @@
+---
+name: tianwen-block
+description: 天问Block（好好搭搭 twen51 出品的单片机图形化编程软件）开发接入技能。当需要给 STC8/STC15/STC12/STC32G/ASRPRO/ESP32C3/CH32V003 等开发板做图形化编程、查询天问官方范例或芯片手册、生成或修改 .hd 图形工程、制作天问自定义图形库或元智技能时，应使用本技能。提供官方 MCP 工具调用方法、.hd 工程生成能力、开发工作流与知识库索引。
+---
+
+# 天问Block 图形编程接入
+
+## 概述
+
+天问Block 是好好搭搭出品的单片机图形化 IDE，通过拖拽积木块自动生成 C 代码。本技能让 Agent 具备接入天问生态的能力：查官方范例/手册、生成 .hd 图形工程、制作扩展库与技能。
+
+## 知识库
+
+详细资料在仓库 `knowledge-base/`，按需读取对应文档，不要凭记忆臆造块类型或 API：
+
+- `01-overview.md` 生态概览
+- `02-boards-and-chips.md` 芯片标识对照
+- `03-mcp-tools-reference.md` 16 个官方 MCP 工具参数
+- `04-hd-project-format.md` .hd 图形工程格式（核心）
+- `05-block-types-asrpro.md` ASRPRO 块类型速查
+- `06-dev-workflow.md` 开发工作流
+- `07-extension-library.md` 扩展库制作
+- `08-tianwen-skill-spec.md` 元智技能规范
+- `09-faq.md` FAQ
+
+## 接入能力
+
+### 1. 查官方资料（MCP）
+
+若会话中有 `tianwen-mtoken` / `stc-manual` MCP 工具，直接用；否则用 `universal/tianwen_mcp_client.py` 脚本降级：
+
+```bash
+python universal/cli.py example-search LED stc8
+python universal/cli.py example-get stc8 "3-2.语音控制板载LED"
+python universal/cli.py manual-search "PWM 分频" stc8
+python universal/cli.py stc-files
+```
+
+写程序前先查范例，这是编译通过率的最高保障。chip 必须用硬件英文标识（stc8 而非 stc8h），见知识库 02。
+
+### 2. 生成 / 修改 .hd 图形工程（核心）
+
+天问图形工程 `.hd` = 纯文本 Blockly XML，可直接生成。用户在软件里"打开项目"加载即为图形编程模式。
+
+- 格式规范见 `knowledge-base/04-hd-project-format.md`，动手前必读。
+- 用 `universal/hd_tool.py` 处理：list 列块 / validate 校验 / set-field 改字段。
+- 不确定块 type/字段时对照 `05-block-types-asrpro.md` + 真实样本，不要臆造。
+- 生成文件放用户 D 盘，把路径告诉用户。
+
+### 3. 制作扩展库与元智技能
+
+- 图形扩展库 XML + 代码模板：见 `07-extension-library.md`。
+- 天问元智 SKILL.md 技能（放 `C:\twenblock\twen\modules\<主板>\`）：见 `08-tianwen-skill-spec.md`。
+
+## 工作流
+
+1. 确认芯片（未指定用当前配置 `C:\twenblock\board_config.json`）。
+2. `example_search` → `example_get` 取标准范例。
+3. 涉及底层查 `manual_*` 或 `stc_*`。
+4. 外接模块查 `arduino_*`。
+5. 产出 .hd 工程或 C 源码（放 D 盘）。
+6. 告知用户在软件内编译/烧录——Agent 无法远程烧录硬件。
+
+## 边界
+
+- 天问Block 无对外控制 API，不可远程操控 IDE 或烧录。
+- 语音配置伪注释（如 `//{speak:...}`）看似注释实为配置，不可删。
+- 字符模式切图形模式前须保存，否则代码丢失。

@@ -1,0 +1,27 @@
+# 天问Block AI 编程知识库
+
+本知识库是 tianwen-block-kit 的共享核心，收录天问Block图形化编程的权威资料，供 MCP Server、DeepSeek Harness、WorkBuddy、豆包等各平台版本共同引用。
+
+所有内容均来自实测验证：官方 MCP 服务握手探测、真实 .hd 工程文件解析、官方语雀文档（https://www.yuque.com/twen51/ai）。
+
+## 文档索引
+
+| 编号 | 文档 | 内容 |
+| --- | --- | --- |
+| 01 | [天问Block生态概览](01-overview.md) | 软件、IDE、支持芯片、编程模式、官方资源 |
+| 02 | [主板与芯片对照](02-boards-and-chips.md) | 15 种芯片标识、能力、选型 |
+| 03 | [官方MCP工具参考](03-mcp-tools-reference.md) | 两个官方 MCP 共 16 个工具的完整参数与用法 |
+| 04 | [.hd 图形工程格式](04-hd-project-format.md) | Blockly XML 结构、块类型字段表、生成/修改方法 |
+| 05 | [ASRPRO 块类型速查](05-block-types-asrpro.md) | 语音开发常用块、字段、典型模式 |
+| 06 | [开发工作流](06-dev-workflow.md) | 范例优先原则、编译烧录、调试流程 |
+| 07 | [自定义扩展库制作](07-extension-library.md) | 图形块扩展库 XML + 代码模板 |
+| 08 | [元智SKILL技能规范](08-tianwen-skill-spec.md) | 天问元智 AI 自定义技能制作规范 |
+| 09 | [常见问题 FAQ](09-faq.md) | 环境、格式、工具调用排错 |
+
+## 快速结论
+
+- 天问Block 是好好搭搭（twen51）出品的单片机图形化 IDE，支持 STC 全系列 51、32 位 ARM、RISC-V。
+- 图形工程 `.hd` 文件 = 纯文本 Blockly XML，可直接读写生成——这是 AI 产出资深图形工程的关键。
+- 字符工程 = C/C++ 源码；两者同一工程联动。
+- 官方提供两个 MCP 服务（范例/手册/库 + STC 手册/论坛），无需登录即可查询。
+- AI 无法远程操控天问 IDE 界面或烧录硬件，只能通过"产出规范文件让用户导入"协作。
