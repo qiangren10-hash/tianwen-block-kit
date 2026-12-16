@@ -93,10 +93,12 @@ MCP 需用户在连接器页信任后才会激活。若工具不可用，可直�
 - `references/hd-project-format.md`：.hd 图形工程 XML 格式、块类型字段表、生成/修改方法（图形编程核心参考）。
 - `references/10-blocks-reference.md`：**全部自带图形块的官方注释手册**（2871 个块，从软件块定义源码提取，含 type/显示文字/官方 tooltip/参数）。确认块 type、参数、官方说明时必查，不要臆造。
 - `references/11-annotated-examples.md`：带逐行中文注释的官方示范代码，理解代码↔图形块↔配置对应关系。
+- `references/12-code-to-blocks.md`：字符编程→图形编程逆向转换（c2hd.py）的原理、可逆边界、用法。用户要"字符转图形/代码变积木"时读这篇。
 - `references/_blocks_raw.json`：机器可读的块定义数据（block_lookup 的数据源）。
 - `references/tianwen-skill-spec.md`：天问元智 SKILL.md 技能的完整制作规范（来自官方 Models 技能制作指南）。
 - `scripts/hd_tool.py`：.hd 工程辅助（list 列块 / validate 校验 / set-field 改字段）。
 - `scripts/block_lookup.py`：图形块注释查询（search 关键词 / get 块详情，覆盖 2871 块）。
+- `scripts/c2hd.py`：字符编程→图形编程逆向转换器（C 代码反推 .hd 图形工程，ASRPRO 高保真）。
 - `scripts/find_mcp.py`：内置 MCP 接口发现器（自动找本机天问 mcp.json）。
 - `scripts/tianwen_mcp_client.py`：官方 MCP 降级客户端（无连接器时仍能查范例/手册）。
 - 官方 MCP 配置源：`C:\twenblock\mcp.json`、`C:\twenblock\twen\mcp.json`。

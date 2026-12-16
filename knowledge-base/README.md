@@ -20,6 +20,8 @@
 | 10 | [自带图形块完整注释](10-blocks-reference.md) | 2871 个内置块的 type/显示文字/官方 tooltip/参数（从软件源码提取） |
 | 11 | [带注释示范代码库](11-annotated-examples.md) | 官方范例 + 逐行中文讲解，帮 AI 理解代码↔图形块↔配置 |
 
+| 12 | [字符转图形逆向转换](12-code-to-blocks.md) | C 代码反推 .hd 图形工程的原理、可逆边界、用法（c2hd.py） |
+
 机器可读数据：`_blocks_raw.json`（全部块定义的 JSON，供 `universal/block_lookup.py` 查询）。
 
 ## 快速结论

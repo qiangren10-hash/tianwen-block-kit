@@ -27,6 +27,8 @@ description: 天问Block（好好搭搭 twen51 出品的单片机图形化编程
 
 块查询：`python universal/block_lookup.py search <关键词> [主板]` / `get <主板> <type>`，从 2871 个块里快速检索，数据源 `knowledge-base/_blocks_raw.json`。
 
+字符转图形：`python universal/c2hd.py <代码.cpp> <输出.hd>`，把 C 代码反推回 .hd 图形工程（ASRPRO 高保真）。原理、可逆边界见 `12-code-to-blocks.md`。用户要"代码变积木/字符转图形"时用。
+
 ## 接入能力
 
 ### 1. 查官方资料（MCP）
