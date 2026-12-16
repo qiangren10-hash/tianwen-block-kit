@@ -1,0 +1,19 @@
+{
+    "name": "haodaMIDI",
+    "version": "0.0.2",
+    "description": "haodaMIDI音乐模块",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "README.md",
+        "main.ts",
+        "_locales/zh/haodaMIDI-strings.json"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "public": true,
+    "preferredEditor": "tsprj"
+}

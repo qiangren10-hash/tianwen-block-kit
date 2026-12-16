@@ -48,7 +48,11 @@ tianwen-block-kit/
 ├── universal/              ← 工具脚本：block_lookup / hd_tool / c2hd / hd_understand / intent_trace
 ├── tools/                  ← attachments_v5 出厂资料（40MB 手册已转 28 篇，PDF 不入 git）
 │   └── official-hd/ official-repos/ ← 大文件归档（gitignore，不入 git）
-└── deepseek-harness/  workbuddy-doubao/  ← 平台适配层
+├── packs/                  ← ★ 分发出口：三平台包 + 更新检查 + 国内镜像（唯一对外出口）
+│   ├── workbuddy-plugin/ deepseek-harness/ doubao/ generic/
+│   └── update/version.json + check-update.py
+├── deepseek-harness/  workbuddy-doubao/  ← 平台适配源（已收敛进 packs/，此两层保留历史）
+└── plugin/                 ← 插件清单源（正式版以 packs/workbuddy-plugin/ 为准）
 ```
 
 ## 用户工作习惯（三平台分工）

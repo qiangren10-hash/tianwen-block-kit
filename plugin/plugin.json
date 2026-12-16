@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tianwen-block-master",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "天问Block（好好搭搭 twen51）图形化编程全能助手：读懂/生成/校验 .hd 工程，覆盖 ASRPRO/STC/CH32/APM32 等 12 种板型 3042 个图形块，内置官方范例与手册 MCP。",
   "author": {
     "name": "qiangren10-hash"

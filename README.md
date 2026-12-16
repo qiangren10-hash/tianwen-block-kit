@@ -53,6 +53,13 @@ tianwen-block-kit/
         ├── SKILL.md
         ├── references/
         └── scripts/
+└── packs/                   # ★ 分发出口（1.1.0 起）：三平台自包含包 + 更新检查
+    ├── README.md            # 选哪个包、怎么下载（国内镜像）、怎么查更新
+    ├── workbuddy-plugin/    # WorkBuddy 完整插件（知识库全内嵌）
+    ├── deepseek-harness/    # dsh 技能包（自包含）
+    ├── doubao/              # 豆包智能体提示词 ×3 + 知识库上传文件 44 个
+    ├── generic/             # 通用全量包（知识库+块速查+语料库）
+    └── update/              # version.json（远端真源）+ check-update.py（镜像降级检查）
 ```
 
 ## 快速开始
@@ -85,12 +92,14 @@ python universal/cli.py example-get stc8 "3-2.语音控制板载LED"
 python universal/cli.py hd-validate D:/your_project.hd
 ```
 
-### 各平台安装
+### 各平台安装（1.1.0 起统一走 packs/，自包含包）
 
-- WorkBuddy：复制 `workbuddy-doubao/skills/tianwen-block/` 到 `~/.workbuddy/skills/`，详见 [workbuddy-doubao/README.md](workbuddy-doubao/README.md)
-- 豆包：按 [doubao-agent-prompt.md](workbuddy-doubao/doubao-agent-prompt.md) 创建智能体并上传知识库
+- WorkBuddy：复制 `packs/workbuddy-plugin/tianwen-block-master/` 到本地市场目录，详见 [packs/workbuddy-plugin/安装说明.md](packs/workbuddy-plugin/安装说明.md)
+- 豆包：按 [packs/doubao/README.md](packs/doubao/README.md) 建智能体并上传知识库（提示词×3 + 44 个 md）
 - Trae：复制 `.trae/rules/project_rules.md` 到项目规则目录
-- DeepSeek Harness：按 [deepseek-harness/README.md](deepseek-harness/README.md) 安装技能
+- DeepSeek Harness：按 [packs/deepseek-harness/README.md](packs/deepseek-harness/README.md) 安装技能
+- 其他 AI：直接用 [packs/generic/](packs/generic/README.md) 全量包
+- 更新检查：`python packs/update/check-update.py`（走国内镜像降级链）
 
 ## 重要说明
 

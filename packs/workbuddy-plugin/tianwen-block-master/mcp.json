@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "tianwen-mtoken": {
+      "type": "sse",
+      "url": "https://zs.haohaodada.com/project/MTOKEN/mcp"
+    },
+    "stc-manual": {
+      "type": "streamable-http",
+      "url": "https://help.stcaimcu.com/mcp"
+    }
+  }
+}

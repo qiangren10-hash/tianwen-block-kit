@@ -1,0 +1,26 @@
+{
+  "name": "tianwen-block-kit",
+  "version": "1.1.0",
+  "date": "2026-12-16",
+  "branch": "main",
+  "notes": [
+    "1.1.0: 三平台分发包正式化（WorkBuddy插件 / DeepSeek Harness / 豆包智能体）+ 通用全量包",
+    "新增 check-update.py 更新检查脚本，下载源改为国内镜像（gh-proxy.com / jsDelivr / ghfast.top 降级链）",
+    "知识库 29 篇 + 15 板型块速查（3042 块）+ 156 语料工程 + 10 黄金范本"
+  ],
+  "download": {
+    "repo": "qiangren10-hash/tianwen-block-kit",
+    "zip_mirrors": [
+      "https://gh-proxy.com/https://github.com/qiangren10-hash/tianwen-block-kit/archive/refs/heads/main.zip",
+      "https://ghfast.top/https://github.com/qiangren10-hash/tianwen-block-kit/archive/refs/heads/main.zip",
+      "https://ghproxy.net/https://github.com/qiangren10-hash/tianwen-block-kit/archive/refs/heads/main.zip"
+    ],
+    "zip_direct": "https://github.com/qiangren10-hash/tianwen-block-kit/archive/refs/heads/main.zip"
+  },
+  "packs": {
+    "workbuddy-plugin": "packs/workbuddy-plugin/",
+    "deepseek-harness": "packs/deepseek-harness/",
+    "doubao": "packs/doubao/",
+    "generic": "packs/generic/"
+  }
+}

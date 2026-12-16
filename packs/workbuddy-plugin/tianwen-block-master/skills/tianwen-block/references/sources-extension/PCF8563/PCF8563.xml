@@ -1,0 +1,170 @@
+<!-- type="company" block="block/PCF8563.js" generator="generator/PCF8563.js" lib="PCF8563"-->
+<script type="text/javascript" src="js//blocks//PCF8563.js"></script>
+<script type="text/javascript" src="js//generators//PCF8563.js"></script>
+<category colour="270" name="RTC模块">
+<block type="pcf8563_begin">
+  <value name="SDA">
+    <shadow type="pins_digital">
+      <field name="PIN">PB7</field>
+    </shadow>
+  </value>
+  <value name="SCL">
+    <shadow type="pins_digital">
+      <field name="PIN">PB6</field>
+    </shadow>
+  </value>
+</block>
+<block type="pcf8563_time">
+  <value name="hour">
+    <shadow type="math_number">
+      <field name="NUM">8</field>
+    </shadow>
+  </value>
+  <value name="minute">
+    <shadow type="math_number">
+      <field name="NUM">0</field>
+    </shadow>
+  </value>
+  <value name="second">
+    <shadow type="math_number">
+      <field name="NUM">0</field>
+    </shadow>
+  </value>
+</block>
+<block type="pcf8563_date">
+  <value name="year">
+    <shadow type="math_number">
+      <field name="NUM">2021</field>
+    </shadow>
+  </value>
+  <value name="month">
+    <shadow type="math_number">
+      <field name="NUM">1</field>
+    </shadow>
+  </value>
+  <value name="day">
+    <shadow type="math_number">
+      <field name="NUM">1</field>
+    </shadow>
+  </value>
+  <value name="weekday">
+    <shadow type="math_number">
+      <field name="NUM">5</field>
+    </shadow>
+  </value>
+</block>
+
+<block type="pcf8563_set_time">
+  <value name="time">
+    <shadow type="text">
+      <field name="TEXT">12:34:56</field>
+    </shadow>
+    <block type="pcf8563_time">
+      <value name="hour">
+        <shadow type="math_number">
+          <field name="NUM">8</field>
+        </shadow>
+      </value>
+      <value name="minute">
+        <shadow type="math_number">
+          <field name="NUM">0</field>
+        </shadow>
+      </value>
+      <value name="second">
+        <shadow type="math_number">
+          <field name="NUM">0</field>
+        </shadow>
+      </value>
+    </block>
+  </value>
+</block>
+
+<block type="pcf8563_set_date_time">
+  <value name="date">
+    <shadow type="text">
+      <field name="TEXT">2020/01/01/05</field>
+    </shadow>
+	<block type="pcf8563_date">
+	  <value name="year">
+		<shadow type="math_number">
+		  <field name="NUM">2021</field>
+		</shadow>
+	  </value>
+	  <value name="month">
+		<shadow type="math_number">
+		  <field name="NUM">1</field>
+		</shadow>
+	  </value>
+	  <value name="day">
+		<shadow type="math_number">
+		  <field name="NUM">1</field>
+		</shadow>
+	  </value>
+	 	<value name="weekday">
+		<shadow type="math_number">
+		  <field name="NUM">5</field>
+		</shadow>
+	  </value>
+	</block>
+  </value>
+  <value name="time">
+    <shadow type="text">
+      <field name="TEXT">12:34:56</field>
+    </shadow>
+    <block type="pcf8563_time">
+      <value name="hour">
+        <shadow type="math_number">
+          <field name="NUM">8</field>
+        </shadow>
+      </value>
+      <value name="minute">
+        <shadow type="math_number">
+          <field name="NUM">0</field>
+        </shadow>
+      </value>
+      <value name="second">
+        <shadow type="math_number">
+          <field name="NUM">0</field>
+        </shadow>
+      </value>
+    </block>
+  </value>
+</block>
+<block type="pcf8563_get_date_time"></block>
+<block type="pcf8563_read"></block>
+
+<block type="pcf8563_set_alarm">
+  <value name="min">
+    <shadow type="math_number">
+      <field name="NUM">1</field>
+    </shadow>
+  </value>
+  <value name="hour">
+    <shadow type="math_number">
+      <field name="NUM">99</field>
+    </shadow>
+  </value>
+  <value name="day">
+    <shadow type="math_number">
+      <field name="NUM">99</field>
+    </shadow>
+  </value>
+  <value name="weekday">
+    <shadow type="math_number">
+      <field name="NUM">99</field>
+    </shadow>
+  </value>
+</block>
+<block type="pcf8563_clear_alarm"></block>
+<block type="pcf8563_set_timer">
+  <value name="value">
+    <shadow type="math_number">
+      <field name="NUM">10</field>
+    </shadow>
+  </value>
+</block>
+<block type="pcf8563_clear_timer"></block>
+<block type="pcf8563_set_square_wave"></block>
+<block type="pcf8563_get_alarm"></block>
+<block type="pcf8563_get_alarm_flag"></block>
+</category>

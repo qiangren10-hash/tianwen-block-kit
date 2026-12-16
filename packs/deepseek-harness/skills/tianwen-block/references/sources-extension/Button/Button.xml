@@ -1,0 +1,15 @@
+<!-- type="company" block="block/Button.js" generator="generator/Button.js" lib="Button"-->
+<script type="text/javascript" src="js//blocks//Button.js"></script>
+<script type="text/javascript" src="js//generators//Button.js"></script>
+<category colour="180" name="按键库">
+<block type="button_init">
+  <value name="PIN">
+    <shadow type="pins_digital">
+      <field name="PIN">PA2</field>
+    </shadow>
+  </value>
+</block>
+<block type="button_sacn"></block>
+<block type="button_read"></block>
+<block type="button_plus"></block>
+<block type="button_value"></block></category>
