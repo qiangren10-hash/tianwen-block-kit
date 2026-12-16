@@ -99,6 +99,8 @@ MCP 需用户在连接器页信任后才会激活。若工具不可用，可直�
 - `references/15-user-preference-profile.md`：用户偏好档案——真实对齐得出的 ASRPRO 语音机器人默认执行清单（7 条反复提点经验）。用户要写天问语音机器人程序时，先读这篇，默认带上这些经验。
 - `references/16-golden-sample-fengfeng.hd` + `references/16-golden-sample.md`：黄金范本——带灯带/喷雾/RTOS 的复杂字符工程完整样本（修复版，含 play_audio 异步等待的正确写法）和工程模式解读。用户要生成复杂语音机器人程序时照这份的结构与安全模式写。
 - `references/17-asrpro-v5-module.md`：ASRPRO V5.0 板资料——板载 WS2812B 在 PA4、MP3/TF 卡文件序号由拖拽顺序决定（文件名无效）、MP3 库 BUG 规避（音量词条禁入初始化）、播放控制指令 ID 表。涉及 V5.0 板或 MP3 播放时必读。
+- `references/18-asr-lu-mp3-library.md`：ASR_LU_MP3（鹿小班MP3）用户库块参考——6 个块的 type/字段/生成代码映射、播放模式值表。解读或生成含 MP3 块的工程时用；块定义已并入 `_blocks_raw.json`，block_lookup 可查。
+- `references/19-asrpro-board-spec.md`：ASRPRO 开发板规格书要点——10 个 GPIO 完整管脚表、PA4=PG_EN 编程脚警示、3 路 UART/6 路 PWM 分配、供电电流约束。选引脚/接外设前先读。
 - `references/_blocks_raw.json`：机器可读的块定义数据（block_lookup 的数据源）。
 - `references/tianwen-skill-spec.md`：天问元智 SKILL.md 技能的完整制作规范（来自官方 Models 技能制作指南）。
 - `scripts/hd_tool.py`：.hd 工程辅助（list 列块 / validate 校验 / set-field 改字段）。

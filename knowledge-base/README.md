@@ -26,6 +26,8 @@
 | 15 | [用户偏好档案](15-user-preference-profile.md) | 真实对齐得出的 ASRPRO 语音机器人默认执行清单与反复提点经验 |
 | 16 | [黄金范本](16-golden-sample.md) | 丰丰字符工程完整范本（16-golden-sample-fengfeng.hd）+ play_audio 异步教训 + 工程模式解读 |
 | 17 | [ASRPRO V5.0 模块](17-asrpro-v5-module.md) | V5.0 板载资源（WS2812B@PA4/MP3/锂电）、TF卡序号规则、MP3库BUG规避、播放指令ID表 |
+| 18 | [ASR_LU_MP3 库参考](18-asr-lu-mp3-library.md) | 鹿小班MP3库6个块的type/字段/生成代码映射、播放模式0x01-0x06、出厂例程说明（块已并入_blocks_raw.json可查） |
+| 19 | [开发板规格书要点](19-asrpro-board-spec.md) | ASRPRO 芯片参数、10 个 GPIO 完整管脚表（含 PA4=PG_EN 编程脚警示）、供电/电流约束、编程手册提取失败说明 |
 
 机器可读数据：`_blocks_raw.json`（全部块定义的 JSON，供 `universal/block_lookup.py` 查询）。
 
