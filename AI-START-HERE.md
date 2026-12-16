@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | 查某块怎么用（参数/字段） | `blocks/<板型>.md` | 3042 块按板型分好，纯表格可读 |
 | 生成新工程 | `blocks/<板型>.md` + `knowledge-base/04-hd-project-format.md` | 格式规则一篇讲完 |
+| 按功能找范例和语法 | `范例语法/<主题>/` | 14 主题归堆：范例清单+语法速览+真实XML片段；总入口 README.md 有工作流 |
 | 参考真实工程 | `corpus/<板型>/` | 151 个已验证工程，按板型分目录 |
 | 经典范本（人工精选） | `knowledge-base/golden-samples/`（10 个） | 含每项目范式说明见 docs 24/27 |
 | 读 .hd 文件 | 直接读，首行 `<!-- edittype="xxx" -->` 声明板型 | XML=图形工程；`asr_procode`=纯C++字符工程 |
@@ -40,6 +41,7 @@
 tianwen-block-kit/
 ├── AI-START-HERE.md        ← 本页
 ├── blocks/                 ← 15 个板型块速查（AI 直读层，3042 块）
+├── 范例语法/               ← 14 功能主题归堆（范例清单+语法速览+真实XML片段），总入口 README.md
 ├── corpus/                 ← 151 个语料工程按板型分目录 + INDEX.md 总索引
 │   ├── asr_pro/ (107)  asr_pro_e/ (13)  twen_asr/ (17)  asr_procode/ (10)  other/ (4)
 │   └── _provenance-*.json  ← 溯源（一般不用读）
