@@ -19,7 +19,8 @@
 | 意图推断（代码+提示词对齐） | `knowledge-base/14-intent-inference.md` | 工具 `universal/intent_trace.py` |
 | 字符代码→图形 .hd | `knowledge-base/12-code-to-blocks.md` | 工具 `universal/c2hd.py` |
 | 查块细节/生成代码 | `python universal/block_lookup.py <块名>` | 唯一需要跑脚本的场景 |
-| 校验 .hd 合法性 | `python universal/hd_tool.py validate <file>` | 块数/id唯一/板型识别 |
+| 校验 .hd 合法性 | `python universal/hd_lint.py <file>` | 假块名/缺库/字段错/id重复，交付前必跑 |
+| 查报错怎么解决 | `python universal/err_lookup.py "<报错原文>"` | 22 案例错误库，场景分类，速查表 48 号 |
 | ASRPRO 编程模式手册全文 |  | 40MB PDF 的官方网页版直读版，查指令详解/范例先到这里 |
 | 板子硬件参数 | `knowledge-base/19-asrpro-board-spec.md`、`17-asrpro-v5-module.md` | 管脚表/供电/烧录坑 |
 | 外设→块映射 | `knowledge-base/20-peripheral-quick-map.md` | 场景直达，防编造块名 |
