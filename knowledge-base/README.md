@@ -32,6 +32,7 @@
 | 21 | [编译报错案例库](21-error-cases.md) | 真实报错→原因→解法→规避（play_audio 异步、PA4 烧录冲突、TF 序号、XML 非法字符等），持续追加 |
 | 22 | [官方GitHub组织与模块协议](22-official-github-ecosystem.md) | Haohaodada-official 8 仓库盘点、两条产品线辨析、ASR-THREE/ASR-TWO/AI摄像头/DFPlayer/DHT11 协议（ASRPRO 对接参考）、.hd 搜索策略；源码副本见 sources-pxt/ |
 | 23 | [.hd 范例资源清单](23-hd-sample-sources.md) | 范例获取路线实测：官方文档中心直链（CH32V003 迷你时钟=第二黄金范本+2个官方扩展库）、oshwhub 8 个带 .hd 作品清单（需登录下载）、跨板型 .hd 格式验证结论与 edittype 板型标记 |
+| 24 | [系统级项目档案](24-system-projects-catalog.md) | 豆包交接批次实录：木鱼心声/兽装发光眼/ESP32 AI助手 3 个复杂工程 .hd 已验证入库（含 ASRPRO 语音从机、词表同义词对、串口协议范式提炼），MCS8051 误报结案，asr_pro_e 新板型标记 |
 
 机器可读数据：`_blocks_raw.json`（全部块定义的 JSON，供 `universal/block_lookup.py` 查询）。
 
