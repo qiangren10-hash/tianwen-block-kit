@@ -1,0 +1,2780 @@
+{
+ "servo_write": [
+  "154"
+ ],
+ "asr_ws2812_pixel_init": [
+  "137"
+ ],
+ "asr_ws2812_pixel_set_color": [
+  "137"
+ ],
+ "asr_ws2812_pixel_set_color2": [
+  "137"
+ ],
+ "asr_ws2812_pixel_set_all_color": [
+  "137"
+ ],
+ "asr_ws2812_pixel_set_all_color2": [
+  "137"
+ ],
+ "asr_ws2812_pixel_show": [
+  "137"
+ ],
+ "asr_ws2812_pixel_clear": [
+  "137"
+ ],
+ "asr_ws2812_rainbow": [
+  "137"
+ ],
+ "asr_ws2812_rainbowcycle": [
+  "137"
+ ],
+ "asr_ws2812_setbrightness": [
+  "137"
+ ],
+ "asr_ws2812_pixel_set_color_range": [
+  "137"
+ ],
+ "asr_ws2812_pixel_set_color2_range": [
+  "137"
+ ],
+ "asr_dhtxx_init": [
+  "146"
+ ],
+ "asr_dhtxx_readtemperature": [
+  "146"
+ ],
+ "asr_dhtxx_readhumidity": [
+  "146"
+ ],
+ "play_audio_int": [
+  "433"
+ ],
+ "play_audio": [
+  "433"
+ ],
+ "ssd1306_hardiic_sda": [
+  "255"
+ ],
+ "ssd1306_color": [
+  "255"
+ ],
+ "ssd1306_init": [
+  "255"
+ ],
+ "ssd1306_clear": [
+  "255"
+ ],
+ "ssd1306_drawline": [
+  "255"
+ ],
+ "ssd1306_drawrect": [
+  "255"
+ ],
+ "ssd1306_drawcircle": [
+  "255"
+ ],
+ "ssd1306_triangle": [
+  "255"
+ ],
+ "ssd1306_roundrect": [
+  "255"
+ ],
+ "ssd1306_setcursor": [
+  "255"
+ ],
+ "ssd1306_settextsize": [
+  "255"
+ ],
+ "ssd1306_print": [
+  "255"
+ ],
+ "ssd1306_showfont": [
+  "255"
+ ],
+ "ssd1306_setwrap": [
+  "255"
+ ],
+ "ssd1306_set_direction": [
+  "255"
+ ],
+ "ssd1306_drawpoint": [
+  "255"
+ ],
+ "ssd1306_showpicture": [
+  "255"
+ ],
+ "ssd1306_display": [
+  "255"
+ ],
+ "ssd1306_set_text_color": [
+  "255"
+ ],
+ "ssd1306_init_hardiic": [
+  "255"
+ ],
+ "ssd1306_hardiic_scl": [
+  "255"
+ ],
+ "hqzijia": [
+  "309"
+ ],
+ "ch32_swd": [
+  "309"
+ ],
+ "ch32_wfi": [
+  "309"
+ ],
+ "wei32_quwei": [
+  "309"
+ ],
+ "wei32_digitalread": [
+  "309"
+ ],
+ "wei32_digitalwrite": [
+  "309"
+ ],
+ "ch573_pinmode": [
+  "309"
+ ],
+ "wei32_pinmode": [
+  "309"
+ ],
+ "asr_pinmode": [
+  "309"
+ ],
+ "zijia": [
+  "309"
+ ],
+ "qhzj": [
+  "309"
+ ],
+ "zj": [
+  "309"
+ ],
+ "bluerf_init": [
+  "156"
+ ],
+ "bluerf_1527_send": [
+  "156"
+ ],
+ "bluerf_2262_send": [
+  "156"
+ ],
+ "bluerf_dooya_set": [
+  "156"
+ ],
+ "bluerf_dooya_cmd": [
+  "156"
+ ],
+ "bluerf_matchcode": [
+  "156"
+ ],
+ "st7735_color": [
+  "159"
+ ],
+ "st7735_clear": [
+  "159"
+ ],
+ "st7735_drawline": [
+  "159"
+ ],
+ "st7735_drawrect": [
+  "159"
+ ],
+ "st7735_drawcircle": [
+  "159"
+ ],
+ "st7735_triangle": [
+  "159"
+ ],
+ "st7735_roundrect": [
+  "159"
+ ],
+ "st7735_setcursor": [
+  "159"
+ ],
+ "st7735_settextcolor": [
+  "159"
+ ],
+ "st7735_settextsize": [
+  "159"
+ ],
+ "st7735_print": [
+  "159"
+ ],
+ "st7735_soft_init": [
+  "159"
+ ],
+ "st7735_showfont": [
+  "159"
+ ],
+ "st7735_setwrap": [
+  "159"
+ ],
+ "st7735_setbgmode": [
+  "159"
+ ],
+ "st7735_set_direction": [
+  "159"
+ ],
+ "st7735_drawpoint": [
+  "159"
+ ],
+ "st7735_showpicture": [
+  "159"
+ ],
+ "st7735_color_block": [
+  "159"
+ ],
+ "st7735_show_qrcode": [
+  "159"
+ ],
+ "st7735_rgb_gbr_order": [
+  "159"
+ ],
+ "st7735_backlight": [
+  "159"
+ ],
+ "espwifi_begin": [
+  "409"
+ ],
+ "espwifi_connectap": [
+  "409"
+ ],
+ "espwifi_connectserver": [
+  "409"
+ ],
+ "espwifi_setpuredatamode": [
+  "409"
+ ],
+ "espwifi_enableap": [
+  "409"
+ ],
+ "espwifi_enable_multipleid": [
+  "409"
+ ],
+ "espwifi_opentcpserver": [
+  "409"
+ ],
+ "espwifi_exitpuredatamode": [
+  "409"
+ ],
+ "espwifi_sendmessage": [
+  "409"
+ ],
+ "espwifi_sendmessage_index": [
+  "409"
+ ],
+ "espwifi_reset": [
+  "409"
+ ],
+ "espwifi_restore": [
+  "409"
+ ],
+ "espwifi_getgmr": [
+  "409"
+ ],
+ "espwifi_getip": [
+  "409"
+ ],
+ "espwifi_getcwlap": [
+  "409"
+ ],
+ "espwifi_http_get": [
+  "409"
+ ],
+ "espwifi_http_post": [
+  "409"
+ ],
+ "espwifi_mqttclient": [
+  "409"
+ ],
+ "espwifi_mqttconnect": [
+  "409"
+ ],
+ "espwifi_mqttpublish": [
+  "409"
+ ],
+ "espwifi_mqttsubscribe": [
+  "409"
+ ],
+ "espwifi_mqttunsubscribe": [
+  "409"
+ ],
+ "espwifi_mqttclean": [
+  "409"
+ ],
+ "espwifi_check": [
+  "409"
+ ],
+ "espwifi_setmode": [
+  "409"
+ ],
+ "espwifi_checkmode": [
+  "409"
+ ],
+ "espwifi_checkmessage": [
+  "409"
+ ],
+ "espwifi_getmessage": [
+  "409"
+ ],
+ "espwifi_gettopicname": [
+  "409"
+ ],
+ "espwifi_getstate": [
+  "409"
+ ],
+ "asr_esp8266_getworkingid": [
+  "409"
+ ],
+ "ai_define_int": [
+  "138"
+ ],
+ "ai_include_sys_int": [
+  "138"
+ ],
+ "ai_include_int": [
+  "138"
+ ],
+ "ai_io_int": [
+  "138"
+ ],
+ "ai_quanju_int": [
+  "138"
+ ],
+ "ai_quanju_int_container": [
+  "138"
+ ],
+ "ai_quanju_int_item": [
+  "138"
+ ],
+ "ai_for_int": [
+  "138"
+ ],
+ "ai_static_int": [
+  "138"
+ ],
+ "ai_fuzhi": [
+  "138"
+ ],
+ "ai_kong": [
+  "138"
+ ],
+ "ai_shuzu_int": [
+  "138"
+ ],
+ "ai_shuzu_sys": [
+  "138"
+ ],
+ "ai_break_int": [
+  "138"
+ ],
+ "ai_pin_define": [
+  "138"
+ ],
+ "ai_volatile_wrap": [
+  "138"
+ ],
+ "ai_extern_wrap": [
+  "138"
+ ],
+ "ai_call_func": [
+  "138"
+ ],
+ "ai_assign_call": [
+  "138"
+ ],
+ "ai_ternary": [
+  "138"
+ ],
+ "ai_get_name": [
+  "138"
+ ],
+ "ai_func_def": [
+  "138"
+ ],
+ "ai_ifdef_switch": [
+  "138"
+ ],
+ "ai_box": [
+  "138"
+ ],
+ "ai_elif_item": [
+  "138"
+ ],
+ "ai_else_item2": [
+  "138"
+ ],
+ "ai_ifdef_defined": [
+  "138"
+ ],
+ "ai_ifdef_not": [
+  "138"
+ ],
+ "ai_ifdef_logic": [
+  "138"
+ ],
+ "ai_ifdef_logic_container": [
+  "138"
+ ],
+ "ai_ifdef_logic_mut_item": [
+  "138"
+ ],
+ "ai_switch_name": [
+  "138"
+ ],
+ "ai_switch_name_container": [
+  "138"
+ ],
+ "ai_switch_name_mut_item": [
+  "138"
+ ],
+ "ai_volatile_int": [
+  "138"
+ ],
+ "ai_extern_int": [
+  "138"
+ ],
+ "ai_typedef_int": [
+  "138"
+ ],
+ "asr_tm1650_clear": [
+  "280"
+ ],
+ "digitnums": [
+  "341",
+  "280",
+  "315"
+ ],
+ "math_number_bit": [
+  "341",
+  "280",
+  "315"
+ ],
+ "inout_onoff": [
+  "341",
+  "280",
+  "315"
+ ],
+ "asr_tm1650_display_time": [
+  "280"
+ ],
+ "asr_tm1650_display_num": [
+  "280"
+ ],
+ "asr_tm1650_display_bit": [
+  "280"
+ ],
+ "asr_tm1650_clear_bit": [
+  "280"
+ ],
+ "asr_tm1650_begin": [
+  "280"
+ ],
+ "annotating_code_hdy02": [
+  "335"
+ ],
+ "annotating_code_hdy01": [
+  "335"
+ ],
+ "comment_picture_change": [
+  "335"
+ ],
+ "annotating_code_zx": [
+  "335"
+ ],
+ "annotating_code_hdy": [
+  "335"
+ ],
+ "annotating_code_tyj": [
+  "335"
+ ],
+ "annotating_code_bl": [
+  "335"
+ ],
+ "annotating_code_lsm": [
+  "335"
+ ],
+ "annotating_code_ccp": [
+  "335"
+ ],
+ "annotating_code": [
+  "335"
+ ],
+ "setbrightness": [
+  "315"
+ ],
+ "tm1637_begin": [
+  "315"
+ ],
+ "tm1637_display_time": [
+  "315"
+ ],
+ "tm1637_display_num": [
+  "315"
+ ],
+ "tm1637_display_bit": [
+  "315"
+ ],
+ "tm1637_clear": [
+  "315"
+ ],
+ "mbmasterreqreadcoils": [
+  "319"
+ ],
+ "mbmasterinit": [
+  "319"
+ ],
+ "mbmasterreqwritecoil": [
+  "319"
+ ],
+ "mbmasterreqwritecoil_s": [
+  "319"
+ ],
+ "mbmasterreqreaddiscreteinputs": [
+  "319"
+ ],
+ "mbmasterreqreadinputregister": [
+  "319"
+ ],
+ "mbmasterreqwriteholdingregister": [
+  "319"
+ ],
+ "mbmasterreqwriteholdingregister_s": [
+  "319"
+ ],
+ "mbmasterreqreadholdingregister": [
+  "319"
+ ],
+ "mbmasterreqreadwriteholdingregister_s": [
+  "319"
+ ],
+ "mb_func_enabled": [
+  "320",
+  "319"
+ ],
+ "mbmasterinit1": [
+  "319"
+ ],
+ "nvdata_init": [
+  "340"
+ ],
+ "nvdata_write": [
+  "340"
+ ],
+ "nvdata_read": [
+  "340"
+ ],
+ "nvdata_delete": [
+  "340"
+ ],
+ "ir_learn_driver_dev_new": [
+  "523"
+ ],
+ "ir_learn_init_new": [
+  "523"
+ ],
+ "ir_learn_driver_key_new": [
+  "523"
+ ],
+ "ir_learn_driver_asr_new": [
+  "523"
+ ],
+ "ir_learn_driver_asr_none_new": [
+  "523"
+ ],
+ "ir_learn_air_callback": [
+  "523"
+ ],
+ "ir_learn_ir_callback": [
+  "523"
+ ],
+ "ir_learn_deal_asr_msg": [
+  "523"
+ ],
+ "ir_learn_air": [
+  "523"
+ ],
+ "ir_learn_send_command": [
+  "523"
+ ],
+ "ir_learn_air_1": [
+  "523"
+ ],
+ "ultrasonic_getdistance_2": [
+  "282"
+ ],
+ "ultrasonic_getdistance": [
+  "282"
+ ],
+ "irsendrev_recv_begin": [
+  "512",
+  "316"
+ ],
+ "irsendrev_recv_addr": [
+  "512",
+  "316"
+ ],
+ "irsendrev_recv": [
+  "512",
+  "316"
+ ],
+ "irsendrev_available": [
+  "512",
+  "316"
+ ],
+ "irsendrev_recv_callback": [
+  "512",
+  "316"
+ ],
+ "irsendrev_send_begin": [
+  "512",
+  "316"
+ ],
+ "irsendrev_send_nec": [
+  "512",
+  "316"
+ ],
+ "ws2812_set_bright": [
+  "464"
+ ],
+ "ws2812_all_hsv": [
+  "464"
+ ],
+ "ws2812_set_hsv": [
+  "464"
+ ],
+ "ws2812_demo_13": [
+  "464"
+ ],
+ "ws2812_demo_12": [
+  "464"
+ ],
+ "ws2812_demo_11": [
+  "464"
+ ],
+ "delay": [
+  "464"
+ ],
+ "ws2812_demo_10": [
+  "464"
+ ],
+ "del_app": [
+  "464"
+ ],
+ "new_app": [
+  "464"
+ ],
+ "ws2812_demo_9": [
+  "464"
+ ],
+ "ws2812_demo_8": [
+  "464"
+ ],
+ "ws2812_demo_7": [
+  "464"
+ ],
+ "ws2812_demo_6": [
+  "464"
+ ],
+ "ws2812_demo_5": [
+  "464"
+ ],
+ "ws2812_demo_3": [
+  "464"
+ ],
+ "ws2812_demo_4": [
+  "464"
+ ],
+ "ws2812_clear": [
+  "464"
+ ],
+ "ws2812_all_set": [
+  "464"
+ ],
+ "ws2812_demo_2": [
+  "464"
+ ],
+ "ws2812_show": [
+  "464"
+ ],
+ "ws2812_init": [
+  "464"
+ ],
+ "ws2812_set_one": [
+  "464"
+ ],
+ "ws2812_demo_0": [
+  "464"
+ ],
+ "ws2812_demo_1": [
+  "464"
+ ],
+ "asr_cjson_createobject": [
+  "416"
+ ],
+ "asr_cjson_addstringtoobject": [
+  "416"
+ ],
+ "asr_cjson_addnumbertoobject": [
+  "416"
+ ],
+ "asr_cjson_createarray": [
+  "416"
+ ],
+ "asr_cjson_createintarray": [
+  "416"
+ ],
+ "asr_cjson_createdoublearray": [
+  "416"
+ ],
+ "asr_cjson_additemtoobject": [
+  "416"
+ ],
+ "asr_cjson_additemtoarray": [
+  "416"
+ ],
+ "asr_cjson_addtruetoobject": [
+  "416"
+ ],
+ "asr_cjson_addfalsetoobject": [
+  "416"
+ ],
+ "asr_cjson_print": [
+  "416"
+ ],
+ "asr_cjson_parse": [
+  "416"
+ ],
+ "asr_cjson_parse_result": [
+  "416"
+ ],
+ "asr_cjson_getobjectitem_data": [
+  "416"
+ ],
+ "asr_cjson_getobjectitem_obj": [
+  "416"
+ ],
+ "asr_cjson_getarraysize": [
+  "416"
+ ],
+ "asr_cjson_getarrayitem": [
+  "416"
+ ],
+ "asr_cjson_delete": [
+  "416"
+ ],
+ "asr_cjson_get": [
+  "416"
+ ],
+ "asr_cjson_init": [
+  "416"
+ ],
+ "ds3231_get_temperature": [
+  "212"
+ ],
+ "ds3231_enable_interrupts_mode1": [
+  "212"
+ ],
+ "ds3231_time": [
+  "212"
+ ],
+ "ds3231_get": [
+  "212"
+ ],
+ "ds3231_set": [
+  "212"
+ ],
+ "ds3231_read_rtc": [
+  "212"
+ ],
+ "ds3231_write_rtc": [
+  "212"
+ ],
+ "ds3231_hardiic_begin": [
+  "212"
+ ],
+ "ds3231_date": [
+  "212"
+ ],
+ "ds3231_enable_interrupts_mode2": [
+  "212"
+ ],
+ "ds3231_disable_interrupts": [
+  "212"
+ ],
+ "ds3231_clear_interrupt": [
+  "212"
+ ],
+ "ds3231_convert_temperature": [
+  "212"
+ ],
+ "ds3231_softiic_begin": [
+  "212"
+ ],
+ "ir_mibox_begin": [
+  "417"
+ ],
+ "ir_mibox_send": [
+  "417"
+ ],
+ "ir_mibox_send_repeat": [
+  "417"
+ ],
+ "ir_mibox_data_code": [
+  "417"
+ ],
+ "asr_ds18b20_init": [
+  "155"
+ ],
+ "asr_ds18b20_readtemperature": [
+  "155"
+ ],
+ "ir_learn_driver_dev": [
+  "446"
+ ],
+ "ir_data_init_setup": [
+  "446"
+ ],
+ "ar_return_id": [
+  "446"
+ ],
+ "commond_id": [
+  "446"
+ ],
+ "ir_learn_send": [
+  "446"
+ ],
+ "ir_learn": [
+  "446"
+ ],
+ "ir_learn_return": [
+  "446"
+ ],
+ "ir_learn_init": [
+  "446"
+ ],
+ "ir_learn_return_data": [
+  "446"
+ ],
+ "tv_learn_send": [
+  "446"
+ ],
+ "learn_value_id": [
+  "446"
+ ],
+ "ir_data_init_code": [
+  "446"
+ ],
+ "ir_learn_data_save": [
+  "446"
+ ],
+ "ir_learn_driver_end": [
+  "446"
+ ],
+ "ir_learn_driver_key": [
+  "446"
+ ],
+ "ir_learn_driver_asr": [
+  "446"
+ ],
+ "ir_learn_driver_asr_none": [
+  "446"
+ ],
+ "oled12864_bmp_hd": [
+  "534"
+ ],
+ "oled12864_init_hd": [
+  "534"
+ ],
+ "oled12864_display_hd": [
+  "534"
+ ],
+ "oled12864_clear_hd": [
+  "534"
+ ],
+ "oled12864_show_char_hd": [
+  "534"
+ ],
+ "oled12864_show_string_hd": [
+  "534"
+ ],
+ "oled12864_show_num_hd": [
+  "534"
+ ],
+ "oled12864_show_float_hd": [
+  "534"
+ ],
+ "oled12864_show_font_hd": [
+  "534"
+ ],
+ "oled12864_show_line_hd": [
+  "534"
+ ],
+ "oled12864_show_circle_hd": [
+  "534"
+ ],
+ "oled12864_show_triangel_hd": [
+  "534"
+ ],
+ "oled12864_show_bmp_hd": [
+  "534"
+ ],
+ "rcswitch_init": [
+  "310"
+ ],
+ "rcswitch_available": [
+  "310"
+ ],
+ "rcswitch_value": [
+  "310"
+ ],
+ "rcswitch_bitlen": [
+  "310"
+ ],
+ "rcswitch_protocol": [
+  "310"
+ ],
+ "rcswitch_resetavailable": [
+  "310"
+ ],
+ "ca_get_sum_check": [
+  "485"
+ ],
+ "ssd1106_init_har": [
+  "560"
+ ],
+ "ssd1106_color": [
+  "560"
+ ],
+ "ssd1106_init": [
+  "560"
+ ],
+ "ssd1106_clear": [
+  "560"
+ ],
+ "ssd1106_drawline": [
+  "560"
+ ],
+ "ssd1106_drawrect": [
+  "560"
+ ],
+ "ssd1106_drawcircle": [
+  "560"
+ ],
+ "ssd1106_triangle": [
+  "560"
+ ],
+ "ssd1106_roundrect": [
+  "560"
+ ],
+ "ssd1106_setcursor": [
+  "560"
+ ],
+ "ssd1106_settextsize": [
+  "560"
+ ],
+ "ssd1106_print": [
+  "560"
+ ],
+ "ssd1106_showfont": [
+  "560"
+ ],
+ "ssd1106_setwrap": [
+  "560"
+ ],
+ "ssd1106_set_direction": [
+  "560"
+ ],
+ "ssd1106_drawpoint": [
+  "560"
+ ],
+ "ssd1106_showpicture": [
+  "560"
+ ],
+ "ssd1106_display": [
+  "560"
+ ],
+ "ssd1106_set_text_color": [
+  "560"
+ ],
+ "asr_mp3_init": [
+  "305"
+ ],
+ "asr_mp3_cmd": [
+  "305"
+ ],
+ "asr_mp3_cmd1": [
+  "305"
+ ],
+ "asr_mp3_cmd2": [
+  "305"
+ ],
+ "asr_mp3_rx": [
+  "305"
+ ],
+ "asr_mp3_dq": [
+  "305"
+ ],
+ "asr_mp3_dq1": [
+  "305"
+ ],
+ "asr_mp3_cmdzl": [
+  "305"
+ ],
+ "asr_mp3_cmd_sz": [
+  "305"
+ ],
+ "onebutton_interrupt": [
+  "476"
+ ],
+ "struct_definition": [
+  "459"
+ ],
+ "struct_declare": [
+  "459"
+ ],
+ "struct_get_member": [
+  "459"
+ ],
+ "struct_set_member": [
+  "459"
+ ],
+ "struct_declare_member": [
+  "459"
+ ],
+ "lb_yu_yin_gpio_super": [
+  "571"
+ ],
+ "lb_yu_yin_task_queue_send": [
+  "571"
+ ],
+ "lb_yu_yin_task_boxa": [
+  "571"
+ ],
+ "lbm11_yuyinbobaoidjiudi": [
+  "571"
+ ],
+ "lbm1a_yuyingongyongid_array": [
+  "571"
+ ],
+ "lb_yu_yin_ciss_get": [
+  "571"
+ ],
+ "lb_yu_yin_task_queue_receive": [
+  "571"
+ ],
+ "lb_yu_yin_task_queue_receive_new": [
+  "571"
+ ],
+ "espble_begin": [
+  "410"
+ ],
+ "espble_check": [
+  "410"
+ ],
+ "espble_reset": [
+  "410"
+ ],
+ "espble_restore": [
+  "410"
+ ],
+ "espble_getgmr": [
+  "410"
+ ],
+ "espble_setmode": [
+  "410"
+ ],
+ "espble_set_name": [
+  "410"
+ ],
+ "espble_set_adv_data": [
+  "410"
+ ],
+ "espble_adv_start": [
+  "410"
+ ],
+ "espble_adv_stop": [
+  "410"
+ ],
+ "espble_gatts_start": [
+  "410"
+ ],
+ "espble_gatts_set_attr": [
+  "410"
+ ],
+ "espble_gatts_set_attrdesc": [
+  "410"
+ ],
+ "espble_gatts_notify": [
+  "410"
+ ],
+ "espble_gatts_indicate": [
+  "410"
+ ],
+ "espble_hidinit": [
+  "410"
+ ],
+ "espble_hidsendmus": [
+  "410"
+ ],
+ "espble_hidsendkb": [
+  "410"
+ ],
+ "espble_getmessage": [
+  "410"
+ ],
+ "espble_checkmessage": [
+  "410"
+ ],
+ "espble_getstate": [
+  "410"
+ ],
+ "espble_getserverid": [
+  "410"
+ ],
+ "espble_getcharid": [
+  "410"
+ ],
+ "espble_getclientaddr": [
+  "410"
+ ],
+ "espble_setsppmode": [
+  "410"
+ ],
+ "espble_exitsppmode": [
+  "410"
+ ],
+ "espble_kb1_enum": [
+  "410"
+ ],
+ "espble_kb2_enum": [
+  "410"
+ ],
+ "s_coil_ncoils": [
+  "320"
+ ],
+ "mbslaveinit": [
+  "320"
+ ],
+ "mbslavepoll": [
+  "320"
+ ],
+ "mbslavesetcoil": [
+  "320"
+ ],
+ "mbslavesetinputreg": [
+  "320"
+ ],
+ "mbslavesetholdreg": [
+  "320"
+ ],
+ "mbslavegetholdreg": [
+  "320"
+ ],
+ "s_discrete_input_ndiscretes": [
+  "320"
+ ],
+ "s_reg_input_nregs": [
+  "320"
+ ],
+ "s_reg_holding_nregs": [
+  "320"
+ ],
+ "mbslavegetcoil": [
+  "320"
+ ],
+ "mbslavesetdisc": [
+  "320"
+ ],
+ "s_coil_start": [
+  "320"
+ ],
+ "s_discrete_input_start": [
+  "320"
+ ],
+ "s_reg_input_start": [
+  "320"
+ ],
+ "s_reg_holding_start": [
+  "320"
+ ],
+ "mbslavegetdisc": [
+  "320"
+ ],
+ "mbslavegetinputreg": [
+  "320"
+ ],
+ "mbslaveinit1": [
+  "320"
+ ],
+ "espwifi_ex_freertos_vtaskcreate": [
+  "469"
+ ],
+ "espwifi_ex_begin": [
+  "469"
+ ],
+ "espwifi_ex_connectap": [
+  "469"
+ ],
+ "espwifi_ex_connectserver": [
+  "469"
+ ],
+ "espwifi_ex_setpuredatamode": [
+  "469"
+ ],
+ "espwifi_ex_enableap": [
+  "469"
+ ],
+ "espwifi_ex_enable_multipleid": [
+  "469"
+ ],
+ "espwifi_ex_opentcpserver": [
+  "469"
+ ],
+ "espwifi_ex_exitpuredatamode": [
+  "469"
+ ],
+ "espwifi_ex_sendmessage": [
+  "469"
+ ],
+ "espwifi_ex_sendmessage_index": [
+  "469"
+ ],
+ "espwifi_ex_opensmartconfig": [
+  "469"
+ ],
+ "espwifi_ex_restore": [
+  "469"
+ ],
+ "espwifi_ex_getgmr": [
+  "469"
+ ],
+ "espwifi_ex_getip": [
+  "469"
+ ],
+ "espwifi_ex_getcwlap": [
+  "469"
+ ],
+ "espwifi_ex_http_get": [
+  "469"
+ ],
+ "espwifi_ex_http_post": [
+  "469"
+ ],
+ "espwifi_ex_mqttclient": [
+  "469"
+ ],
+ "espwifi_ex_mqttconnect": [
+  "469"
+ ],
+ "espwifi_ex_mqttpublish": [
+  "469"
+ ],
+ "espwifi_ex_mqttsubscribe": [
+  "469"
+ ],
+ "espwifi_ex_mqttunsubscribe": [
+  "469"
+ ],
+ "espwifi_ex_mqttclean": [
+  "469"
+ ],
+ "espwifi_ex_check": [
+  "469"
+ ],
+ "espwifi_ex_setmode": [
+  "469"
+ ],
+ "espwifi_ex_checkmessage": [
+  "469"
+ ],
+ "espwifi_ex_getmessage": [
+  "469"
+ ],
+ "espwifi_ex_gettopicname": [
+  "469"
+ ],
+ "espwifi_ex_getstate": [
+  "469"
+ ],
+ "asr_esp8266_ex_getworkingid": [
+  "469"
+ ],
+ "espwifi_ex_reset": [
+  "469"
+ ],
+ "espwifi_ex_checkconfigmessage": [
+  "469"
+ ],
+ "espwifi_ex_openwebconfig": [
+  "469"
+ ],
+ "espwifi_ex_closesmartconfig": [
+  "469"
+ ],
+ "espwifi_ex_closewebconfig": [
+  "469"
+ ],
+ "espwifi_ex_null": [
+  "469"
+ ],
+ "ksoftiic_restart": [
+  "490"
+ ],
+ "ksoftiic_start": [
+  "490"
+ ],
+ "ksoftiic_init": [
+  "490"
+ ],
+ "ksoftiic_stop": [
+  "490"
+ ],
+ "ksoftiic_read": [
+  "490"
+ ],
+ "ksoftiic_write": [
+  "490"
+ ],
+ "asr_jq8900_init": [
+  "306"
+ ],
+ "asr_jq8900_cmd": [
+  "306"
+ ],
+ "set_direction_n": [
+  "540"
+ ],
+ "st7789_80_init": [
+  "540"
+ ],
+ "st7789_color": [
+  "540"
+ ],
+ "st7789_clear": [
+  "540"
+ ],
+ "st7789_drawline": [
+  "540"
+ ],
+ "st7789_drawrect": [
+  "540"
+ ],
+ "st7789_drawcircle": [
+  "540"
+ ],
+ "st7789_triangle": [
+  "540"
+ ],
+ "st7789_roundrect": [
+  "540"
+ ],
+ "st7789_setcursor": [
+  "540"
+ ],
+ "st7789_settextcolor": [
+  "540"
+ ],
+ "st7789_settextsize": [
+  "540"
+ ],
+ "st7789_print": [
+  "540"
+ ],
+ "st7789_soft_init": [
+  "540"
+ ],
+ "st7789_showfont": [
+  "540"
+ ],
+ "st7789_setwrap": [
+  "540"
+ ],
+ "st7789_setbgmode": [
+  "540"
+ ],
+ "st7789_set_direction": [
+  "540"
+ ],
+ "st7789_drawpoint": [
+  "540"
+ ],
+ "st7789_showpicture": [
+  "540"
+ ],
+ "st7789_color_block": [
+  "540"
+ ],
+ "st7789_showqrcode": [
+  "540"
+ ],
+ "st7789_set_rgb": [
+  "540"
+ ],
+ "asr_ws2812_a_pixel_init": [
+  "431"
+ ],
+ "asr_ws2812_a_pixel_set_color": [
+  "431"
+ ],
+ "asr_ws2812_a_pixel_set_color2": [
+  "431"
+ ],
+ "asr_ws2812_a_pixel_set_all_color": [
+  "431"
+ ],
+ "asr_ws2812_a_pixel_set_all_color2": [
+  "431"
+ ],
+ "asr_ws2812_a_pixel_show": [
+  "431"
+ ],
+ "asr_ws2812_a_pixel_clear": [
+  "431"
+ ],
+ "asr_ws2812_a_rainbow": [
+  "431"
+ ],
+ "asr_ws2812_a_rainbowcycle": [
+  "431"
+ ],
+ "asr_ws2812_a_setbrightness": [
+  "431"
+ ],
+ "asr_ws2812_a_rainbow2": [
+  "431"
+ ],
+ "asr_ws2812_a_rainbowcycle2": [
+  "431"
+ ],
+ "asr_ws2812_a_rainbow3": [
+  "431"
+ ],
+ "asr_ws2812_a_rainbowcycle3": [
+  "431"
+ ],
+ "read_time": [
+  "488"
+ ],
+ "ds1302_read_rtc": [
+  "488"
+ ],
+ "ds1302_set_rtc_t": [
+  "488"
+ ],
+ "ds1302_set_rtc": [
+  "488"
+ ],
+ "ds1302_init": [
+  "488"
+ ],
+ "asr_freertos_vtaskcreate": [
+  "371"
+ ],
+ "asr_freertos_vtaskdelete": [
+  "371"
+ ],
+ "asr_freertos_xsemaphorecreatebinary": [
+  "371"
+ ],
+ "asr_freertos_xsemaphoregive": [
+  "371"
+ ],
+ "asr_freertos_xsemaphoretake": [
+  "371"
+ ],
+ "asr_freertos_xsemaphorecreatecounting": [
+  "371"
+ ],
+ "asr_freertos_uxsemaphoregetcount": [
+  "371"
+ ],
+ "asr_freertos_xsemaphorecreatemutex": [
+  "371"
+ ],
+ "asr_freertos_xsemaphorecreaterecursivemutex": [
+  "371"
+ ],
+ "asr_freertos_xsemaphoretakerecursive": [
+  "371"
+ ],
+ "asr_freertos_xsemaphoregiverecursiv": [
+  "371"
+ ],
+ "asr_freertos_pvportmalloc": [
+  "371"
+ ],
+ "asr_freertos_vportfree": [
+  "371"
+ ],
+ "asr_freertos_xqueuecreate": [
+  "371"
+ ],
+ "asr_freertos_xqueuesend": [
+  "371"
+ ],
+ "asr_freertos_xqueuesendfromisr": [
+  "371"
+ ],
+ "asr_freertos_xtimercb": [
+  "371"
+ ],
+ "asr_freertos_xtimerstart": [
+  "371"
+ ],
+ "asr_freertos_xtimerstop": [
+  "371"
+ ],
+ "asr_freertos_critical": [
+  "371"
+ ],
+ "asr_freertos_xeventgroupcreate": [
+  "371"
+ ],
+ "asr_freertos_xeventgroupclearbits": [
+  "371"
+ ],
+ "asr_freertos_xeventgroupsetbits": [
+  "371"
+ ],
+ "asr_freertos_xeventgroupsetbitsfromisr": [
+  "371"
+ ],
+ "asr_freertos_xeventgroupgetbits": [
+  "371"
+ ],
+ "asr_freertos_xsemaphoregivefromisr": [
+  "371"
+ ],
+ "asr_freertos_xsemaphoretakefromisr": [
+  "371"
+ ],
+ "asr_freertos_xeventgroupclearbitsfromisr": [
+  "371"
+ ],
+ "asr_freertos_xeventgroupgetbitsfromisr": [
+  "371"
+ ],
+ "asr_freertos_xeventgroupwaitbits": [
+  "371"
+ ],
+ "asr_freertos_xqueuereceive": [
+  "371"
+ ],
+ "asr_freertos_vtaskcreate2": [
+  "371"
+ ],
+ "asr_freertos_vtaskdelete2": [
+  "371"
+ ],
+ "asr_freertos_xtimercreate": [
+  "371"
+ ],
+ "asr_freertos_taskfun": [
+  "371"
+ ],
+ "asr_freertos_vportmaxdelay": [
+  "371"
+ ],
+ "asr_freertos_vtasksuspend": [
+  "371"
+ ],
+ "asr_freertos_vtaskresume": [
+  "371"
+ ],
+ "asr_freertos_vtaskresumefromisr": [
+  "371"
+ ],
+ "wt_bian_liang": [
+  "626"
+ ],
+ "wt_jiegouti_1": [
+  "626"
+ ],
+ "wt_return": [
+  "626"
+ ],
+ "wt_include_1": [
+  "626"
+ ],
+ "wt_include_2": [
+  "626"
+ ],
+ "wt_includ_6": [
+  "626"
+ ],
+ "wt_wanneng": [
+  "626"
+ ],
+ "wt_wanneng1": [
+  "626"
+ ],
+ "wt_wanneng2": [
+  "626"
+ ],
+ "wt_minglinc": [
+  "626"
+ ],
+ "wt_minglin": [
+  "626"
+ ],
+ "wt_zijia_a": [
+  "626"
+ ],
+ "wt_zijia_c": [
+  "626"
+ ],
+ "wt_zijia_b": [
+  "626"
+ ],
+ "wt_zhushi_1": [
+  "626"
+ ],
+ "wt_zhushi_2": [
+  "626"
+ ],
+ "wt_uintwei_du": [
+  "626"
+ ],
+ "wt_uintwei_xie": [
+  "626"
+ ],
+ "wt_uintwei_bxie": [
+  "626"
+ ],
+ "wt_zijia_d": [
+  "626"
+ ],
+ "_1": [
+  "725"
+ ],
+ "_222": [
+  "725"
+ ],
+ "shou_fa_fa32": [
+  "537"
+ ],
+ "shou_fa_init32": [
+  "537"
+ ],
+ "shou_fa_fas32": [
+  "537"
+ ],
+ "shou_fa_num32": [
+  "537"
+ ],
+ "shou_fa_shou32": [
+  "537"
+ ],
+ "shou_fa_shuoming32": [
+  "537"
+ ],
+ "shou_fa_jieshou32": [
+  "537"
+ ],
+ "midi_demo_4": [
+  "457"
+ ],
+ "midi_play_diy": [
+  "457"
+ ],
+ "midi_diy": [
+  "457"
+ ],
+ "midi_beat1": [
+  "457"
+ ],
+ "midi_beat0": [
+  "457"
+ ],
+ "midi_demo_0": [
+  "457"
+ ],
+ "midi_demo_3": [
+  "457"
+ ],
+ "midi_demo_2": [
+  "457"
+ ],
+ "midi_demo_1": [
+  "457"
+ ],
+ "midi_play": [
+  "457"
+ ],
+ "midi_init": [
+  "457"
+ ],
+ "haodaai_getlabel": [
+  "366"
+ ],
+ "haodaai_set_algorithm": [
+  "366"
+ ],
+ "haodaai_set_param_num": [
+  "366"
+ ],
+ "haodaai_set_param_blob": [
+  "366"
+ ],
+ "haodaai_set_param_color": [
+  "366"
+ ],
+ "haodaai_getresult": [
+  "366"
+ ],
+ "haodaai_getresult_buf": [
+  "366"
+ ],
+ "haodaai_getqrcodevalue": [
+  "366"
+ ],
+ "haodaai_20classes": [
+  "366"
+ ],
+ "haodaai_card": [
+  "366"
+ ],
+ "haodaai_begin": [
+  "366"
+ ],
+ "haodaai_getresult_buf_get1": [
+  "366"
+ ],
+ "haodaai_getresult_buf_get2": [
+  "366"
+ ],
+ "haodaai_getresult_buf_get3": [
+  "366"
+ ],
+ "jishuan_kuang02": [
+  "547"
+ ],
+ "asr_liquidcrystal_begin": [
+  "493"
+ ],
+ "asr_liquidcrystal_clear": [
+  "493"
+ ],
+ "asr_liquidcrystal_setcursor": [
+  "493"
+ ],
+ "asr_liquidcrystal_printstr": [
+  "493"
+ ],
+ "asr_liquidcrystal_blink_on": [
+  "493"
+ ],
+ "asr_liquidcrystal_blink_off": [
+  "493"
+ ],
+ "asr_liquidcrystal_cursor_on": [
+  "493"
+ ],
+ "asr_liquidcrystal_cursor_off": [
+  "493"
+ ],
+ "asr_liquidcrystal_nodisplay": [
+  "493"
+ ],
+ "asr_liquidcrystal_display": [
+  "493"
+ ],
+ "asr_liquidcrystal_nobacklight": [
+  "493"
+ ],
+ "asr_liquidcrystal_backlight": [
+  "493"
+ ],
+ "wakeup": [
+  "591"
+ ],
+ "w25qx_powerdown": [
+  "591"
+ ],
+ "w25qx_erasesector": [
+  "591"
+ ],
+ "w25qx_eraseblock": [
+  "591"
+ ],
+ "w25qx_erasechip": [
+  "591"
+ ],
+ "w25qx_write": [
+  "591"
+ ],
+ "w25qx_read": [
+  "591"
+ ],
+ "w25q_soft_init": [
+  "591"
+ ],
+ "id_read": [
+  "591"
+ ],
+ "id_control": [
+  "591"
+ ],
+ "asr_dnn": [
+  "418"
+ ],
+ "asrpro_isa_led_off": [
+  "338"
+ ],
+ "asrpro_isa_led_on": [
+  "338"
+ ],
+ "asrpro_isa_led_medium": [
+  "338"
+ ],
+ "asrpro_isa_led_large": [
+  "338"
+ ],
+ "asrpro_isa_led_small": [
+  "338"
+ ],
+ "asr_hc595_init": [
+  "352"
+ ],
+ "asr_hc595_send": [
+  "352"
+ ],
+ "asr_st7789_color": [
+  "387"
+ ],
+ "asr_st7789_clear": [
+  "387"
+ ],
+ "asr_st7789_drawline": [
+  "387"
+ ],
+ "asr_st7789_drawrect": [
+  "387"
+ ],
+ "asr_st7789_drawcircle": [
+  "387"
+ ],
+ "asr_st7789_triangle": [
+  "387"
+ ],
+ "asr_st7789_roundrect": [
+  "387"
+ ],
+ "asr_st7789_setcursor": [
+  "387"
+ ],
+ "asr_st7789_settextcolor": [
+  "387"
+ ],
+ "asr_st7789_settextsize": [
+  "387"
+ ],
+ "asr_st7789_print": [
+  "387"
+ ],
+ "asr_st7789_soft_init": [
+  "387"
+ ],
+ "asr_st7789_showfont": [
+  "387"
+ ],
+ "asr_st7789_setwrap": [
+  "387"
+ ],
+ "asr_st7789_setbgmode": [
+  "387"
+ ],
+ "asr_st7789_set_direction": [
+  "387"
+ ],
+ "asr_st7789_drawpoint": [
+  "387"
+ ],
+ "asr_st7789_showpicture": [
+  "387"
+ ],
+ "asr_st7789_color_block": [
+  "387"
+ ],
+ "asr_st7789_show_qrcode": [
+  "387"
+ ],
+ "asr_st7789_rgb_gbr_order": [
+  "387"
+ ],
+ "rc522_init": [
+  "642"
+ ],
+ "rc522_pcd_code": [
+  "642"
+ ],
+ "rc522_pcd_request": [
+  "642"
+ ],
+ "rc522_pcd_anticoll": [
+  "642"
+ ],
+ "rc522_pcd_select": [
+  "642"
+ ],
+ "rc522_pcd_auth_state": [
+  "642"
+ ],
+ "rc522_pcd_read": [
+  "642"
+ ],
+ "rc522_pcd_write": [
+  "642"
+ ],
+ "rc522_pcd_value": [
+  "642"
+ ],
+ "rc522_pcd_bak_value": [
+  "642"
+ ],
+ "nrf24l01_radio_softspi_init": [
+  "564"
+ ],
+ "nrf24l01_radio_tx_ch": [
+  "564"
+ ],
+ "nrf24l01_radio_tx_add": [
+  "564"
+ ],
+ "nrf24l01_radio_tx_setup": [
+  "564"
+ ],
+ "nrf24l01_radio_rx_ch": [
+  "564"
+ ],
+ "nrf24l01_radio_rx_add": [
+  "564"
+ ],
+ "nrf24l01_radio_rx_setup": [
+  "564"
+ ],
+ "nrf24l01_radio_tx_nbyte": [
+  "564"
+ ],
+ "nrf24l01_radio_rx_nbyte": [
+  "564"
+ ],
+ "nrf24l01_radio_tx_num": [
+  "564"
+ ],
+ "nrf24l01_radio_tx_str": [
+  "564"
+ ],
+ "nrf24l01_radio_tx_name": [
+  "564"
+ ],
+ "nrf24l01_radio_rx_num": [
+  "564"
+ ],
+ "nrf24l01_radio_rx_str": [
+  "564"
+ ],
+ "nrf24l01_radio_rx_name": [
+  "564"
+ ],
+ "nrf24l01_radio_rx_read": [
+  "564"
+ ],
+ "tts_alert": [
+  "808",
+  "627"
+ ],
+ "tts_tone": [
+  "808",
+  "627"
+ ],
+ "tts_speed": [
+  "808",
+  "627"
+ ],
+ "tts_volume": [
+  "808",
+  "627"
+ ],
+ "tts_play_num": [
+  "808",
+  "627"
+ ],
+ "tts_play": [
+  "808",
+  "627"
+ ],
+ "tts_init": [
+  "808",
+  "627"
+ ],
+ "tts_msg": [
+  "808",
+  "627"
+ ],
+ "tts_ring": [
+  "808",
+  "627"
+ ],
+ "tts_action": [
+  "808",
+  "627"
+ ],
+ "tts_querystate": [
+  "808"
+ ],
+ "tts_state": [
+  "808"
+ ],
+ "asrpro_qiege_led": [
+  "341"
+ ],
+ "tm1650_clear": [
+  "341"
+ ],
+ "tm1650_display": [
+  "341"
+ ],
+ "tm1650_displaybit": [
+  "341"
+ ],
+ "liquidcrysta_clear_v103": [
+  "546"
+ ],
+ "liquidcrysta_init_v103": [
+  "546"
+ ],
+ "liquidcrysta_show_char_v103": [
+  "546"
+ ],
+ "liquidcrysta_show_string_v103": [
+  "546"
+ ],
+ "liquidcrysta_show_num_v103": [
+  "546"
+ ],
+ "liquidcrysta_show_float_v103": [
+  "546"
+ ],
+ "v103_liquidcrystal_begin": [
+  "546"
+ ],
+ "v103_liquidcrystal_clear": [
+  "546"
+ ],
+ "v103_liquidcrystal_setcursor": [
+  "546"
+ ],
+ "v103_liquidcrystal_printstr": [
+  "546"
+ ],
+ "v103_liquidcrystal_blink_on": [
+  "546"
+ ],
+ "v103_liquidcrystal_blink_off": [
+  "546"
+ ],
+ "v103_liquidcrystal_cursor_on": [
+  "546"
+ ],
+ "v103_liquidcrystal_cursor_off": [
+  "546"
+ ],
+ "v103_liquidcrystal_nodisplay": [
+  "546"
+ ],
+ "v103_liquidcrystal_display": [
+  "546"
+ ],
+ "v103_liquidcrystal_nobacklight": [
+  "546"
+ ],
+ "v103_liquidcrystal_backlight": [
+  "546"
+ ],
+ "lb_fma_math_var_chinese": [
+  "587"
+ ],
+ "lb_fma_math_t_v_o_in": [
+  "587"
+ ],
+ "lb_mfc_superstring_init": [
+  "587"
+ ],
+ "lb_mfb_countdown_do": [
+  "587"
+ ],
+ "lb_mfb_countdown_get": [
+  "587"
+ ],
+ "lb_mfb_countdown_set": [
+  "587"
+ ],
+ "lbmfa_luoji_x_to_y": [
+  "587"
+ ],
+ "lb_mfc_superstring_geta": [
+  "587"
+ ],
+ "lb_mfc_superstring_savea": [
+  "587"
+ ],
+ "lb_mfc_superstring_qa": [
+  "587"
+ ],
+ "lb_fma_math_out_t_v_o": [
+  "587"
+ ],
+ "lb_fma_math_array_get": [
+  "587"
+ ],
+ "lb_fma_math_array_set": [
+  "587"
+ ],
+ "lb_fma_math_var_create_chinese": [
+  "587"
+ ],
+ "lb_fma_math_define_chinese": [
+  "587"
+ ],
+ "lb_prg_ctrii_count_box": [
+  "587"
+ ],
+ "gc9a01a_color": [
+  "478"
+ ],
+ "gc9a01a_clear": [
+  "478"
+ ],
+ "gc9a01a_drawline": [
+  "478"
+ ],
+ "gc9a01a_drawrect": [
+  "478"
+ ],
+ "gc9a01a_drawcircle": [
+  "478"
+ ],
+ "gc9a01a_triangle": [
+  "478"
+ ],
+ "gc9a01a_roundrect": [
+  "478"
+ ],
+ "gc9a01a_setcursor": [
+  "478"
+ ],
+ "gc9a01a_settextcolor": [
+  "478"
+ ],
+ "gc9a01a_settextsize": [
+  "478"
+ ],
+ "gc9a01a_print": [
+  "478"
+ ],
+ "gc9a01a_soft_init": [
+  "478"
+ ],
+ "gc9a01a_showfont": [
+  "478"
+ ],
+ "gc9a01a_setwrap": [
+  "478"
+ ],
+ "gc9a01a_setbgmode": [
+  "478"
+ ],
+ "gc9a01a_set_direction": [
+  "478"
+ ],
+ "gc9a01a_drawpoint": [
+  "478"
+ ],
+ "gc9a01a_showpicture": [
+  "478"
+ ],
+ "gc9a01a_color_block": [
+  "478"
+ ],
+ "gc9a01a_show_qrcode": [
+  "478"
+ ],
+ "gc9a01a_rgb_gbr_order": [
+  "478"
+ ],
+ "bo_shen2": [
+  "660"
+ ],
+ "bo_shen_int": [
+  "660"
+ ],
+ "bo_shen": [
+  "660"
+ ],
+ "bo_shen3": [
+  "660"
+ ],
+ "bo_shen5": [
+  "660"
+ ],
+ "asr_tm1638_board_begin": [
+  "351"
+ ],
+ "asr_digitnums": [
+  "351"
+ ],
+ "asr_math_number_bit": [
+  "351"
+ ],
+ "asr_inout_onoff": [
+  "351"
+ ],
+ "asr_tm1638_board_display_time": [
+  "351"
+ ],
+ "asr_tm1638_board_display_num": [
+  "351"
+ ],
+ "asr_tm1638_board_display_bit": [
+  "351"
+ ],
+ "asr_tm1638_board_clear": [
+  "351"
+ ],
+ "asr_tm1638_board_display_float": [
+  "351"
+ ],
+ "asr_tm1638_board_read_key": [
+  "351"
+ ],
+ "asr_tm1638_board_write_all_led": [
+  "351"
+ ],
+ "asr_tm1638_board_set_brightness": [
+  "351"
+ ],
+ "asr_flatbitnums": [
+  "351"
+ ],
+ "display_xiaoshu": [
+  "501"
+ ],
+ "shumaguan_init": [
+  "501"
+ ],
+ "shumaguan_clear": [
+  "501"
+ ],
+ "shumaguan_displayzhengshu": [
+  "501"
+ ],
+ "shumaguan_displaybit": [
+  "501"
+ ],
+ "shumaguan_shaomiao": [
+  "501"
+ ],
+ "shumaguan_dian": [
+  "501"
+ ],
+ "wnnhs": [
+  "633"
+ ],
+ "structyes": [
+  "633"
+ ],
+ "enuminits": [
+  "633"
+ ],
+ "yiweicc": [
+  "633"
+ ],
+ "hongdingyi": [
+  "633"
+ ],
+ "structinits": [
+  "633"
+ ],
+ "structbianliang": [
+  "633"
+ ],
+ "unioninits": [
+  "633"
+ ],
+ "enumtbianliang": [
+  "633"
+ ],
+ "wnnhsr": [
+  "633"
+ ],
+ "wnnhsrbak": [
+  "633"
+ ],
+ "wnnhsrun": [
+  "633"
+ ],
+ "bianliang_tyes": [
+  "633"
+ ],
+ "bianliang32_tyes": [
+  "633"
+ ],
+ "tw32_ec11_kuaiman": [
+  "608"
+ ],
+ "tw32_ec11_jisuan": [
+  "608"
+ ],
+ "tw32_ec11_shezhi": [
+  "608"
+ ],
+ "asr__hc595_send_x_y": [
+  "511"
+ ],
+ "asr_hc595_sendbit_": [
+  "511"
+ ],
+ "asr_hc595_sendbyte_": [
+  "511"
+ ],
+ "asr_hc595_sendarr_": [
+  "511"
+ ],
+ "asr_hc595_qingchu_": [
+  "511"
+ ],
+ "asr_hc595init_": [
+  "511"
+ ],
+ "asrpro_serial": [
+  "784"
+ ],
+ "csb": [
+  "658"
+ ],
+ "asrpro_hsd_led_wei": [
+  "339"
+ ],
+ "asrpro_hsd_led_zhong": [
+  "339"
+ ],
+ "asrpro_hsd_led_gao": [
+  "339"
+ ],
+ "stc_jilian_yinjiao": [
+  "639"
+ ],
+ "stc_quankai_quanguan": [
+  "639"
+ ],
+ "stc_qing_chu_shan": [
+  "639"
+ ],
+ "stc_xianshi_shuju": [
+  "639"
+ ],
+ "stc_liang_du": [
+  "639"
+ ],
+ "stc_init_7219": [
+  "639"
+ ],
+ "zd": [
+  "482"
+ ],
+ "sub_wise": [
+  "613"
+ ],
+ "add_wise": [
+  "613"
+ ],
+ "and_wise": [
+  "613"
+ ],
+ "or_wise": [
+  "613"
+ ],
+ "and_ope": [
+  "613"
+ ],
+ "or_ope": [
+  "613"
+ ],
+ "add_ope": [
+  "613"
+ ],
+ "sub_ope": [
+  "613"
+ ],
+ "smarthome": [
+  "578"
+ ],
+ "xxx_init": [
+  "578"
+ ],
+ "xxx2_init": [
+  "578"
+ ],
+ "ws2812_demo_33": [
+  "584"
+ ],
+ "customserialvoice": [
+  "783"
+ ],
+ "irsendrev_send_raw": [
+  "512"
+ ],
+ "bcd_to_dec": [
+  "582"
+ ],
+ "dec_to_bcd": [
+  "582"
+ ],
+ "ascii_to_bcd": [
+  "582"
+ ],
+ "bcd_to_ascii": [
+  "582"
+ ],
+ "inttocharpoint": [
+  "652",
+  "716"
+ ],
+ "freecharpoint": [
+  "652",
+  "716"
+ ],
+ "newlocalcharpointtypevalue": [
+  "652",
+  "716"
+ ],
+ "insertnull": [
+  "652",
+  "716"
+ ],
+ "isstringequals": [
+  "652",
+  "716"
+ ],
+ "newglobalcharpointtypevalue": [
+  "652",
+  "716"
+ ],
+ "tw32_biaoming": [
+  "606"
+ ],
+ "tw32_erweibiao": [
+  "606"
+ ],
+ "tw32_chabiao": [
+  "606"
+ ],
+ "tw32__lvbo": [
+  "606"
+ ],
+ "rf_receive_init": [
+  "609"
+ ],
+ "rf_receive_pin_enable": [
+  "609"
+ ],
+ "rf_receive_pin_available": [
+  "609"
+ ],
+ "rf_receive_pin_received_value": [
+  "609"
+ ],
+ "rf_receive_pin_received_bit_length": [
+  "609"
+ ],
+ "rf_receive_pin_received_protocol": [
+  "609"
+ ],
+ "rf_receive_pin_disable": [
+  "609"
+ ],
+ "rf_receive_pin_reset_available": [
+  "609"
+ ],
+ "rf_receive_pin_received_delay": [
+  "609"
+ ],
+ "rf_receive_pin_received_rawdata": [
+  "609"
+ ],
+ "rf_receive_pin_set_receive_tolerance": [
+  "609"
+ ],
+ "rf_transmit_init": [
+  "609"
+ ],
+ "rf_transmit_pin_send_1527": [
+  "609"
+ ],
+ "rf_transmit_pin_send_2262": [
+  "609"
+ ],
+ "rf_transmit_pin_send_dooya": [
+  "609"
+ ],
+ "rf_transmit_pin_send_dooya_control": [
+  "609"
+ ],
+ "rf_transmit_pin_send_dooya_match_code": [
+  "609"
+ ],
+ "rf_transmit_pin_send_dooya_cmd": [
+  "609"
+ ],
+ "return_0": [
+  "617"
+ ],
+ "goto_pro": [
+  "617"
+ ],
+ "break": [
+  "617"
+ ],
+ "return_1": [
+  "617"
+ ],
+ "goto_mark": [
+  "617"
+ ],
+ "zixuexi": [
+  "730"
+ ],
+ "example_value_input": [
+  "730"
+ ],
+ "define_name2": [
+  "623"
+ ],
+ "define_char": [
+  "623"
+ ],
+ "define_name": [
+  "623"
+ ],
+ "asr_demo": [
+  "487"
+ ],
+ "asr_pcb": [
+  "487"
+ ],
+ "asr_img": [
+  "487"
+ ],
+ "hardware_midi_set_ins_type": [
+  "731"
+ ],
+ "hardware_midi_send": [
+  "731"
+ ],
+ "hardware_midi_send_percussion": [
+  "731"
+ ],
+ "midi_channel": [
+  "731"
+ ],
+ "midi_timbre": [
+  "731"
+ ],
+ "midi_timbre_percussion": [
+  "731"
+ ],
+ "midi_scale": [
+  "731"
+ ],
+ "midi_diacritical": [
+  "731"
+ ],
+ "moonwind_ksoftiic_restart": [
+  "650"
+ ],
+ "moonwind_ksoftiic_start": [
+  "650"
+ ],
+ "moonwind_ksoftiic_init": [
+  "650"
+ ],
+ "moonwind_ksoftiic_stop": [
+  "650"
+ ],
+ "moonwind_ksoftiic_read": [
+  "650"
+ ],
+ "moonwind_ksoftiic_write": [
+  "650"
+ ],
+ "ntcxx_init": [
+  "618"
+ ],
+ "readtemper": [
+  "618"
+ ],
+ "readkelvin": [
+  "618"
+ ],
+ "readfahrenheit": [
+  "618"
+ ],
+ "haodaaipro_waitdevicereadyok": [
+  "790"
+ ],
+ "haodaaipro_visionbegin": [
+  "790"
+ ],
+ "haodaaipro_get_result": [
+  "790"
+ ],
+ "haodaaipro_get_result_num": [
+  "790"
+ ],
+ "haodaaipro_card_recognizer_get": [
+  "790"
+ ],
+ "haodaaipro_classifier_get": [
+  "790"
+ ],
+ "haodaaipro_color_recognizer_get": [
+  "790"
+ ],
+ "haodaaipro_face_recognizer_get": [
+  "790"
+ ],
+ "haodaaipro_find_apriltags_get": [
+  "790"
+ ],
+ "haodaaipro_find_blobs_get": [
+  "790"
+ ],
+ "haodaaipro_find_qrcode_get": [
+  "790"
+ ],
+ "haodaaipro_find_sport_get": [
+  "790"
+ ],
+ "haodaaipro_hand_keys_detection_get": [
+  "790"
+ ],
+ "haodaaipro_line_tracking_get": [
+  "790"
+ ],
+ "haodaaipro_ocr_get": [
+  "790"
+ ],
+ "haodaaipro_pose_detection_get": [
+  "790"
+ ],
+ "haodaaipro_self_learning_get": [
+  "790"
+ ],
+ "haodaaipro_face_recognizer_set": [
+  "790"
+ ],
+ "haodaaipro_color_recognizer_set_num": [
+  "790"
+ ],
+ "haodaaipro_find_blobs_set_num": [
+  "790"
+ ],
+ "haodaaipro_find_blobs_set": [
+  "790"
+ ],
+ "haodaaipro_color_recognizer_set": [
+  "790"
+ ],
+ "haodaaipro_classifier_enum": [
+  "790"
+ ],
+ "haodaaipro_card_recognizer_enum": [
+  "790"
+ ],
+ "haodaaipro_color_recognizer_enum": [
+  "790"
+ ],
+ "haodaaipro_init_soft_iic": [
+  "790"
+ ],
+ "haodaaipro_custom_get": [
+  "790"
+ ],
+ "bmp280_begin": [
+  "636"
+ ],
+ "asr_dnn_asreasy": [
+  "782"
+ ],
+ "ili9341_set_direction_n": [
+  "989"
+ ],
+ "ili9341_soft_init": [
+  "989"
+ ],
+ "ili9341_color": [
+  "989"
+ ],
+ "ili9341_clear": [
+  "989"
+ ],
+ "ili9341_drawline": [
+  "989"
+ ],
+ "ili9341_drawrect": [
+  "989"
+ ],
+ "ili9341_drawcircle": [
+  "989"
+ ],
+ "ili9341_triangle": [
+  "989"
+ ],
+ "ili9341_roundrect": [
+  "989"
+ ],
+ "ili9341_setcursor": [
+  "989"
+ ],
+ "ili9341_settextcolor": [
+  "989"
+ ],
+ "ili9341_settextsize": [
+  "989"
+ ],
+ "ili9341_print": [
+  "989"
+ ],
+ "ili9341_showfont": [
+  "989"
+ ],
+ "ili9341_setwrap": [
+  "989"
+ ],
+ "ili9341_setbgmode": [
+  "989"
+ ],
+ "ili9341_set_direction": [
+  "989"
+ ],
+ "ili9341_drawpoint": [
+  "989"
+ ],
+ "ili9341_showpicture": [
+  "989"
+ ],
+ "ili9341_color_block": [
+  "989"
+ ],
+ "ili9341_showqrcode": [
+  "989"
+ ],
+ "ili9341_set_rgb": [
+  "989"
+ ]
+}

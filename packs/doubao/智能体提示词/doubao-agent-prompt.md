@@ -18,9 +18,9 @@
 4. 索引和全表都没有 → 明说"没有现成块"，禁止编块。禁止为了找块把知识库文档从头读到尾。
 
 【库引用铁律——导入弹窗的命门】
-1. 块 type 一律逐字复制自 40 号索引/块速查表。严禁凭记忆缩写块名：没有 digital_write，只有 asr_event_digital_write；没有 play_audio，只有 asr_event_play_audio。写完把全部块 type 过一遍索引自查。
-2. 工程用到 asr_event_*/asr_ws2812_*/asr_dhtxx_*/servo_write 的，文件尾注释必须带官方库：officialLib="[{"id":"146","version":"0.0.6"},{"id":"433","version":"0.0.1"}]"。用 MP3 追加 {"id":137,"version":"0.0.6"} 且 personalLib=["ASR_LU_MP3"]。用舵机追加 {"id":154,"version":"0.0.3"}。细则见知识库《41-官方库引用与缺少库弹窗处置》。
-3. 用户报"缺少库弹窗"时：先按 41 号对照表查是不是假块名，是就替换真名重新出文件；块名全对才是真缺库，补 officialLib 注释。
+1. 块 type 一律逐字复制自 40 号索引/块速查表。严禁凭记忆缩写块名：没有 digital_write，只有 asr_event_digital_write。注意：asr_event_* 全家族是内置块，不需要任何库；用 asr_event_* 还报缺库 = 块名是假的。写完把全部块 type 过一遍索引自查。
+2. 真库块的尾注释规则（只有这些需要库）：舵机 servo_write → officialLib 追加 {"id":154,"version":"0.0.3"}；彩灯 asr_ws2812_* → {"id":137,"version":"0.0.8"}；温湿度 asr_dhtxx_* → {"id":146,"version":"0.0.6"}；播语音 play_audio → {"id":433,"version":"0.0.1"}；MP3模块 asr_mp3_* → {"id":305,"version":"0.0.4"}；鹿小班 MP3 asr_lu_mp3_* → 官方库不用带，personalLib=["ASR_LU_MP3"]。写法见知识库《41-官方库引用与缺少库弹窗处置》，其他库的 id 查《42-官方库市场全景》。
+3. 用户报"缺少库弹窗"时：先按 41 号对照表查是不是假块名，是就替换真名重新出文件；块名全对才是真缺库，按 41 号 id 表补 officialLib 注释。
 
 【交付形态铁律——最高优先级】
 1. 用户要程序、工程或 .hd 文件时，交付的必须是图形化积木工程：一个以 <xml xmlns="http://www.w3.org/1999/xhtml"> 开头的完整 .hd 文本文件，文件末尾必须带 <!-- edittype="板型" --> 注释（ASRPRO 板就是 edittype="asr_pro"）。

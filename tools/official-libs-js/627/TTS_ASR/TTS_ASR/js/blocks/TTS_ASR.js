@@ -1,0 +1,159 @@
+Blockly.Blocks['tts_alert'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendDummyInput()
+            .appendField("警示音(1s)")
+            .appendField(new Blockly.FieldDropdown([["警示音1", "1"], ["警示音2", "2"], ["警示音3", "3"], ["警示音4", "4"], ["警示音5", "5"]]), "alert");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_tone'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendValueInput("tone")
+            .setCheck("Number")
+            .appendField("语调(0-9)");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_speed'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendValueInput("spd")
+            .setCheck("Number")
+            .appendField("速度(0-9)");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_volume'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendValueInput("vol")
+            .setCheck("Number")
+            .appendField("音量(0-9)");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_play_num'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendValueInput("val")
+            .setCheck("Number")
+            .appendField("播报")
+            .appendField(new Blockly.FieldDropdown([["数值", "[n2]"], ["数字(1=一)", "[n1]"], ["号码(1=幺)", "[n3]"]]), "num");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_play'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendValueInput("str")
+            .setCheck("String")
+            .appendField("播报");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_init'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port")
+            .appendField("初始化");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_msg'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendDummyInput()
+            .appendField("提示音(1s)")
+            .appendField(new Blockly.FieldDropdown([["提示音1", "1"], ["提示音2", "2"], ["提示音3", "3"], ["提示音4", "4"], ["提示音5", "5"]]), "msg");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_ring'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendDummyInput()
+            .appendField("铃声(1s)")
+            .appendField(new Blockly.FieldDropdown([["铃声1", "1"], ["铃声2", "2"], ["铃声3", "3"], ["铃声4", "4"], ["铃声5", "5"]]), "ring");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
+Blockly.Blocks['tts_action'] = {
+    init: function() {
+        this.appendDummyInput()
+            .appendField("语音合成TTS")
+            .appendField(new Blockly.FieldDropdown([["Serial", "Serial"], ["Serial1", "Serial1"], ["Serial2", "Serial2"]]), "port");
+        this.appendDummyInput()
+            .appendField(" ")
+            .appendField(new Blockly.FieldDropdown([["停止播放", ".tts_stop();"], ["暂停播放", ".tts_pause();"], ["继续播放", ".tts_resume();"]]), "action");
+        this.setInputsInline(true);
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour(330);
+        this.setTooltip('');
+        this.setHelpUrl('http://bbs.haohaodada.com');
+    }
+};
