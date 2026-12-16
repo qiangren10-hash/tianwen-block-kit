@@ -31,6 +31,8 @@ description: 天问Block（好好搭搭 twen51 出品的单片机图形化编程
 
 理解任意 .hd：`python universal/hd_understand.py <工程.hd>`，自动识别图形XML还是字符代码，解析语音配置/引脚/状态机/设计意图并判断转图形可行性。用户发来 .hd 要你看懂时先用它，详见 `13-hd-understanding.md`。
 
+意图推断：`python universal/intent_trace.py <代码.hd> --prompt <提示词.txt>`，从代码+原始提示词反推用户意图（功能/硬件/架构/质量），输出对齐矩阵和固化经验。用户要"看懂我意图/对齐提示词"时用，详见 `14-intent-inference.md`。
+
 ## 接入能力
 
 ### 1. 查官方资料（MCP）

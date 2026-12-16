@@ -95,12 +95,14 @@ MCP 需用户在连接器页信任后才会激活。若工具不可用，可直�
 - `references/11-annotated-examples.md`：带逐行中文注释的官方示范代码，理解代码↔图形块↔配置对应关系。
 - `references/12-code-to-blocks.md`：字符编程→图形编程逆向转换（c2hd.py）的原理、可逆边界、用法。用户要"字符转图形/代码变积木"时读这篇。
 - `references/13-hd-understanding.md`：.hd 两种形态（图形XML/字符代码）区分与理解方法、注释里的设计意图、真实案例。用户发来任意 .hd 要你"看懂"时必读。
+- `references/14-intent-inference.md`：意图推断方法——从代码+原始提示词反推用户意图、对齐矩阵、经验固化。用户要"看懂我的意图/逆向提示词/对齐推断"时读这篇。
 - `references/_blocks_raw.json`：机器可读的块定义数据（block_lookup 的数据源）。
 - `references/tianwen-skill-spec.md`：天问元智 SKILL.md 技能的完整制作规范（来自官方 Models 技能制作指南）。
 - `scripts/hd_tool.py`：.hd 工程辅助（list 列块 / validate 校验 / set-field 改字段）。
 - `scripts/block_lookup.py`：图形块注释查询（search 关键词 / get 块详情，覆盖 2871 块）。
 - `scripts/c2hd.py`：字符编程→图形编程逆向转换器（C 代码反推 .hd 图形工程，ASRPRO 高保真）。
 - `scripts/hd_understand.py`：.hd 文件 AI 理解器（自动识别图形/字符，解析配置/引脚/状态机/设计意图，输出可读报告）。拿到任意 .hd 先用它理解。
+- `scripts/intent_trace.py`：意图推断器（代码+原始提示词 → 四类意图逆向 + 对齐矩阵 + 可复用规格）。用户要"看懂我的意图/对齐提示词"时用，可加 --prompt 给提示词。
 - `scripts/find_mcp.py`：内置 MCP 接口发现器（自动找本机天问 mcp.json）。
 - `scripts/tianwen_mcp_client.py`：官方 MCP 降级客户端（无连接器时仍能查范例/手册）。
 - 官方 MCP 配置源：`C:\twenblock\mcp.json`、`C:\twenblock\twen\mcp.json`。

@@ -37,6 +37,7 @@ tianwen-block-kit/
 │   ├── block_lookup.py      图形块注释查询器（2871个块）
 │   ├── c2hd.py              字符编程→图形编程逆向转换器
 │   ├── hd_understand.py     .hd 文件 AI 理解器（识别图形/字符，输出可读报告）
+│   ├── intent_trace.py      意图推断器（代码+提示词→意图逆向+对齐+经验固化）
 │   ├── tianwen_mcp_client.py  底层 MCP 客户端
 │   ├── hd_tool.py           .hd 工程处理
 │   ├── requirements.txt

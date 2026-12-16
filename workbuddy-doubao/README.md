@@ -37,6 +37,7 @@
 
 - [doubao-agent-prompt.md](doubao-agent-prompt.md)：通用天问Block 编程助手
 - [hd-reader-agent-prompt.md](hd-reader-agent-prompt.md)：专门的 **.hd 文件解读助手**，能区分图形/字符两种 .hd、读懂注释里的设计意图、和 c2hd 联动判断转图形可行性
+- [intent-inference-agent-prompt.md](intent-inference-agent-prompt.md)：**意图推断助手**，输入代码 + 原始提示词，反推用户意图、做对齐矩阵、把反复提点的经验固化成可复用规格
 
 复制人设指令到豆包智能体设定，把 `knowledge-base/*.md` 上传到知识库并开启知识库检索。
 
