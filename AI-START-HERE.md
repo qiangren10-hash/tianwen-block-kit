@@ -43,12 +43,12 @@ tianwen-block-kit/
 ├── corpus/                 ← 151 个语料工程按板型分目录 + INDEX.md 总索引
 │   ├── asr_pro/ (107)  asr_pro_e/ (13)  twen_asr/ (17)  asr_procode/ (10)  other/ (4)
 │   └── _provenance-*.json  ← 溯源（一般不用读）
-├── knowledge-base/         ← 27 篇深度文档 + golden-samples/ 精选范本
+├── knowledge-base/         ← 28 篇深度文档 + golden-samples/ 精选范本（10 个）
 │   └── _blocks_raw.json    ← 机器层（块数据库，脚本用；AI 别直接读它）
-├── tools/
-├── universal/              ← 工具脚本（block_lookup / hd_tool / c2hd / hd_understand / intent_trace）
-│   └── attachments_v5/     ← 出厂资料原件（大文件，不入 git 的在 official-hd/）
-└── deepseek-harness/ workbuddy-doubao/ ← 平台适配层
+├── universal/              ← 工具脚本：block_lookup / hd_tool / c2hd / hd_understand / intent_trace
+├── tools/                  ← attachments_v5 出厂资料（40MB 手册已转 28 篇，PDF 不入 git）
+│   └── official-hd/ official-repos/ ← 大文件归档（gitignore，不入 git）
+└── deepseek-harness/  workbuddy-doubao/  ← 平台适配层
 ```
 
 ## 用户工作习惯（三平台分工）
