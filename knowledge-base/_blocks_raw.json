@@ -33121,6 +33121,201 @@
    "source": "corpus-observed (github-hd-corpus, no official def)",
    "helpUrl": null,
    "extra": {}
+  },
+  "c51_set_any": {
+   "type": "c51_set_any",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "value"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 5,
+   "observed_fields": {
+    "NAME": 5,
+    "NUM": 5
+   },
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "math_bit": {
+   "type": "math_bit",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "A"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 29,
+   "observed_fields": {
+    "OP": 29,
+    "NUM": 29
+   },
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "controls_repeat1": {
+   "type": "controls_repeat1",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [],
+   "extra": {
+    "statements": [
+     "DO"
+    ]
+   },
+   "observed_count": 1,
+   "observed_fields": {},
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "ch32v_ws2812_pixel_init": {
+   "type": "ch32v_ws2812_pixel_init",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "num_leds",
+    "port"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 1,
+   "observed_fields": {
+    "NUM": 1,
+    "PIN": 1
+   },
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "ch32v_ws2812_setbrightness": {
+   "type": "ch32v_ws2812_setbrightness",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "light"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 2,
+   "observed_fields": {
+    "NUM": 2
+   },
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "ch32v_ws2812_rainbowcycle": {
+   "type": "ch32v_ws2812_rainbowcycle",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "port",
+    "wait"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 1,
+   "observed_fields": {
+    "NUM": 1,
+    "PIN": 1
+   },
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "math_map": {
+   "type": "math_map",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "num"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 1,
+   "observed_fields": {},
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "ch32v_ws2812_pixel_set_color2": {
+   "type": "ch32v_ws2812_pixel_set_color2",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "num"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 14,
+   "observed_fields": {
+    "NUM": 14
+   },
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "get_array2_value": {
+   "type": "get_array2_value",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "line",
+    "list"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 6,
+   "observed_fields": {
+    "NUM": 12,
+    "list_name": 6
+   },
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "ch32v_ws2812_pixel_show": {
+   "type": "ch32v_ws2812_pixel_show",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "port"
+   ],
+   "extra": {
+    "statements": []
+   },
+   "observed_count": 5,
+   "observed_fields": {
+    "PIN": 5
+   },
+   "source": "oshwhub-2026-12 (no official def)"
+  },
+  "onebutton_interrupt": {
+   "type": "onebutton_interrupt",
+   "message": "",
+   "tooltip": "",
+   "helpUrl": null,
+   "args": [
+    "PIN",
+    "STATE"
+   ],
+   "extra": {
+    "statements": [
+     "DO"
+    ]
+   },
+   "observed_count": 3,
+   "observed_fields": {
+    "PIN": 6,
+    "mode": 3
+   },
+   "source": "oshwhub-2026-12 (no official def)"
   }
  }
 }
