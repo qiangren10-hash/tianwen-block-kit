@@ -1,8 +1,8 @@
 # tianwen-block-kit
 
-让 AI 接入天问Block 图形化编程的通用工具包。一套知识库，三个平台版本，一个通用 MCP Server。
+> 天问Block 图形化编程 AI 接入工具包：一套共享知识库 + 通用 MCP Server + 多平台适配，让各类 AI 都能查官方资料、读写 `.hd` 图形工程。
 
-天问Block 是好好搭搭（twen51）出品的单片机图形化编程 IDE，支持 STC 全系列 51、32 位 ARM、RISC-V（ASRPRO 语音、ESP32C3、CH32V003 等）。本工具包把"查官方资料 + 生成图形工程 + 扩展生态"的能力封装好，让 Claude / WorkBuddy / 豆包 / Trae / DeepSeek Harness 等都能接入。
+天问Block 是好好搭搭（twen51）出品的单片机图形化编程 IDE，覆盖 STC 全系列 51、32 位 ARM、RISC-V（ASRPRO 语音、ESP32C3、CH32V003 等）。本工具包把"查官方资料、生成图形工程、字符转图形、图形块注释查询"封装成可复用能力：同一套知识库提供四种形态——标准 MCP Server、零依赖 CLI、SKILL.md 技能、智能体提示词与项目规则，适配豆包、WorkBuddy、Trae、DeepSeek Harness、Claude 等客户端。
 
 ## 核心能力
 
