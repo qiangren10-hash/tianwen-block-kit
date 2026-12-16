@@ -1,0 +1,20 @@
+[
+ {
+  "record_id": "forum-t734-l0",
+  "source_type": "official_forum",
+  "source_url": "https://www.haohaodada.com/new/bbs/forum.php?mod=viewthread&tid=734",
+  "source_title": "ASRPRO常见问题及解决方案汇总 - 天问Block常见问题 -  好好搭搭论坛 -  好好搭搭在线",
+  "author": "?",
+  "publish_time": "",
+  "crawl_time": "2026-12-16 17:30:43",
+  "access_status": "public",
+  "evidence_level": "C",
+  "verification_status": "待验证",
+  "raw_text": "本帖最后由 hcm0915 于 2026-3-27 15:34 编辑 \n\n\n\n 【推荐阅读】入门了解及资源汇总： 天问Block 常见问题+资料汇总 \n\r\n \n\r\n1. ASRPRO不显示串口/安装驱动失败 \n\r\n解决方法： https://www.yuque.com/twen51/asrpro/slxywo2hi295viuv?0=1 \n\r\n \n\r\n2. ASRPRO下载程序失败 \n\r\n解决方法： https://www.yuque.com/twen51/asrpro/slxywo2hi295viuv?0=1 \n\r\n \n\r\n3. ASRPRO 程序错误问题 \n\r\n解决方法：参考范例代码修复，或咨询其他群友\n\r\n\n\r\n4. ASRPRO如何一键替换语音、语音替换、替换音频、替换MP3、使用录制的声音 \n\r\n解决方法： https://www.yuque.com/twen51/asrpro/pk6cyfp5mrlzz0hc?0=1 \n\r\n \n\r\n5. ASRPRO打断功能设置 \n\r\n解决方法： https://www.yuque.com/twen51/asrpro/do4zi6v6xs07u75y?0=1 \n\r\n \n\r\n6. 天问Block 双击没有任何反应（网络重置）或闪退、扩展加载失败 \n\r\n解决方法： https://www.yuque.com/twen51/asrpro/cnfvgshsraecbdl8?0=1 \n\r\n \n\r\n7. ASRPRO实现语音随机回复 \n\r\n解决方法： https://www.yuque.com/twen51/asrpro/acxmg7yo6syes9r8?0=1 \n\r\n \n\r\n8. ASRPRO 资料查找（范例代码/编程手册/芯片手册/原理图/学习视频） \n\r\n解决方法：范例代码在软件菜单栏左侧，其他资料在软件右上角更多里。\n\r\n\n\r\n9. ASRPRO 加技术群咨询  QQ技术群为：954461599\n\r\n\n\r\n10. 购买链接： https://item.taobao.com/item.htm?id=676711841241 \n\r\n \n\r\n11. ASRPRO随机回复方法 \n\r\n解决方案： https://www.yuque.com/twen51/asrpro/acxmg7yo6syes9r8 \n\r\n \n\r\n12. ASRPRO多音字处理 \n\r\n解决方案： https://www.yuque.com/twen51/asrpro/leglvacutefkggdu \n\r\n \n\r\n13. ASRPRO串口驱动问题 \n\r\n解决方案： https://www.yuque.com/twen51/asrpro/ql140qk6w17ulhou \n\r\n \n\r\n14. ASRPRO芯片发热、芯片损坏/烧坏问题 \n\r\n解决方案： https://www.yuque.com/twen51/asrpro/rksbttu0zsigfa1v \n\r\n \n\r\n15. 天问Block联网失败、登录失败、闪退问题 \n\r\n解决方案： https://www.yuque.com/twen51/asrpro/cnfvgshsraecbdl8 \n\r\n\n\r\n16. ASRPRO 独立于软件的单独下载方法 \n\r\n解决方案：在桌面【天问Block】图标鼠标右键，菜单选择【打开文件位置】，在天问Block 安装目录下，找到 【asrpro】文件夹，文件夹下的 【makebin.exe】就是独立的下载工具，【fw.bin】就是当前项目的固件，可以把两个文件复制出来使用，选择连接的设备端口和固件，点击【烧写】即可。\n\r\n\n\r\n17. ASRPRO、TWEN-ASR编译下载时提示编译文件丢失、点击编译报错。 \n\r\n 解决方案： https://haohaodada.com/new/bbs/forum.php?mod=viewthread&tid=793 \n\r\n\n\r\n 18. ASRPRO无法下载程序； \n\r\n 解决方案： \n\r\n （1）提示是否连接设备 ASRPRO ：①注意分清ASR-ONE和ASRPRO；②Lu-asr01和Lu-ASR Pro已自带CH340，只需USB直接连接电脑；③如果是使 用了STC-LINK ，Lu-asr01或 Lu-ASR Pro开发板，把连接的外设全部拔掉，重新下载试试！④其他下载器（USB转串口TTL、CH340、cq210x等），最好是等提示连接ASR时，才把4条线一起插到ASR上！如果失败，交换TX RX，再重新操作一次！ \n\r\n （2）一直卡在编译提示：尝试关闭杀毒软件，要重新下载试试！ \n\r\n （3）错误提示：5；拔掉下载器重插后，重新下载！ \n\r\n （4）错误提示：31；可能是USB线太长，导致数据不稳定，去除USB延长线重新下载试试！ \n\r\n （5） 错误提示：121；选错串口,请重新选择正确的串口。\n\r\n（6）其他提示：请尝试重装串口驱动和重启电脑，或者用其他电脑测试！ \n\r\n （7）未使用天问STC-LINK下载器，请确保自己的下载器性能达到1.5兆波特率，并按照手册确保接线正确可靠，在下载连接过程中自行正确把握断电冷启动时机。 \n\r\n （8）最好不要插USB扩展器和延长线！\n\r\n \r\n \r\n\r\n \r\n\r\n \r\n \r\n 产品是否需STC-Link连接编译下载图.png (394.73 KB, 下载次数: 12348) \r\n \r\n 下载附件 \r\n\r\n \r\n\r\n 2023-5-22 11:32 上传",
+  "ai_summary": "",
+  "芯片型号": "ASRPRO",
+  "开发板型号": "",
+  "报错原文": "",
+  "note": ""
+ }
+]
