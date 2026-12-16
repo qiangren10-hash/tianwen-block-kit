@@ -156,3 +156,5 @@
 | asr_pro | xuancong84__OpenSmartHome__tools__asr-pro__smarthome.hd | xuancong84/OpenSmartHome | xuancong84__OpenSmartHome/tools__asr-pro__smarthome.hd | asr_pro | XML | 703 |
 | asr_pro | xuancong84__OpenSmartHome__tools__asr-pro__smarthome.template.hd | xuancong84/OpenSmartHome | xuancong84__OpenSmartHome/tools__asr-pro__smarthome.template.hd | asr_pro | XML | 535 |
 | asr_pro | xuancong84__OpenSmartHome__tools__voice__for_tts.hd | xuancong84/OpenSmartHome | xuancong84__OpenSmartHome/tools__voice__for_tts.hd | asr_pro | XML | 223 |
+| jayxtt999__arspro_esp8266__语音控制电脑开关机.hd | jayxtt999/arspro_esp8266 | asr/ars.hd | 98 |
+| aneysha-w__voice-control-fan__1-9.语音控制单路电机驱动.hd | aneysha-w/asrpro-voice-control-fan | 1-9.语音控制单路电机驱动.hd | 7 |
