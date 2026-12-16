@@ -24,6 +24,7 @@
 | 13 | [.hd 两种形态与 AI 理解](13-hd-understanding.md) | .hd 后缀歧义（图形XML/字符代码）、读法、注释里的设计意图、真实案例 |
 | 14 | [意图推断](14-intent-inference.md) | 从代码+原始提示词反推用户意图、对齐矩阵、经验固化（intent_trace.py） |
 | 15 | [用户偏好档案](15-user-preference-profile.md) | 真实对齐得出的 ASRPRO 语音机器人默认执行清单与反复提点经验 |
+| 16 | [黄金范本](16-golden-sample.md) | 丰丰字符工程完整范本（16-golden-sample-fengfeng.hd）+ play_audio 异步教训 + 工程模式解读 |
 
 机器可读数据：`_blocks_raw.json`（全部块定义的 JSON，供 `universal/block_lookup.py` 查询）。
 
