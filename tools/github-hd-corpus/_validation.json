@@ -1,0 +1,908 @@
+[
+ {
+  "file": "tools/github-hd-corpus/2827700630__shiboqi/示波器.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/AAZl3l4__IOT-ESP32CAM/IOT-PZ.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 12
+ },
+ {
+  "file": "tools/github-hd-corpus/AAZl3l4__IOT-ESP32CAM/IOT.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/AlexanderTsui__DanceRobot_final/voice_recg_DanceRobot.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/aystmjz__Smart-Wake-Up-Light/ASRPRO__ASRPRO.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 143
+ },
+ {
+  "file": "tools/github-hd-corpus/bobbycumt__innovation-Competition/快递分拣__语音程序.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 27
+ },
+ {
+  "file": "tools/github-hd-corpus/CocoDrama__F405-Smart-Home/ASRPRO语音指令.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 18
+ },
+ {
+  "file": "tools/github-hd-corpus/cteamx__JinTime/ASRPRO.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 10
+ },
+ {
+  "file": "tools/github-hd-corpus/cy2016-1__desktop-dog/1.智能语音对话.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 16
+ },
+ {
+  "file": "tools/github-hd-corpus/datawhalechina__whale-bot/WhaleBot智能鲸鱼小车__hardware__天问ASRPRO__天问ASRPRO.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 151
+ },
+ {
+  "file": "tools/github-hd-corpus/derricktsai0904__Arduino/08. 紅外線發送以及接收__03.語音控制紅外線發射__紅外線控制家電_1211.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 20
+ },
+ {
+  "file": "tools/github-hd-corpus/DIYSmartHome8__Asrpro-ESP8266/ASRPro__ESP8266_ASRPRO.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 105
+ },
+ {
+  "file": "tools/github-hd-corpus/Dustin-Hayes-Hong__Smart_home_control_system_based_on_stm32/智能家居控制系统.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 27
+ },
+ {
+  "file": "tools/github-hd-corpus/hongtiansun__Smart_home/智能家居项目设计.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 162
+ },
+ {
+  "file": "tools/github-hd-corpus/HuilliLiu__The-Illusion-of-Control/Voice command writing.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 313
+ },
+ {
+  "file": "tools/github-hd-corpus/Jacakebum__NextPalCode/天问语音包__NextPal语音交互.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 33
+ },
+ {
+  "file": "tools/github-hd-corpus/jitaosky__STM32-IntelligentFan/5.语音对应程序__fan.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 30
+ },
+ {
+  "file": "tools/github-hd-corpus/larythks__desktop_dog/Keil5代码__天问语音代码__天问语音代码.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 281
+ },
+ {
+  "file": "tools/github-hd-corpus/larythks__desktop_dog/天问语音代码__天问语音代码.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 281
+ },
+ {
+  "file": "tools/github-hd-corpus/lhx66__signal_identify/语音模块__示波器控制代码.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 37
+ },
+ {
+  "file": "tools/github-hd-corpus/linbeiyao__HAL_Drive/ASRPRO__语音模块部分.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 140
+ },
+ {
+  "file": "tools/github-hd-corpus/liuhuapiaoyuan__esp32-ai-demos/client__esp-ai__examples__asrpro-wakeup__voice.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 8
+ },
+ {
+  "file": "tools/github-hd-corpus/liuhuapiaoyuan__esp32-ai-demos/client__esp-ai__examples__diy-server__voice.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 8
+ },
+ {
+  "file": "tools/github-hd-corpus/LJRice__Bugtuituitui-pcb_detect/语音程序.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 63
+ },
+ {
+  "file": "tools/github-hd-corpus/lookc4__pet-water-dispenser/1.智能语音对话.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 5
+ },
+ {
+  "file": "tools/github-hd-corpus/Lucian-ming__smart-fans/firmware__asr_pro__智能语音风扇.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/Lucian-ming__smart-fans/references__01_bishe_voice_fan__firmware__Voice_Fan__基于天问开发平台语音程序__智能语音风扇.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_00.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 15
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_01.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 34
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_02.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 14
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_03.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 18
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_04.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 14
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_05.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 16
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_06.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 19
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_07.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 15
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_08.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 34
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_09.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 14
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_10.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 18
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_11.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 14
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_12.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 16
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_13.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 19
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_14.hd",
+  "form": "CODE",
+  "edittype": "twen_asrcode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/LzxOL__WHUT-CeKong-Junior/hd_15.hd",
+  "form": "XML",
+  "edittype": "twen_asr",
+  "blocks": 10
+ },
+ {
+  "file": "tools/github-hd-corpus/mcu-coder__stm32_SmartWater/02.NET硬件端源码__ASR-PRO.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 7
+ },
+ {
+  "file": "tools/github-hd-corpus/MRCX-Personal__Smart_Bluetooth_Speaker_Beacon/asrpro__asrpro.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/openecos-projects__embedded-prj-mambot/asr-pro__HD__Manbot.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 16
+ },
+ {
+  "file": "tools/github-hd-corpus/QingM0__Graduation-Project_Quadruped-Robot/其他文件__语音控制.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 63
+ },
+ {
+  "file": "tools/github-hd-corpus/QX0826__CH32H417-EdgeGimbal/voice_control.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 12
+ },
+ {
+  "file": "tools/github-hd-corpus/rainforest622__xingliandui/ASR_PRO_Soundmodule__语音控制音量（范围1-7）__语音控制音量__语音控制音量.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 54
+ },
+ {
+  "file": "tools/github-hd-corpus/rainforest622__xingliandui/raspberry_pi__asrpro__robot_voice_control_baidu.hd",
+  "form": "XML",
+  "edittype": "NO-EDITTYPE",
+  "blocks": 41
+ },
+ {
+  "file": "tools/github-hd-corpus/rainforest622__xingliandui/raspberry_pi__asrpro__robot_voice_control_dynamic_report.hd",
+  "form": "XML",
+  "edittype": "NO-EDITTYPE",
+  "blocks": 63
+ },
+ {
+  "file": "tools/github-hd-corpus/SFMgoodboy__ESP32_AI/ESP32+ASRPRO AI语音助手 -网页配网+显示__AL对话__AL对话.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 224
+ },
+ {
+  "file": "tools/github-hd-corpus/SFMgoodboy__ESP32_AI/ESP32+ASRPRO AI语音助手-可网页配网版__AL对话__AL对话.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 203
+ },
+ {
+  "file": "tools/github-hd-corpus/SFMgoodboy__ESP32_AI/ESP32+ASRPRO AI语音助手-配网+屏幕自动熄屏__AL对话__AL对话.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 288
+ },
+ {
+  "file": "tools/github-hd-corpus/snakepig66__-/src__语音__未命名.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 4
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__12.串口0接收十六进制数打开继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 98
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__1.智能语音对话.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 14
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__10.引脚低电平控制播报.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 27
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__11.引脚高电平控制播报.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 27
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__12.软件定时器延时关闭.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 31
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__13.软件定时器控制闪烁.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 43
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__14.PWM控制板载灯亮度.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 42
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__15.ADC读取亮度传感器值.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 25
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__16.内部存储器保存数据.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 53
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__17.英文自定义语音识别.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 24
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__18.自学习(方言自定义）范例.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 26
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__2.GPIO口输出设置.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 34
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__3.GPIO口输入设置.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 53
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__4.语音控制单继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 26
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__5.语音控制四路继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 62
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__6.语音控制八路继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 102
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__7.语音控制单继电器10秒后关闭.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 30
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__8.语音控制继电器延时后关闭.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 44
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__1.基础范例__9.语音控制引脚（脉冲）点动.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 32
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__1.串口0输出字符串.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 34
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__10.串口1接收到字符串打开继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 46
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__11.串口2接收到字符串打开继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 46
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__12.串口0接收十六进制数打开继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 60
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__13.串口1接收十六进制数打开继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 60
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__14.串口2接收十六进制数打开继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 60
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__2.串口1输出字符串.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 34
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__3.串口2输出字符串.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 34
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__4.串口0-1-2同时输出字符串.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 48
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__5.串口0输出十六进制数.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 46
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__6.串口1输出十六进制数.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 46
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__7.串口2输出十六进制数.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 46
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__8.串口0-1-2输出十六进制数.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 84
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__2.串口范例__9.串口0接收到字符串打开继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 46
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__3.多线程范例__1.第一个多线程程序.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 33
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__3.多线程范例__2.串口多线程发送程序.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 38
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__3.多线程范例__3.串口多线程接收程序.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 64
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__3.多线程范例__4.多线程使用--消息队列.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 61
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__3.多线程范例__5.PA_4中断发送消息播放语音.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 63
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__1.语音控制RGB灯.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 52
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__10.MODBUS主机案例.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 44
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__11.MODBUS从机案例.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 32
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__12.MODBUS控制继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 97
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__13.OLED显示（SSD1306）.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 43
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__14.ESP32_Wi-Fi_TCP_UDP通讯.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 54
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__15.ESP32_Wi-Fi_HTTP_GET网络时间.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 30
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__16.ESP32_Wi-Fi_HTTP_GET网络天气（JSON）.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 137
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__17.ESP32_Wi-Fi_HTTP_POST温度到WEB服务器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 43
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__18.ESP32_Wi-Fi_MQTT.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 80
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__19.ESP32_BLE蓝牙控制.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 239
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__2.语音播报温湿度.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 25
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__20.DS3231设置时间.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 66
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__21.DS3231设置定时闹钟.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 130
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__22.DS3231设置每分或每秒报警.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 135
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__3.语音控制红外发射NEC码.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 32
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__4.红外接收NEC码.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 38
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__5.数码管（TM1650）使用.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 22
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__6.数码管显示温湿度.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 52
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__7.发送数据（433M）控制无线面板.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 26
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__8.无线接收（433M）控制板载灯.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 43
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__4.扩展范例__9.彩屏（7735）综合范例.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 177
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__5.综合范例__1.ASRPRO-Plus出厂程序.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 724
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__5.综合范例__2.ASRPRO-Plus空调伴侣程序.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 125
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__5.综合范例__3.红外伴侣简易库-红外伴侣.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 250
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__1.语音控制继电器.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 18
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__2.串口输出字符串.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 23
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__3.串口控制.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 39
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__4.定时控制.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 34
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__5.RGB灯.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 28
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__6.按键控制.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 40
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__7.舵机.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 19
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__8.OLED显示.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 43
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__串口0接收到字符串进行语音播报.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 102
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__串口0接收十六进制数进行语音播报.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 96
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__我的第一个程序.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 51
+ },
+ {
+  "file": "tools/github-hd-corpus/songshuqiang__stm32-/语音工程__配置模式.hd",
+  "form": "XML",
+  "edittype": "asr_pro_e",
+  "blocks": 8
+ },
+ {
+  "file": "tools/github-hd-corpus/StarSphere-1024__ftb_v3/ftb_factory_firmware__asr__asr_serial_voice_play.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/StarSphere-1024__ftb_v3/share__ASR__asr_factory_firmware__asr_factory_firmware.hd",
+  "form": "CODE",
+  "edittype": "NO-EDITTYPE",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/StarSphere-1024__ftb_v3/share__ASR__asr_serial_voice_play.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/StarSphere-1024__ftb_v3/test__ftb_all_test__asr__asr_serial_voice_play.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ },
+ {
+  "file": "tools/github-hd-corpus/Stray8__stm32_smart_teach/Software__asrpro__stm32.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 198
+ },
+ {
+  "file": "tools/github-hd-corpus/techeditor__PandaBot-ESP8266/asrpro__PandaBot_20250416.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 180
+ },
+ {
+  "file": "tools/github-hd-corpus/wancen-1__Smart-electric-fan-with-a-51-chip/程序__liwu5.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 184
+ },
+ {
+  "file": "tools/github-hd-corpus/wancen-1__Smart-electric-fan-with-a-51-chip/程序__liwu522.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 208
+ },
+ {
+  "file": "tools/github-hd-corpus/wangzongming__esp-ai-business-arduino/main__other__voice.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 8
+ },
+ {
+  "file": "tools/github-hd-corpus/wangzongming__esp-ai-business-arduino/main__voice.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 8
+ },
+ {
+  "file": "tools/github-hd-corpus/WilliamFang1110__RobotDog_Project_Finally/voice_contro__狗子.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 76
+ },
+ {
+  "file": "tools/github-hd-corpus/windyouzi-dev__mambo_dog/语音存档__新_曼波机器狗(图形编程).hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 48
+ },
+ {
+  "file": "tools/github-hd-corpus/windyouzi-dev__mambo_dog/语音存档__新_曼波机器狗(图形编程)_V0.2.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 59
+ },
+ {
+  "file": "tools/github-hd-corpus/windyouzi-dev__mambo_dog/语音存档__曼波_调试v0.1.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 33
+ },
+ {
+  "file": "tools/github-hd-corpus/windyouzi-dev__mambo_dog/语音存档__曼波_调试v0.2__曼波_调试v0.2.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 62
+ },
+ {
+  "file": "tools/github-hd-corpus/xingzourenjian__intelligent_housing_system/STM32客户端__资源附录__语音模块文件__安可语音助手.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 264
+ },
+ {
+  "file": "tools/github-hd-corpus/xuancong84__OpenSmartHome/tools__asr-pro__smarthome.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 703
+ },
+ {
+  "file": "tools/github-hd-corpus/xuancong84__OpenSmartHome/tools__asr-pro__smarthome.template.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 535
+ },
+ {
+  "file": "tools/github-hd-corpus/xuancong84__OpenSmartHome/tools__voice__for_tts.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 223
+ },
+ {
+  "file": "tools/github-hd-corpus/YongleDuanmu__qianrushi/语音模块代码__多媒体智能门禁.hd",
+  "form": "XML",
+  "edittype": "asr_pro",
+  "blocks": 77
+ },
+ {
+  "file": "tools/github-hd-corpus/ZhangKeLiang0627__xiaoMing/Firmware__xiaoming.hd",
+  "form": "CODE",
+  "edittype": "asr_procode",
+  "blocks": 0
+ }
+]

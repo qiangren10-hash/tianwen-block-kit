@@ -1,0 +1,515 @@
+#include "asr.h"
+extern "C"{ void * __dso_handle = 0 ;}
+#include "setup.h"
+#include "myLib/asr_ws2812.h"
+#include "HardwareSerial.h"
+
+uint32_t snid;
+
+void timerSleepProc(TimerHandle_t xTimer);
+TimerHandle_t timerSleepHandler = NULL;
+
+void timerReminderProc(TimerHandle_t xTimer);
+void timerVoiceProc(void* pvParameters);
+TimerHandle_t timerReminderHandler = NULL;
+TaskHandle_t timerVoiceHandler = NULL;
+
+TaskHandle_t rainbowProcHandler = NULL;
+
+uint8_t brightNess = 255;
+uint8_t volume = 4;
+uint8_t R,G,B;
+
+void ASR_CODE();
+
+//{speak:小英-高兴,vol:10,speed:12,platform:haohaodada,version:V3}
+//{playid:10001,voice:欢迎回来，你叫我艾利尔芬特吧。}
+//{playid:10002,voice:我先走啦，有事喊我吧，我随时都在。}
+//{playid:10004,voice:请注意，一小时定时已结束。}
+//{playid:10005,voice:请注意，半小时定时已结束。}
+//{playid:10006,voice:请注意，十五分钟定时已结束。}
+
+WS2812 ASR_WS2812(4);
+
+// ============================================================
+// 数据驱动：颜色指令表
+//   fixedBrightness=true  → 用 brightness 固定亮度
+//   fixedBrightness=false → 用当前 brightNess
+//   applyBrightness=false → 不调用 setBrightness（如关灯）
+// ============================================================
+struct ColorCmd {
+  uint32_t snid;
+  uint8_t  r, g, b;
+  uint8_t  brightness;      // fixedBrightness 为 true 时生效
+  bool     fixedBrightness;
+  bool     applyBrightness;
+};
+
+static const ColorCmd COLOR_TABLE[] = {
+  // ---- 灯光 ----
+  {  1, 248, 141,  30,   0, false, true },  // 开灯
+  {  2, 255,   0,   0,   0, false, true },  // 红灯
+  {  3,   0,   0, 255,   0, false, true },  // 蓝灯
+  {  4,   0, 255,   0,   0, false, true },  // 绿灯
+  {  5, 248, 215,  20,   0, false, true },  // 黄灯
+  {  6, 255, 255, 255,   0, false, true },  // 白灯
+  {  7, 248, 141,  30,   0, false, true },  // 暖光灯
+  {  8, 248, 141,  30,  10,  true, true },  // 夜灯（固定亮度10）
+  {  9,   0,   0,   0,   0, false, false }, // 关灯（不设亮度）
+  // ---- 场景 ----
+  { 10, 227, 171,  87, 225,  true, true },  // 日出模式
+  { 11, 248, 141,  30, 255,  true, true },  // 下午茶模式
+  { 12, 255, 255, 255, 200,  true, true },  // 阅读模式
+  // ---- 更多颜色 ----
+  { 33,  73,   6,  75,   0, false, true },  // 紫灯
+  { 34, 243, 139,   0,   0, false, true },  // 橙灯
+  { 35,  17, 211, 188,   0, false, true },  // 青灯
+  { 36, 251, 146, 158,   0, false, true },  // 粉灯
+};
+
+// ============================================================
+// 数据驱动：红外 / 433 学习与发射指令表（HOPE-Remote 协议）
+//   红外与 433 统一走 Serial1（PA2/PA3，115200 8N1），
+//   由槽号区间区分介质，不再分两个串口：
+//     红外槽 000-095（096-099 为保留无效区）→ 本表用 000-021
+//     射频槽 100-611                        → 本表用 100-107
+//   learn=true  → 组帧 "xxNNN"（学习对码）
+//   learn=false → 组帧 "fsNNN"（发射已学习码）
+//   NNN 为 3 位十进制槽号，学习与发射共用同一槽号
+//   射频回放用 fsNNN 默认参数（8 帧 × 1 簇，帧间隔 5ms、簇间隔 300ms），
+//   重复发送由 HOPE-Remote 侧负责，本固件只发一次指令
+// ============================================================
+struct RmCmd {
+  uint32_t snid;
+  uint16_t slot;
+  bool     learn;
+};
+
+static const RmCmd RM_TABLE[] = {
+  // ---- 红外 · 空调（槽 000-006）----
+  {  37,   0, true  },  // 学习打开空调
+  {  39,   0, false },  // 打开空调
+  {  38,   1, true  },  // 学习关闭空调
+  {  40,   1, false },  // 关闭空调
+  {  41,   2, true  },  // 学习空调二十五度
+  {  46,   2, false },  // 空调二十五度
+  {  42,   3, true  },  // 学习空调二十四度
+  {  47,   3, false },  // 空调二十四度
+  {  43,   4, true  },  // 学习空调二十三度
+  {  48,   4, false },  // 空调二十三度
+  {  44,   5, true  },  // 学习空调二十二度
+  {  49,   5, false },  // 空调二十二度
+  {  45,   6, true  },  // 学习空调二十一度
+  {  50,   6, false },  // 空调二十一度
+  // ---- 红外 · 氛围灯（槽 007-021）----
+  {  51,   7, true  },  // 学习打开氛围灯
+  {  53,   7, false },  // 打开氛围灯
+  {  52,   8, true  },  // 学习关闭氛围灯
+  {  54,   8, false },  // 关闭氛围灯
+  {  55,   9, true  },  // 学习氛围灯变亮
+  {  57,   9, false },  // 氛围灯变亮
+  {  56,  10, true  },  // 学习氛围灯变暗
+  {  58,  10, false },  // 氛围灯变暗
+  {  59,  11, true  },  // 学习氛围灯红色
+  {  68,  11, false },  // 氛围灯红色
+  {  60,  12, true  },  // 学习氛围灯绿色
+  {  69,  12, false },  // 氛围灯绿色
+  {  61,  13, true  },  // 学习氛围灯蓝色
+  {  70,  13, false },  // 氛围灯蓝色
+  {  62,  14, true  },  // 学习氛围灯橙色
+  {  71,  14, false },  // 氛围灯橙色
+  {  63,  15, true  },  // 学习氛围灯青色
+  {  72,  15, false },  // 氛围灯青色
+  {  64,  16, true  },  // 学习氛围灯紫色
+  {  73,  16, false },  // 氛围灯紫色
+  {  65,  17, true  },  // 学习氛围灯粉色
+  {  74,  17, false },  // 氛围灯粉色
+  {  66,  18, true  },  // 学习氛围灯黄色
+  {  75,  18, false },  // 氛围灯黄色
+  {  67,  19, true  },  // 学习氛围灯白色
+  {  76,  19, false },  // 氛围灯白色
+  {  77,  20, true  },  // 学习氛围灯流水
+  {  79,  20, false },  // 氛围灯流水
+  {  78,  21, true  },  // 学习流水氛围灯
+  {  80,  21, false },  // 流水氛围灯
+  // ---- 红外 · 投影仪（槽 022-023）----
+  {  81,  22, true  },  // 学习打开投影仪
+  {  83,  22, false },  // 打开投影仪
+  {  82,  23, true  },  // 学习关闭投影仪
+  {  84,  23, false },  // 关闭投影仪
+  // ---- 射频 433 · 桌灯 / 大灯（槽 100-107）----
+  { 161, 100, true  },  // 学习打开桌灯
+  { 163, 100, false },  // 打开桌灯
+  { 162, 101, true  },  // 学习关闭桌灯
+  { 164, 101, false },  // 关闭桌灯
+  { 165, 102, true  },  // 学习桌灯亮一点
+  { 167, 102, false },  // 桌灯亮一点
+  { 166, 103, true  },  // 学习桌灯变暖
+  { 168, 103, false },  // 桌灯变暖
+  { 169, 104, true  },  // 学习桌灯暗一点
+  { 171, 104, false },  // 桌灯暗一点
+  { 170, 105, true  },  // 学习桌灯变冷
+  { 172, 105, false },  // 桌灯变冷
+  { 173, 106, true  },  // 学习打开大灯
+  { 175, 106, false },  // 打开大灯
+  { 174, 107, true  },  // 学习关闭大灯
+  { 176, 107, false },  // 关闭大灯
+};
+
+// ============================================================
+// 数据驱动：定时提醒指令表（独立于睡眠模式定时器）
+//   durationMs 为真实毫秒，入定时器前统一过 pdMS_TO_TICKS
+//   voiceId 指向 playid 声明，到时后由播报任务播放
+// ============================================================
+struct TimerCmd {
+  uint32_t snid;
+  uint32_t durationMs;
+  uint16_t voiceId;
+};
+
+static const TimerCmd TIMER_TABLE[] = {
+  { 179, 60UL * 60 * 1000, 10004 },  // 定时一小时
+  { 180, 30UL * 60 * 1000, 10005 },  // 定时半小时
+  { 181, 15UL * 60 * 1000, 10006 },  // 定时十五分钟
+};
+
+#define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
+#define STATIC_ASSERT(cond, name) typedef char static_assert_##name[(cond) ? 1 : -1]
+STATIC_ASSERT(ARRAY_SIZE(COLOR_TABLE) == 16, color_table_size);
+STATIC_ASSERT(ARRAY_SIZE(RM_TABLE) == 64, rm_table_size);
+STATIC_ASSERT(ARRAY_SIZE(TIMER_TABLE) == 3, timer_table_size);
+
+void timerSleepProc(TimerHandle_t xTimer){
+  ASR_WS2812.pixel_set_all_color(0,0,0);
+  ASR_WS2812.pixel_show();
+}
+
+// 到时回调只递 voiceId 给播报任务：Tmr Svc 栈仅 160 字，且 prompt_play_by_cmd_id
+// 内部会取互斥锁（可能阻塞），不能在定时器服务任务里直接播报。
+void timerReminderProc(TimerHandle_t xTimer){
+  uint32_t voiceId = (uint32_t)(uintptr_t)pvTimerGetTimerID(xTimer);
+  xTaskNotify(timerVoiceHandler, voiceId, eSetValueWithOverwrite);
+}
+
+// 只播报，不开聆听窗口：不调用 set_state_enter_wakeup，播完系统保持非唤醒态
+void timerVoiceProc(void* pvParameters){
+  uint32_t voiceId = 0;
+  for(;;){
+    if (xTaskNotifyWait(0, 0xFFFFFFFF, &voiceId, portMAX_DELAY) == pdTRUE) {
+      prompt_play_by_cmd_id((uint16_t)voiceId, -1, NULL, true);
+    }
+  }
+}
+
+void rainbowProc(void* pvParameters)
+{
+  for(;;)
+  {
+    ASR_WS2812.rainbowCycle(100);
+    // ASR_WS2812.rainbow(100);
+    delay(1000);
+  }
+  
+  vTaskDelete(NULL);
+}
+
+// ============================================================
+// 辅助函数
+// ============================================================
+
+// 按固定亮度或当前亮度点亮灯带（applyBrightness=false 时跳过 setBrightness 与 R/G/B 记录）
+// 注意：必须同步 R/G/B 全局（原代码每个颜色 case 都这么做），供"亮一点/暗一点/吃掉彩虹"重绘
+static void lampSetColor(uint8_t r, uint8_t g, uint8_t b, uint8_t brightness, bool fixedBrightness, bool applyBrightness) {
+  if (applyBrightness) {
+    R = r; G = g; B = b;
+    uint8_t br = fixedBrightness ? brightness : brightNess;
+    ASR_WS2812.setBrightness(br);
+  }
+  ASR_WS2812.pixel_set_all_color(r, g, b);
+  ASR_WS2812.pixel_show();
+}
+
+// 颜色表查询
+static bool findAndApplyColor(uint32_t id) {
+  for (uint32_t i = 0; i < ARRAY_SIZE(COLOR_TABLE); i++) {
+    if (COLOR_TABLE[i].snid == id) {
+      const ColorCmd &c = COLOR_TABLE[i];
+      lampSetColor(c.r, c.g, c.b, c.brightness, c.fixedBrightness, c.applyBrightness);
+      return true;
+    }
+  }
+  return false;
+}
+
+// 槽号合法性：红外 000-095（096-099 保留）、射频 100-611
+static bool rmSlotValid(uint16_t slot) {
+  return (slot < 100) ? (slot <= 95) : (slot <= 611);
+}
+
+// 组帧并发送：前缀（"xx"=学习 / "fs"=发射）+ 3 位十进制槽号 + CRLF，共 7 字节。
+// 末尾 CRLF 不可省：HOPE-Remote 的 CLI 以 \r 或 \n 作为行结束符触发解析，
+// 缺少终止符的指令只会滞留在对端接收缓冲里不执行。
+static void rmSend(bool learn, uint16_t slot) {
+  const char* pfx = learn ? "xx" : "fs";
+  char buf[7];
+  buf[0] = pfx[0];
+  buf[1] = pfx[1];
+  buf[2] = (char)('0' + (slot / 100) % 10);
+  buf[3] = (char)('0' + (slot / 10) % 10);
+  buf[4] = (char)('0' + slot % 10);
+  buf[5] = '\r';
+  buf[6] = '\n';
+  for (uint8_t i = 0; i < sizeof(buf); i++) {
+    Serial1.write((uint8_t)buf[i]);
+  }
+}
+
+// 红外 / 433 指令表查询（统一走 Serial1，槽号越界视为未处理）
+static bool findAndSendRm(uint32_t id) {
+  for (uint32_t i = 0; i < ARRAY_SIZE(RM_TABLE); i++) {
+    if (RM_TABLE[i].snid == id) {
+      const RmCmd &c = RM_TABLE[i];
+      if (!rmSlotValid(c.slot)) return false;   // 越界槽号：视为未处理
+      rmSend(c.learn, c.slot);
+      return true;
+    }
+  }
+  return false;
+}
+
+// 音量设置（钳制 1..7）
+static void setVolume(uint8_t v) {
+  volume = (v > 7) ? 7 : ((v < 1) ? 1 : v);
+  vol_set(volume);
+}
+
+// 亮度调节后刷新为当前 R/G/B
+static void refreshLamp() {
+  ASR_WS2812.setBrightness(brightNess);
+  ASR_WS2812.pixel_set_all_color(R, G, B);
+  ASR_WS2812.pixel_show();
+}
+
+// 单槽提醒定时：新指令覆盖旧指令；changePeriod 会同时把未启动的定时器拉起来
+static void timerStart(uint32_t durationMs, uint16_t voiceId) {
+  vTimerSetTimerID(timerReminderHandler, (void*)(uintptr_t)voiceId);
+  xTimerChangePeriod(timerReminderHandler, pdMS_TO_TICKS(durationMs), pdMS_TO_TICKS(100));
+}
+
+static void timerCancel() {
+  xTimerStop(timerReminderHandler, pdMS_TO_TICKS(100));
+}
+
+// 定时提醒表查询
+static bool findAndStartTimer(uint32_t id) {
+  for (uint32_t i = 0; i < ARRAY_SIZE(TIMER_TABLE); i++) {
+    if (TIMER_TABLE[i].snid == id) {
+      timerStart(TIMER_TABLE[i].durationMs, TIMER_TABLE[i].voiceId);
+      return true;
+    }
+  }
+  return false;
+}
+
+// ============================================================
+// 特殊逻辑：音量 / 亮度 / 彩虹 / 睡眠定时 / 回家出门
+// ============================================================
+static void handleSpecials(uint32_t id) {
+  switch (id) {
+    // 音量
+    case 14: case 15: setVolume(volume + 1); break;   // 大声点 / 声音大一点
+    case 16: case 29: setVolume(7);          break;   // 最大声 / 最高音量
+    case 17: case 18: setVolume(volume - 1); break;   // 小声点 / 声音小一点
+    case 19: case 30: setVolume(1);          break;   // 最小声 / 最低音量
+    case 20: setVolume(4);                   break;   // 正常音量
+    // 亮度（用 int 中间值钳制，修复 uint8 回绕 bug）
+    case 21: brightNess = ((int)brightNess + 25 > 255) ? 255 : brightNess + 25; refreshLamp(); break;  // 亮一点
+    case 22: brightNess = ((int)brightNess - 25 <  10) ?  10 : brightNess - 25; refreshLamp(); break;  // 暗一点
+    case 23: brightNess = 128; refreshLamp(); break;   // 正常亮度
+    case 24: brightNess = 255; refreshLamp(); break;   // 最高亮度
+    case 25: brightNess =  10; refreshLamp(); break;   // 最低亮度
+    // 彩虹
+    case 31: vTaskResume(rainbowProcHandler); break;   // 彩虹
+    case 32: vTaskSuspend(rainbowProcHandler); lampSetColor(R, G, B, brightNess, false, true); break;  // 吃掉彩虹
+    // 睡眠定时（只关灯，与定时提醒互不相干）
+    case 13: lampSetColor(248, 141, 30, 10, true, true); xTimerStart(timerSleepHandler, 0); break;  // 睡眠模式
+    case 28: xTimerStop(timerSleepHandler, 0); break;  // 解除定时
+    // 定时提醒
+    case 182: timerCancel(); break;  // 取消定时
+    // 退下：立即退出唤醒态，回到只监听唤醒词，播完 <inactivate> 后不再聆听
+    // 参数 0 = 不等 ASR 空闲，马上退；1 = 等当前识别处理完再退
+    case 183: exit_wakeup_deal(0); break;
+    // 回家 / 出门（待实现）
+    case 177: /* 回家模式 */ break;
+    case 178: /* TODO：关闭空调，关闭大灯，关闭氛围灯，打开暖光灯 */ break;
+    default: break;
+  }
+}
+
+/* 语音识别成功钩子程序：查颜色表 → 查指令表 → 特殊逻辑 */
+void ASR_CODE() {
+  // 唤醒时间设置必须在 ASR_CODE 中才有效
+  set_state_enter_wakeup(20000);
+
+  if (findAndApplyColor(snid)) return;   // 1) 多色灯光 / 场景
+  if (findAndSendRm(snid))      return;   // 2) 红外 / 433 学习与发射
+  if (findAndStartTimer(snid))  return;   // 3) 定时提醒
+  handleSpecials(snid);                  // 4) 音量 / 亮度 / 彩虹 / 定时等
+}
+
+void hardware_init(){
+  
+  // UART1_Init（红外 + 433 统一走串口一，对接 HOPE-Remote 的 USART1 CLI）
+  // 115200 8N1，PA2=TX → 对端 RX，PA3=RX ← 对端 TX
+  setPinFun(2,FORTH_FUNCTION);
+  setPinFun(3,FORTH_FUNCTION);
+  Serial1.begin(115200);
+  
+  // WS2812_Init
+  ASR_WS2812.pixel_init(30+256);
+  
+  // Param_Init
+  volume = 4;
+  brightNess = 255;
+  vol_set(volume);
+  
+  // Timer_Init
+  timerSleepHandler = xTimerCreate("timerSleep", pdMS_TO_TICKS(30UL * 60 * 1000), 0, 0, timerSleepProc);
+  timerReminderHandler = xTimerCreate("timerRemind", pdMS_TO_TICKS(15UL * 60 * 1000), 0, 0, timerReminderProc);
+  xTaskCreate(timerVoiceProc, "timerVoice", 256, NULL, 3, &timerVoiceHandler);
+  
+  // Rainbow_Create
+  xTaskCreate(rainbowProc,"rainbow",128,NULL,4,&rainbowProcHandler);
+  vTaskSuspend(rainbowProcHandler);
+  
+  vTaskDelete(NULL);
+}
+
+void setup()
+{
+  // 已停用唤醒词：柯南同学（原回复：真相永远只有一个！）
+  // 已停用唤醒词：艾利尔芬特（原回复：我在的呢！）
+  //{ID:27,keyword:"唤醒词",ASR:"小明同学",ASRTO:"来啦！"}
+  //{ID:1,keyword:"命令词",ASR:"开灯",ASRTO:"来咯！"}
+  //{ID:2,keyword:"命令词",ASR:"红灯",ASRTO:"好的"}
+  //{ID:3,keyword:"命令词",ASR:"蓝灯",ASRTO:"好的"}
+  //{ID:4,keyword:"命令词",ASR:"绿灯",ASRTO:"好的"}
+  //{ID:5,keyword:"命令词",ASR:"黄灯",ASRTO:"好的"}
+  //{ID:6,keyword:"命令词",ASR:"白灯",ASRTO:"好的"}
+  //{ID:7,keyword:"命令词",ASR:"暖光灯",ASRTO:"好嘞！"}
+  //{ID:8,keyword:"命令词",ASR:"夜灯",ASRTO:"来噜！"}
+  //{ID:9,keyword:"命令词",ASR:"关灯",ASRTO:"好！"}
+  //{ID:10,keyword:"命令词",ASR:"日出模式",ASRTO:"好噜，为您切换日出模式！"}
+  //{ID:11,keyword:"命令词",ASR:"下午茶模式",ASRTO:"没问题，为您切换下午茶模式！"}
+  //{ID:12,keyword:"命令词",ASR:"阅读模式",ASRTO:"好的呢，为您切换阅读模式！"}    
+  //{ID:13,keyword:"命令词",ASR:"睡眠模式",ASRTO:"好滴，晚安！"}  
+  //{ID:14,keyword:"命令词",ASR:"大声点",ASRTO:"好的呢！声音调大啦！"}
+  //{ID:15,keyword:"命令词",ASR:"声音大一点",ASRTO:"好的呢！声音调大啦！"}
+  //{ID:16,keyword:"命令词",ASR:"最大声",ASRTO:"好的呢！声音已调到最大！"}
+  //{ID:17,keyword:"命令词",ASR:"小声点",ASRTO:"好的呢！声音调小啦！"}
+  //{ID:18,keyword:"命令词",ASR:"声音小一点",ASRTO:"好的呢！声音调小啦！"}
+  //{ID:19,keyword:"命令词",ASR:"最小声",ASRTO:"好的呢！声音已调到最小！"}
+  //{ID:20,keyword:"命令词",ASR:"正常音量",ASRTO:"好的呢！音量已居中！"}
+  //{ID:21,keyword:"命令词",ASR:"亮一点",ASRTO:"好的呢！"}
+  //{ID:22,keyword:"命令词",ASR:"暗一点",ASRTO:"好的呢！"}
+  //{ID:23,keyword:"命令词",ASR:"正常亮度",ASRTO:"好滴！"}
+  //{ID:24,keyword:"命令词",ASR:"最高亮度",ASRTO:"好的呢！"}
+  //{ID:25,keyword:"命令词",ASR:"最低亮度",ASRTO:"好噢！"}
+  //{ID:28,keyword:"命令词",ASR:"解除定时",ASRTO:"好嘞！"}
+  //{ID:29,keyword:"命令词",ASR:"最高音量",ASRTO:"好！"}
+  //{ID:30,keyword:"命令词",ASR:"最低音量",ASRTO:"好！"}
+  //{ID:31,keyword:"命令词",ASR:"彩虹",ASRTO:"来噜！"}
+  //{ID:32,keyword:"命令词",ASR:"吃掉彩虹",ASRTO:"好嘞！遇见彩虹，吃定彩虹！"}
+  //{ID:33,keyword:"命令词",ASR:"紫灯",ASRTO:"好滴！"} 
+  //{ID:34,keyword:"命令词",ASR:"橙灯",ASRTO:"好滴！"} 
+  //{ID:35,keyword:"命令词",ASR:"青灯",ASRTO:"好啦！"} 
+  //{ID:36,keyword:"命令词",ASR:"粉灯",ASRTO:"好啦！"} 
+  
+  //{ID:37,keyword:"命令词",ASR:"学习打开空调",ASRTO:"开始学习！"} 
+  //{ID:38,keyword:"命令词",ASR:"学习关闭空调",ASRTO:"开始学习啦！"} 
+  //{ID:39,keyword:"命令词",ASR:"打开空调",ASRTO:"好啦！"} 
+  //{ID:40,keyword:"命令词",ASR:"关闭空调",ASRTO:"好啦！"} 
+  
+  //{ID:41,keyword:"命令词",ASR:"学习空调二十五度",ASRTO:"开始学习！"} 
+  //{ID:42,keyword:"命令词",ASR:"学习空调二十四度",ASRTO:"开始学习啦！"} 
+  //{ID:43,keyword:"命令词",ASR:"学习空调二十三度",ASRTO:"开始学习啦！"} 
+  //{ID:44,keyword:"命令词",ASR:"学习空调二十二度",ASRTO:"开始学习啦！"} 
+  //{ID:45,keyword:"命令词",ASR:"学习空调二十一度",ASRTO:"开始学习啦！"}   
+  //{ID:46,keyword:"命令词",ASR:"空调二十五度",ASRTO:"好啦！"} 
+  //{ID:47,keyword:"命令词",ASR:"空调二十四度",ASRTO:"好啦！"} 
+  //{ID:48,keyword:"命令词",ASR:"空调二十三度",ASRTO:"好啦！"} 
+  //{ID:49,keyword:"命令词",ASR:"空调二十二度",ASRTO:"好啦！"}
+  //{ID:50,keyword:"命令词",ASR:"空调二十一度",ASRTO:"好啦！"}
+    
+  //{ID:51,keyword:"命令词",ASR:"学习打开氛围灯",ASRTO:"开始学习啦！"}
+  //{ID:52,keyword:"命令词",ASR:"学习关闭氛围灯",ASRTO:"开始学习啦！"}
+  //{ID:53,keyword:"命令词",ASR:"打开氛围灯",ASRTO:"好啦！"}
+  //{ID:54,keyword:"命令词",ASR:"关闭氛围灯",ASRTO:"好啦！"}
+
+  //{ID:55,keyword:"命令词",ASR:"学习氛围灯变亮",ASRTO:"开始学习啦！"}
+  //{ID:56,keyword:"命令词",ASR:"学习氛围灯变暗",ASRTO:"开始学习啦！"}
+  //{ID:57,keyword:"命令词",ASR:"氛围灯变亮",ASRTO:"好啦！"}
+  //{ID:58,keyword:"命令词",ASR:"氛围灯变暗",ASRTO:"好啦！"}
+
+  //{ID:59,keyword:"命令词",ASR:"学习氛围灯红色",ASRTO:"开始学习啦！"}
+  //{ID:60,keyword:"命令词",ASR:"学习氛围灯绿色",ASRTO:"开始学习啦！"}
+  //{ID:61,keyword:"命令词",ASR:"学习氛围灯蓝色",ASRTO:"开始学习啦！"}
+  //{ID:62,keyword:"命令词",ASR:"学习氛围灯橙色",ASRTO:"开始学习啦！"}
+  //{ID:63,keyword:"命令词",ASR:"学习氛围灯青色",ASRTO:"开始学习啦！"}
+  //{ID:64,keyword:"命令词",ASR:"学习氛围灯紫色",ASRTO:"开始学习啦！"}
+  //{ID:65,keyword:"命令词",ASR:"学习氛围灯粉色",ASRTO:"开始学习啦！"}
+  //{ID:66,keyword:"命令词",ASR:"学习氛围灯黄色",ASRTO:"开始学习啦！"}
+  //{ID:67,keyword:"命令词",ASR:"学习氛围灯白色",ASRTO:"开始学习啦！"}
+  //{ID:68,keyword:"命令词",ASR:"氛围灯红色",ASRTO:"好啦！"}
+  //{ID:69,keyword:"命令词",ASR:"氛围灯绿色",ASRTO:"好啦！"}
+  //{ID:70,keyword:"命令词",ASR:"氛围灯蓝色",ASRTO:"好啦！"}
+  //{ID:71,keyword:"命令词",ASR:"氛围灯橙色",ASRTO:"好啦！"}
+  //{ID:72,keyword:"命令词",ASR:"氛围灯青色",ASRTO:"好啦！"}
+  //{ID:73,keyword:"命令词",ASR:"氛围灯紫色",ASRTO:"好啦！"}
+  //{ID:74,keyword:"命令词",ASR:"氛围灯粉色",ASRTO:"好啦！"}
+  //{ID:75,keyword:"命令词",ASR:"氛围灯黄色",ASRTO:"好啦！"}
+  //{ID:76,keyword:"命令词",ASR:"氛围灯白色",ASRTO:"好啦！"}
+
+  //{ID:77,keyword:"命令词",ASR:"学习氛围灯流水",ASRTO:"开始学习啦！"}
+  //{ID:78,keyword:"命令词",ASR:"学习流水氛围灯",ASRTO:"开始学习啦！"}
+  //{ID:79,keyword:"命令词",ASR:"氛围灯流水",ASRTO:"好啦！"}
+  //{ID:80,keyword:"命令词",ASR:"流水氛围灯",ASRTO:"好啦！"}
+
+  //{ID:81,keyword:"命令词",ASR:"学习打开投影仪",ASRTO:"开始学习啦！"}
+  //{ID:82,keyword:"命令词",ASR:"学习关闭投影仪",ASRTO:"开始学习啦！"}
+  //{ID:83,keyword:"命令词",ASR:"打开投影仪",ASRTO:"好啦！"}
+  //{ID:84,keyword:"命令词",ASR:"关闭投影仪",ASRTO:"好啦！"}
+
+  //{ID:161,keyword:"命令词",ASR:"学习打开桌灯",ASRTO:"开始学习啦！"} 
+  //{ID:162,keyword:"命令词",ASR:"学习关闭桌灯",ASRTO:"开始学习噜！"} 
+  //{ID:163,keyword:"命令词",ASR:"打开桌灯",ASRTO:"好啦！"} 
+  //{ID:164,keyword:"命令词",ASR:"关闭桌灯",ASRTO:"好噜！"}
+
+  //{ID:165,keyword:"命令词",ASR:"学习桌灯亮一点",ASRTO:"开始学习噜！"}
+  //{ID:166,keyword:"命令词",ASR:"学习桌灯变暖",ASRTO:"开始学习噜！"}
+  //{ID:167,keyword:"命令词",ASR:"桌灯亮一点",ASRTO:"好嘞！"}
+  //{ID:168,keyword:"命令词",ASR:"桌灯变暖",ASRTO:"好嘞！"}
+
+  //{ID:169,keyword:"命令词",ASR:"学习桌灯暗一点",ASRTO:"开始学习噜！"}
+  //{ID:170,keyword:"命令词",ASR:"学习桌灯变冷",ASRTO:"开始学习噜！"}
+  //{ID:171,keyword:"命令词",ASR:"桌灯暗一点",ASRTO:"好嘞！"}
+  //{ID:172,keyword:"命令词",ASR:"桌灯变冷",ASRTO:"好嘞！"}
+
+  //{ID:173,keyword:"命令词",ASR:"学习打开大灯",ASRTO:"开始学习噜！"}
+  //{ID:174,keyword:"命令词",ASR:"学习关闭大灯",ASRTO:"开始学习噜！"}
+  //{ID:175,keyword:"命令词",ASR:"打开大灯",ASRTO:"好嘞！"}
+  //{ID:176,keyword:"命令词",ASR:"关闭大灯",ASRTO:"好嘞！"}
+
+  //{ID:177,keyword:"命令词",ASR:"回家模式",ASRTO:"欢迎回来！"}
+  //{ID:178,keyword:"命令词",ASR:"出门模式",ASRTO:"路上小心噢，早点回来！"}
+
+  //{ID:179,keyword:"命令词",ASR:"定时一小时",ASRTO:"好的，一小时后提醒您！"}
+  //{ID:180,keyword:"命令词",ASR:"定时半小时",ASRTO:"好的，半小时后提醒您！"}
+  //{ID:181,keyword:"命令词",ASR:"定时十五分钟",ASRTO:"好的，十五分钟后提醒您！"}
+  //{ID:182,keyword:"命令词",ASR:"取消定时",ASRTO:"好的，已取消定时！"}
+  //{ID:183,keyword:"命令词",ASR:"退下",ASRTO:""}
+}
+
+
+
+/** edittype="asr_procode" */
