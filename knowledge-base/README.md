@@ -34,6 +34,7 @@
 | 23 | [.hd 范例资源清单](23-hd-sample-sources.md) | 范例获取路线实测：官方文档中心直链（CH32V003 迷你时钟=第二黄金范本+2个官方扩展库）、oshwhub 8 个带 .hd 作品清单（需登录下载）、跨板型 .hd 格式验证结论与 edittype 板型标记 |
 | 24 | [系统级项目档案](24-system-projects-catalog.md) | 豆包交接批次实录：木鱼心声/兽装发光眼/ESP32 AI助手 3 个复杂工程 .hd 已验证入库（含 ASRPRO 语音从机、词表同义词对、串口协议范式提炼），MCS8051 误报结案，asr_pro_e 新板型标记 |
 | 25 | [GitHub .hd 语料库](25-github-hd-corpus.md) | PAT 认证搜索批量采集：151 个 .hd（139 图形 10940 块 + 12 字符工程）、59 仓库、edittype 全谱系（asr_pro/asr_pro_e/twen_asr/asr_procode 字符形态实证）、官方风格例程库 75 件，语料在 tools/github-hd-corpus/ |
+| 28 | [ASRPRO编程模式开发手册·网页版全文](28-asrpro-programming-manual.md) | 40MB 截图 PDF 的官方网页版全文直读版（17.4 万字符）：概述/界面/语音设置详解/基础·串口·多线程·扩展·综合·核心板范例/附录（语音识别注意事项·串口通讯·VS Code 全编译·一键语音替换） |
 | 27 | [oshwhub 附件批次实录](27-oshwhub-batch.md) | 用户手动下载 7 项目 6 个 .hd 全部验证：STC8 板型实锤（374块 c51 万能IO+位运算运动控制）、CH32V003 专属 WS2812 块家族、语音台灯同义词词表教材（开灯4同义）、554 块串口协议解析重型范本（type_convert 70次）、robo 最小 asr_pro_e 骨架；块库增至 3042 |
 | 26 | [语料蒸馏报告](26-corpus-distillation.md) | 151 工程 10940 块的频率统计：135 个观测块并入 corpus-observed 组（含 DHT/OLED/彩屏/红外学习/WiFi/BLE/MODBUS 家族，修正 20 篇），三板型识别块家族字段对照，事实标准工程骨架 |
 

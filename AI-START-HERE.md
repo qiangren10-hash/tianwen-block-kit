@@ -19,6 +19,7 @@
 | 字符代码→图形 .hd | `knowledge-base/12-code-to-blocks.md` | 工具 `tools/universal/c2hd.py` |
 | 查块细节/生成代码 | `python tools/universal/block_lookup.py <块名>` | 唯一需要跑脚本的场景 |
 | 校验 .hd 合法性 | `python tools/universal/hd_tool.py validate <file>` | 块数/id唯一/板型识别 |
+| ASRPRO 编程模式手册全文 |  | 40MB PDF 的官方网页版直读版，查指令详解/范例先到这里 |
 | 板子硬件参数 | `knowledge-base/19-asrpro-board-spec.md`、`17-asrpro-v5-module.md` | 管脚表/供电/烧录坑 |
 | 外设→块映射 | `knowledge-base/20-peripheral-quick-map.md` | 场景直达，防编造块名 |
 | 报错排查 | `knowledge-base/21-error-cases.md` | 真实报错→解法 |
