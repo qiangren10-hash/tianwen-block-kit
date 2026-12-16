@@ -29,6 +29,8 @@ description: 天问Block（好好搭搭 twen51 出品的单片机图形化编程
 
 字符转图形：`python universal/c2hd.py <代码.cpp> <输出.hd>`，把 C 代码反推回 .hd 图形工程（ASRPRO 高保真）。原理、可逆边界见 `12-code-to-blocks.md`。用户要"代码变积木/字符转图形"时用。
 
+理解任意 .hd：`python universal/hd_understand.py <工程.hd>`，自动识别图形XML还是字符代码，解析语音配置/引脚/状态机/设计意图并判断转图形可行性。用户发来 .hd 要你看懂时先用它，详见 `13-hd-understanding.md`。
+
 ## 接入能力
 
 ### 1. 查官方资料（MCP）

@@ -36,6 +36,7 @@ tianwen-block-kit/
 │   ├── find_mcp.py          内置 MCP 接口发现器（自动寻找接口位置）
 │   ├── block_lookup.py      图形块注释查询器（2871个块）
 │   ├── c2hd.py              字符编程→图形编程逆向转换器
+│   ├── hd_understand.py     .hd 文件 AI 理解器（识别图形/字符，输出可读报告）
 │   ├── tianwen_mcp_client.py  底层 MCP 客户端
 │   ├── hd_tool.py           .hd 工程处理
 │   ├── requirements.txt

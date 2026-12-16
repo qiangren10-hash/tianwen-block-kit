@@ -33,7 +33,12 @@
 
 ## 豆包智能体安装
 
-见 [doubao-agent-prompt.md](doubao-agent-prompt.md)：复制人设指令到豆包智能体设定，把 `knowledge-base/*.md` 上传到知识库并开启知识库检索。
+本目录提供两个智能体人设：
+
+- [doubao-agent-prompt.md](doubao-agent-prompt.md)：通用天问Block 编程助手
+- [hd-reader-agent-prompt.md](hd-reader-agent-prompt.md)：专门的 **.hd 文件解读助手**，能区分图形/字符两种 .hd、读懂注释里的设计意图、和 c2hd 联动判断转图形可行性
+
+复制人设指令到豆包智能体设定，把 `knowledge-base/*.md` 上传到知识库并开启知识库检索。
 
 关键：豆包普通对话无法持久化知识库，必须"创建智能体 + 知识库"。
 
