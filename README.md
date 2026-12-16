@@ -24,11 +24,15 @@ tianwen-block-kit/
 │   ├── 06-dev-workflow.md    开发工作流
 │   ├── 07-extension-library.md  扩展库制作
 │   ├── 08-tianwen-skill-spec.md 元智技能规范
-│   └── 09-faq.md             FAQ
+│   ├── 09-faq.md             FAQ
+│   ├── 10-blocks-reference.md   2871个自带图形块的官方注释手册
+│   ├── 11-annotated-examples.md 带逐行中文注释的官方示范代码
+│   └── _blocks_raw.json         机器可读块定义数据
 ├── universal/               # 通用版：任何 MCP 客户端
 │   ├── server.py           标准 MCP Server（stdio，19 个工具）
 │   ├── cli.py              零依赖命令行工具
 │   ├── find_mcp.py          内置 MCP 接口发现器（自动寻找接口位置）
+│   ├── block_lookup.py      图形块注释查询器（2871个块）
 │   ├── tianwen_mcp_client.py  底层 MCP 客户端
 │   ├── hd_tool.py           .hd 工程处理
 │   ├── requirements.txt

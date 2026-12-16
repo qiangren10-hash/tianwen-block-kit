@@ -22,6 +22,10 @@ description: 天问Block（好好搭搭 twen51 出品的单片机图形化编程
 - `07-extension-library.md` 扩展库制作
 - `08-tianwen-skill-spec.md` 元智技能规范
 - `09-faq.md` FAQ
+- `10-blocks-reference.md` 全部自带图形块的官方注释（2871 个，从软件源码提取）—— 确认块 type/参数/官方说明时必查
+- `11-annotated-examples.md` 带逐行中文注释的官方示范代码 —— 理解代码↔图形块↔配置对应关系
+
+块查询：`python universal/block_lookup.py search <关键词> [主板]` / `get <主板> <type>`，从 2871 个块里快速检索，数据源 `knowledge-base/_blocks_raw.json`。
 
 ## 接入能力
 

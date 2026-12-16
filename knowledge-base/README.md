@@ -17,6 +17,10 @@
 | 07 | [自定义扩展库制作](07-extension-library.md) | 图形块扩展库 XML + 代码模板 |
 | 08 | [元智SKILL技能规范](08-tianwen-skill-spec.md) | 天问元智 AI 自定义技能制作规范 |
 | 09 | [常见问题 FAQ](09-faq.md) | 环境、格式、工具调用排错 |
+| 10 | [自带图形块完整注释](10-blocks-reference.md) | 2871 个内置块的 type/显示文字/官方 tooltip/参数（从软件源码提取） |
+| 11 | [带注释示范代码库](11-annotated-examples.md) | 官方范例 + 逐行中文讲解，帮 AI 理解代码↔图形块↔配置 |
+
+机器可读数据：`_blocks_raw.json`（全部块定义的 JSON，供 `universal/block_lookup.py` 查询）。
 
 ## 快速结论
 
