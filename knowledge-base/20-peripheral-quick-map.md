@@ -4,16 +4,18 @@
 >
 > 查完整块定义（含参数、生成代码）：`universal/block_lookup.py <块名>`，或直接查 `_blocks_raw.json` 的 `asrpro` 分组。
 
+> **2026-12-16 语料蒸馏修正**：下表部分结论已被 GitHub 语料（151 个 .hd）实测推翻——ASRPRO 实际存在 `asr_dhtxx_*`（DHT 温湿度）、`ssd1306_*`/`st7735_*`（OLED/彩屏）、`ir_learn_*`（红外学习）、`espwifi_*`/`espble_*`（WiFi/蓝牙）、MODBUS、cJSON 等内置块家族，详见 26 篇。表中"❌"仅代表本地块定义快照缺失，AI 生成前应先查 `corpus-observed` 分组。
+
 ## ⚠️ 最重要的结论：ASRPRO 内置块没有这些
 
 以下常见外设 **没有专用图形块**，AI 若"编"出下面的块名即为幻觉，正确做法见括号内：
 
-- ❌ 温湿度传感器（DHT11/DS18B20/SHT30 等）→ 无块。走 [串口收发](#串口)（Modbus 类模块）或自己用 GPIO 位协议模拟，或引入第三方扩展库
+- ~~❌ 温湿度传感器（DHT11/DS18B20/SHT30 等）→ 无块~~ **已修正（语料实证）**：存在 `asr_dhtxx_init`（type+PIN）、`asr_dhtxx_readtemperature`（Scale+PIN）、`asr_dhtxx_readhumidity`，DHT 系列**有内置块**，直接用；DS18B20/SHT30 等其他协议仍走串口或扩展库
 - ❌ 超声波测距（HC-SR04）→ 无块。用 `asr_event_set_pulse` 发脉冲 + GPIO 读取脉宽，或放弃改用串口型模块
 - ❌ 人体红外（PIR）→ 无专用块。PIR 输出就是高低电平，用 [GPIO 输入](#gpio-输入输出) 读取即可（这是最常见误区：以为有专门块）
 - ❌ 电机驱动/步进/编码器 → 无块。电机调速用 [PWM](#pwm-调速调光)，方向用 GPIO；步进驱动板（A4988 等）用 GPIO 发脉冲
 - ❌ 继电器/雾化器/风扇 → 无专用块。这些模块本质是 GPIO 开关，用 `asr_event_digital_write` 控制即可（狗工程的 HE-30A 雾化就是这么做的）
-- ❌ I2C/SPI 通用读写块 → asrpro 内置组里没有标准的 I2C 块。OLED（`light_onoff` 等）类块在本组不完整，建议改用串口/I2C 转接模块，或在扩展库中封装
+- ~~❌ I2C/SPI 通用读写块 → asrpro 内置组里没有标准的 I2C 块~~ **已修正（语料实证）**：存在完整的 OLED `ssd1306_*` 家族（init/setcursor/showfont/display/clear/drawcircle/drawrect/roundrect/print，支持软件+硬件 I2C 两种 init）和彩屏 `st7735_*` 家族（soft_init/setcursor/showfont/print/drawrect/triangle/clear/settextsize），数码管 `asr_tm1650_*` 家族——显示类外设直接用内置块
 
 **通用替代公式**：模块有 UART 接口 → 串口块；模块是高低电平输出 → GPIO 输入块；模块是开关控制 → GPIO 输出块；模块需要 PWM → PWM 块。
 

@@ -1,0 +1,2165 @@
+{
+ "block_with_textarea": {
+  "type": "block_with_textarea",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 454,
+  "observed_fields": {
+   "input": 454
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_event_serial_print": {
+  "type": "asr_event_serial_print",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 242,
+  "observed_fields": {
+   "serial_select": 242,
+   "mode": 242,
+   "wordwrap": 242,
+   "NAME": 242
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "myasr_main": {
+  "type": "myasr_main",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 186,
+  "observed_fields": {
+   "ASR": 186,
+   "leibie": 186,
+   "huifu": 186,
+   "leibie1": 186,
+   "leibie2": 186,
+   "leibie3": 186,
+   "NAME": 186
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_easystart_recognize": {
+  "type": "asr_easystart_recognize",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 161,
+  "observed_fields": {
+   "ASR": 161,
+   "IO": 161,
+   "IO_mode": 161,
+   "IO_status": 161,
+   "serial": 161,
+   "serial_bin": 161,
+   "NAME": 161,
+   "huifu": 161
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_setcursor": {
+  "type": "st7735_setcursor",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 136,
+  "observed_fields": {
+   "NUM": 272
+  },
+  "observed_inputs": [
+   "x",
+   "y"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "haodabit_DELAY1": {
+  "type": "haodabit_DELAY1",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 135,
+  "observed_fields": {
+   "NUM": 135
+  },
+  "observed_inputs": [
+   "ioinput"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_showfont": {
+  "type": "st7735_showfont",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 124,
+  "observed_fields": {
+   "size": 124,
+   "TEXT": 124
+  },
+  "observed_inputs": [
+   "font"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_learn_driver_key_new": {
+  "type": "ir_learn_driver_key_new",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 91,
+  "observed_fields": {
+   "play": 91
+  },
+  "observed_inputs": [
+   "ASR"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_learn_driver_asr_new": {
+  "type": "ir_learn_driver_asr_new",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 91,
+  "observed_fields": {
+   "open": 91,
+   "huifu": 91
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_drawcircle": {
+  "type": "ssd1306_drawcircle",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 70,
+  "observed_fields": {
+   "NUM": 210,
+   "circle_type": 70,
+   "color": 70
+  },
+  "observed_inputs": [
+   "color",
+   "r",
+   "x",
+   "y"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_display": {
+  "type": "ssd1306_display",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 63,
+  "observed_fields": {},
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "c51_get_any": {
+  "type": "c51_get_any",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 61,
+  "observed_fields": {
+   "NAME": 61,
+   "NUM": 3
+  },
+  "observed_inputs": [
+   "B",
+   "BY",
+   "STATEMENT:DO",
+   "STATEMENT:DO1",
+   "STATEMENT:DO10",
+   "STATEMENT:DO11",
+   "STATEMENT:DO12",
+   "STATEMENT:DO13",
+   "STATEMENT:DO14",
+   "STATEMENT:DO15",
+   "STATEMENT:DO16",
+   "STATEMENT:DO17",
+   "STATEMENT:DO18",
+   "STATEMENT:DO19",
+   "STATEMENT:DO2",
+   "STATEMENT:DO20",
+   "STATEMENT:DO21",
+   "STATEMENT:DO22",
+   "STATEMENT:DO23",
+   "STATEMENT:DO24",
+   "STATEMENT:DO25",
+   "STATEMENT:DO26",
+   "STATEMENT:DO27",
+   "STATEMENT:DO3",
+   "STATEMENT:DO4",
+   "STATEMENT:DO5",
+   "STATEMENT:DO6",
+   "STATEMENT:DO7",
+   "STATEMENT:DO8",
+   "STATEMENT:DO9"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_clear": {
+  "type": "ssd1306_clear",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 60,
+  "observed_fields": {
+   "color": 60
+  },
+  "observed_inputs": [
+   "color"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_clear": {
+  "type": "st7735_clear",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 48,
+  "observed_fields": {
+   "st7735_color_type": 48
+  },
+  "observed_inputs": [
+   "color"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_setcursor": {
+  "type": "ssd1306_setcursor",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 38,
+  "observed_fields": {
+   "NUM": 76
+  },
+  "observed_inputs": [
+   "x",
+   "y"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_showfont": {
+  "type": "ssd1306_showfont",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 33,
+  "observed_fields": {
+   "size": 33,
+   "TEXT": 33
+  },
+  "observed_inputs": [
+   "font"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "play_audio": {
+  "type": "play_audio",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 27,
+  "observed_fields": {
+   "NUM": 27
+  },
+  "observed_inputs": [
+   "arg1"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_ws2812_pixel_show": {
+  "type": "asr_ws2812_pixel_show",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 19,
+  "observed_fields": {
+   "PIN": 19
+  },
+  "observed_inputs": [
+   "port"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_get": {
+  "type": "ds3231_get",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 18,
+  "observed_fields": {
+   "state": 18,
+   "NUM": 3
+  },
+  "observed_inputs": [
+   "B"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_print": {
+  "type": "st7735_print",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 18,
+  "observed_fields": {
+   "print_type": 18,
+   "TEXT": 18
+  },
+  "observed_inputs": [
+   "text"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "type_convert": {
+  "type": "type_convert",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 17,
+  "observed_fields": {
+   "OP": 17
+  },
+  "observed_inputs": [
+   "MYVALUE"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "myasr_setup": {
+  "type": "myasr_setup",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 16,
+  "observed_fields": {
+   "NAME": 16,
+   "vol": 16,
+   "speed": 16
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "myasr_wakeup_mode": {
+  "type": "myasr_wakeup_mode",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 16,
+  "observed_fields": {
+   "mode": 16
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "myasr_temp_sensor": {
+  "type": "myasr_temp_sensor",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 16,
+  "observed_fields": {
+   "mode": 16
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "myasr_welcom": {
+  "type": "myasr_welcom",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 16,
+  "observed_fields": {
+   "NAME": 16
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "myasr_exit": {
+  "type": "myasr_exit",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 16,
+  "observed_fields": {
+   "time": 16,
+   "NAME": 16
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "myasr_serial_mode": {
+  "type": "myasr_serial_mode",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 16,
+  "observed_fields": {
+   "mode": 16,
+   "baud": 16
+  },
+  "observed_inputs": [
+   "baud"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "block_with_define": {
+  "type": "block_with_define",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 16,
+  "observed_fields": {
+   "NAME": 16
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "mbmasterreqwritecoil": {
+  "type": "mbmasterreqwritecoil",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 16,
+  "observed_fields": {
+   "NUM": 48,
+   "UART": 16,
+   "coildata": 16
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0",
+   "addr",
+   "id",
+   "timeout"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_easystart_wakeup": {
+  "type": "asr_easystart_wakeup",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 15,
+  "observed_fields": {
+   "ASR": 15,
+   "IO": 15,
+   "IO_mode": 15,
+   "IO_status": 15,
+   "serial": 15,
+   "serial_bin": 15,
+   "NAME": 15,
+   "huifu": 15
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "myasr_main1": {
+  "type": "myasr_main1",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 15,
+  "observed_fields": {
+   "ASR": 15,
+   "leibie": 15,
+   "leibie1": 15,
+   "leibie2": 15,
+   "leibie3": 15,
+   "NAME": 15
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_ws2812_pixel_set_all_color": {
+  "type": "asr_ws2812_pixel_set_all_color",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 15,
+  "observed_fields": {
+   "color": 15,
+   "NUM": 15,
+   "PIN": 14
+  },
+  "observed_inputs": [
+   "light",
+   "port"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_roundrect": {
+  "type": "ssd1306_roundrect",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 12,
+  "observed_fields": {
+   "NUM": 60,
+   "roundrect_type": 12,
+   "color": 12
+  },
+  "observed_inputs": [
+   "color",
+   "h",
+   "r",
+   "w",
+   "x",
+   "y"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_learn_driver_dev_new": {
+  "type": "ir_learn_driver_dev_new",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 11,
+  "observed_fields": {
+   "id": 11,
+   "commnd": 11,
+   "play_end": 11
+  },
+  "observed_inputs": [
+   "STATEMENT:driver_dev_name"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_dhtxx_readtemperature": {
+  "type": "asr_dhtxx_readtemperature",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 10,
+  "observed_fields": {
+   "Scale": 10,
+   "PIN": 10
+  },
+  "observed_inputs": [
+   "PIN"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_tm1650_display_num": {
+  "type": "asr_tm1650_display_num",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 10,
+  "observed_fields": {
+   "PIN": 20,
+   "state": 10,
+   "NUM": 10
+  },
+  "observed_inputs": [
+   "SCL",
+   "SDA",
+   "num"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "servo_write": {
+  "type": "servo_write",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 9,
+  "observed_fields": {
+   "PIN": 9,
+   "NUM": 9
+  },
+  "observed_inputs": [
+   "ioinput",
+   "num"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_dhtxx_readhumidity": {
+  "type": "asr_dhtxx_readhumidity",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 8,
+  "observed_fields": {
+   "PIN": 8
+  },
+  "observed_inputs": [
+   "PIN",
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_easystart_serial_rec": {
+  "type": "asr_easystart_serial_rec",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 8,
+  "observed_fields": {
+   "serial_rec": 8,
+   "serial_bin_rec": 8,
+   "NAME_rec": 8,
+   "IO": 8,
+   "IO_mode": 8,
+   "IO_status": 8,
+   "serial": 8,
+   "serial_bin": 8,
+   "NAME": 8,
+   "huifu": 8
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_cjson_getobjectitem_data": {
+  "type": "asr_cjson_getobjectitem_data",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 8,
+  "observed_fields": {
+   "obj": 8,
+   "behavior": 8,
+   "TEXT": 8
+  },
+  "observed_inputs": [
+   "key"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_learn_air_callback": {
+  "type": "ir_learn_air_callback",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 7,
+  "observed_fields": {
+   "state": 7
+  },
+  "observed_inputs": [
+   "STATEMENT:do"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_learn_ir_callback": {
+  "type": "ir_learn_ir_callback",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 7,
+  "observed_fields": {
+   "state": 7
+  },
+  "observed_inputs": [
+   "STATEMENT:do"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_dhtxx_init": {
+  "type": "asr_dhtxx_init",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 7,
+  "observed_fields": {
+   "type": 7,
+   "PIN": 7
+  },
+  "observed_inputs": [
+   "PIN"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_tm1650_begin": {
+  "type": "asr_tm1650_begin",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 7,
+  "observed_fields": {
+   "PIN": 14
+  },
+  "observed_inputs": [
+   "SCL",
+   "SDA"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_settextsize": {
+  "type": "st7735_settextsize",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 7,
+  "observed_fields": {
+   "size": 7
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_ws2812_pixel_init": {
+  "type": "asr_ws2812_pixel_init",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 6,
+  "observed_fields": {
+   "NUM": 6,
+   "PIN": 6
+  },
+  "observed_inputs": [
+   "num_leds",
+   "port"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_init": {
+  "type": "ssd1306_init",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 6,
+  "observed_fields": {
+   "NUM": 18,
+   "PIN": 12
+  },
+  "observed_inputs": [
+   "HEIGHT",
+   "SCL",
+   "SDA",
+   "WIDTH",
+   "addr"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_begin": {
+  "type": "espwifi_begin",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 6,
+  "observed_fields": {
+   "port": 6
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_check": {
+  "type": "espwifi_check",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 6,
+  "observed_fields": {
+   "port": 6
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_setmode": {
+  "type": "espwifi_setmode",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 6,
+  "observed_fields": {
+   "port": 6,
+   "mode": 6
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_connectap": {
+  "type": "espwifi_connectap",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 6,
+  "observed_fields": {
+   "TEXT": 12,
+   "port": 6
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0",
+   "passwd",
+   "ssid"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_cjson_getobjectitem_obj": {
+  "type": "asr_cjson_getobjectitem_obj",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 6,
+  "observed_fields": {
+   "obj": 6,
+   "new_obj": 6,
+   "TEXT": 6
+  },
+  "observed_inputs": [
+   "key"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "bluerf_1527_send": {
+  "type": "bluerf_1527_send",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 6,
+  "observed_fields": {
+   "NUM": 12
+  },
+  "observed_inputs": [
+   "arg1",
+   "arg2"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "irsendrev_send_nec": {
+  "type": "irsendrev_send_nec",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 5,
+  "observed_fields": {
+   "NUM": 10
+  },
+  "observed_inputs": [
+   "address",
+   "command"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_clear_interrupt": {
+  "type": "ds3231_clear_interrupt",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 5,
+  "observed_fields": {},
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_print": {
+  "type": "ssd1306_print",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 5,
+  "observed_fields": {
+   "print_type": 5,
+   "TEXT": 5
+  },
+  "observed_inputs": [
+   "text"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_learn_init_new": {
+  "type": "ir_learn_init_new",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 4,
+  "observed_fields": {
+   "PIN": 8,
+   "timer": 4
+  },
+  "observed_inputs": [
+   "out",
+   "rev"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_learn_deal_asr_msg": {
+  "type": "ir_learn_deal_asr_msg",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 4,
+  "observed_fields": {},
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_learn_air": {
+  "type": "ir_learn_air",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 4,
+  "observed_fields": {
+   "commnd": 4,
+   "reply": 4,
+   "exit_reply": 4
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_ws2812_pixel_set_all_color2": {
+  "type": "asr_ws2812_pixel_set_all_color2",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 4,
+  "observed_fields": {
+   "NUM": 10,
+   "PIN": 3
+  },
+  "observed_inputs": [
+   "B",
+   "G",
+   "R",
+   "port"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "mbmasterreqwritecoil_s": {
+  "type": "mbmasterreqwritecoil_s",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 4,
+  "observed_fields": {
+   "NUM": 16,
+   "UART": 4,
+   "buf": 4
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0",
+   "addr",
+   "id",
+   "timeout",
+   "uslen"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_tm1650_clear": {
+  "type": "asr_tm1650_clear",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 4,
+  "observed_fields": {
+   "PIN": 8
+  },
+  "observed_inputs": [
+   "SCL",
+   "SDA"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_cjson_get": {
+  "type": "asr_cjson_get",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 4,
+  "observed_fields": {
+   "obj": 4,
+   "behavior": 4,
+   "new_obj": 4
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "nvdata_write": {
+  "type": "nvdata_write",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {},
+  "observed_inputs": [
+   "data"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_http_get": {
+  "type": "espwifi_http_get",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "port": 3,
+   "TEXT": 3
+  },
+  "observed_inputs": [
+   "url"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_softiic_begin": {
+  "type": "ds3231_softiic_begin",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "PIN": 6,
+   "NUM": 3
+  },
+  "observed_inputs": [
+   "SCL",
+   "SDA",
+   "addr"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_read_rtc": {
+  "type": "ds3231_read_rtc",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {},
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "bluerf_init": {
+  "type": "bluerf_init",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "Timer": 3,
+   "Protocol": 3,
+   "PIN": 3
+  },
+  "observed_inputs": [
+   "ioinput"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_rgb_gbr_order": {
+  "type": "st7735_rgb_gbr_order",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "bool": 3
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_soft_init": {
+  "type": "st7735_soft_init",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "PIN": 15,
+   "reso": 3
+  },
+  "observed_inputs": [
+   "CS",
+   "DC",
+   "MOSI",
+   "RST",
+   "SCK"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_set_direction": {
+  "type": "st7735_set_direction",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "dir": 3
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_settextcolor": {
+  "type": "st7735_settextcolor",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "st7735_color_type": 6
+  },
+  "observed_inputs": [
+   "textbgcolor",
+   "textcolor"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_tm1650_display_time": {
+  "type": "asr_tm1650_display_time",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "PIN": 6,
+   "NUM": 3
+  },
+  "observed_inputs": [
+   "SCL",
+   "SDA",
+   "h"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_dnn": {
+  "type": "asr_dnn",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 3,
+  "observed_fields": {
+   "dnn": 3
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "nvdata_read": {
+  "type": "nvdata_read",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "NUM": 2
+  },
+  "observed_inputs": [
+   "data",
+   "id"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "mbmasterinit": {
+  "type": "mbmasterinit",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "UART": 2,
+   "eparity": 2,
+   "NUM": 2
+  },
+  "observed_inputs": [
+   "baud"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_drawrect": {
+  "type": "ssd1306_drawrect",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "NUM": 8,
+   "rect_type": 2,
+   "color": 2
+  },
+  "observed_inputs": [
+   "color",
+   "x1",
+   "x2",
+   "y1",
+   "y2"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_getstate": {
+  "type": "espwifi_getstate",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "stus": 2
+  },
+  "observed_inputs": [
+   "B"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_checkmessage": {
+  "type": "espwifi_checkmessage",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "port": 2
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_getmessage": {
+  "type": "espwifi_getmessage",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "port": 2
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_cjson_init": {
+  "type": "asr_cjson_init",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {},
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_cjson_parse": {
+  "type": "asr_cjson_parse",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "str": 2,
+   "obj": 2
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_cjson_parse_result": {
+  "type": "asr_cjson_parse_result",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "obj": 2
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "asr_cjson_delete": {
+  "type": "asr_cjson_delete",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "obj": 2
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_write_rtc": {
+  "type": "ds3231_write_rtc",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "TEXT": 2
+  },
+  "observed_inputs": [
+   "date"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_date": {
+  "type": "ds3231_date",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "NUM": 8,
+   "TEXT": 2
+  },
+  "observed_inputs": [
+   "day",
+   "month",
+   "time",
+   "weekday",
+   "year"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_time": {
+  "type": "ds3231_time",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "NUM": 6
+  },
+  "observed_inputs": [
+   "hour",
+   "minute",
+   "second"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_mibox_send_repeat": {
+  "type": "ir_mibox_send_repeat",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "data_code": 2,
+   "NUM": 2
+  },
+  "observed_inputs": [
+   "data_code",
+   "t"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "mbslavesetholdreg": {
+  "type": "mbslavesetholdreg",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "NUM": 4,
+   "UART": 2
+  },
+  "observed_inputs": [
+   "addr",
+   "vol"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_init_hardiic": {
+  "type": "ssd1306_init_hardiic",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "NUM": 6
+  },
+  "observed_inputs": [
+   "HEIGHT",
+   "WIDTH",
+   "addr"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_enable_interrupts_mode1": {
+  "type": "ds3231_enable_interrupts_mode1",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "state": 2
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ssd1306_settextsize": {
+  "type": "ssd1306_settextsize",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "size": 2
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_adv_start": {
+  "type": "espble_adv_start",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "port": 2
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_getstate": {
+  "type": "espble_getstate",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 2,
+  "observed_fields": {
+   "stus": 2
+  },
+  "observed_inputs": [
+   "B"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "nvdata_init": {
+  "type": "nvdata_init",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {},
+  "observed_inputs": [
+   "data"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "mbmasterinit1": {
+  "type": "mbmasterinit1",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "UART": 1,
+   "eparity": 1,
+   "level": 1,
+   "NUM": 1,
+   "PIN": 1
+  },
+  "observed_inputs": [
+   "baud",
+   "rs485_pin"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "mbmasterreqreadwriteholdingregister_s": {
+  "type": "mbmasterreqreadwriteholdingregister_s",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "NUM": 6,
+   "UART": 1,
+   "buf": 1
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0",
+   "id",
+   "raddr",
+   "ruslen",
+   "timeout",
+   "waddr",
+   "wuslen"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_mqttclient": {
+  "type": "espwifi_mqttclient",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "TEXT": 3,
+   "port": 1,
+   "NUM": 1
+  },
+  "observed_inputs": [
+   "id",
+   "keepalive",
+   "pswd",
+   "user"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_mqttconnect": {
+  "type": "espwifi_mqttconnect",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1,
+   "TEXT": 1,
+   "NUM": 1
+  },
+  "observed_inputs": [
+   "port",
+   "server"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_mqttsubscribe": {
+  "type": "espwifi_mqttsubscribe",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1,
+   "TEXT": 1
+  },
+  "observed_inputs": [
+   "str"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_mqttpublish": {
+  "type": "espwifi_mqttpublish",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1,
+   "TEXT": 1
+  },
+  "observed_inputs": [
+   "str"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_http_post": {
+  "type": "espwifi_http_post",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "TEXT": 2,
+   "port": 1
+  },
+  "observed_inputs": [
+   "dat",
+   "url"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_restore": {
+  "type": "espwifi_restore",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_connectserver": {
+  "type": "espwifi_connectserver",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "TEXT": 2,
+   "port": 1,
+   "enumE": 1
+  },
+  "observed_inputs": [
+   "ComNum",
+   "STATEMENT:DO0",
+   "ip"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espwifi_sendmessage": {
+  "type": "espwifi_sendmessage",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [
+   "pStr"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "irsendrev_send_begin": {
+  "type": "irsendrev_send_begin",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "channel": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_roundrect": {
+  "type": "st7735_roundrect",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "NUM": 5,
+   "roundrect_type": 1,
+   "st7735_color_type": 1
+  },
+  "observed_inputs": [
+   "color",
+   "h",
+   "r",
+   "w",
+   "x",
+   "y"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_triangle": {
+  "type": "st7735_triangle",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "NUM": 6,
+   "triangle_type": 1,
+   "st7735_color_type": 1
+  },
+  "observed_inputs": [
+   "color",
+   "x1",
+   "x2",
+   "x3",
+   "y1",
+   "y2",
+   "y3"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ir_mibox_begin": {
+  "type": "ir_mibox_begin",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "channel": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "mbslaveinit": {
+  "type": "mbslaveinit",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "NUM": 2,
+   "UART": 1,
+   "eparity": 1
+  },
+  "observed_inputs": [
+   "baud",
+   "slaveaddr"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "s_reg_holding_start": {
+  "type": "s_reg_holding_start",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "NUM": 1
+  },
+  "observed_inputs": [
+   "addr"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "s_reg_holding_nregs": {
+  "type": "s_reg_holding_nregs",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "holdnum": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "mbslavepoll": {
+  "type": "mbslavepoll",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "UART": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_begin": {
+  "type": "espble_begin",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_check": {
+  "type": "espble_check",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_setmode": {
+  "type": "espble_setmode",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1,
+   "mode": 1
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_set_name": {
+  "type": "espble_set_name",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1,
+   "TEXT": 1
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0",
+   "name"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_set_adv_data": {
+  "type": "espble_set_adv_data",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1,
+   "TEXT": 1
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0",
+   "dat"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_gatts_start": {
+  "type": "espble_gatts_start",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_gatts_notify": {
+  "type": "espble_gatts_notify",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1,
+   "TEXT": 1
+  },
+  "observed_inputs": [
+   "str"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_checkmessage": {
+  "type": "espble_checkmessage",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_getserverid": {
+  "type": "espble_getserverid",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_getcharid": {
+  "type": "espble_getcharid",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "espble_getmessage": {
+  "type": "espble_getmessage",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "port": 1
+  },
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "st7735_drawrect": {
+  "type": "st7735_drawrect",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "NUM": 4,
+   "rect_type": 1,
+   "st7735_color_type": 1
+  },
+  "observed_inputs": [
+   "color",
+   "x1",
+   "x2",
+   "y1",
+   "y2"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "ds3231_enable_interrupts_mode2": {
+  "type": "ds3231_enable_interrupts_mode2",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "NUM": 3
+  },
+  "observed_inputs": [
+   "hour",
+   "minute",
+   "second"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "irsendrev_recv_begin": {
+  "type": "irsendrev_recv_begin",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "PIN": 1
+  },
+  "observed_inputs": [
+   "PIN"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "irsendrev_available": {
+  "type": "irsendrev_available",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {},
+  "observed_inputs": [
+   "STATEMENT:DO0"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "irsendrev_recv_addr": {
+  "type": "irsendrev_recv_addr",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {},
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "irsendrev_recv": {
+  "type": "irsendrev_recv",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {},
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "irsendrev_recv_callback": {
+  "type": "irsendrev_recv_callback",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {},
+  "observed_inputs": [],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "rcswitch_init": {
+  "type": "rcswitch_init",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "Protocol": 1,
+   "PIN": 1
+  },
+  "observed_inputs": [
+   "ioinput"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "rcswitch_available": {
+  "type": "rcswitch_available",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "PIN": 1
+  },
+  "observed_inputs": [
+   "STATEMENT:DO0",
+   "ioinput"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "rcswitch_value": {
+  "type": "rcswitch_value",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "PIN": 1
+  },
+  "observed_inputs": [
+   "ioinput"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ },
+ "rcswitch_resetavailable": {
+  "type": "rcswitch_resetavailable",
+  "message": "",
+  "tooltip": "",
+  "observed_count": 1,
+  "observed_fields": {
+   "PIN": 1
+  },
+  "observed_inputs": [
+   "ioinput"
+  ],
+  "source": "corpus-observed (github-hd-corpus, no official def)",
+  "helpUrl": null,
+  "extra": {}
+ }
+}
