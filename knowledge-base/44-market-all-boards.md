@@ -253,7 +253,7 @@
 | 335 | 注释框 | v0.0.4 | 9 | `annotating_code`, `annotating_code_bl`, `annotating_code_ccp`, `annotating_code_hdy01`, `annotating_code_hdy02`, `annotating_code_lsm`, `annotating_code_tyj`, `annotating_code_zx` … |
 | 338 | LED库 | v0.0.5 | 5 | `asrpro_isa_led_large`, `asrpro_isa_led_medium`, `asrpro_isa_led_off`, `asrpro_isa_led_on`, `asrpro_isa_led_small` |
 | 339 | LED亮度库 | v0.0.2 | 3 | `asrpro_hsd_led_gao`, `asrpro_hsd_led_wei`, `asrpro_hsd_led_zhong` |
-| 340 | ASR内部数据存储 | v0.0.2 | 5 | `nvdata_delete`, `nvdata_init`, `nvdata_read`, `nvdata_write`, `variables_get` |
+| 340 | ASR内部数据存储 | v0.0.2 | 4 | `nvdata_delete`, `nvdata_init`, `nvdata_read`, `nvdata_write` |
 | 341 | 且歌的LED | v0.0.1 | 1 | `asrpro_qiege_led` |
 | 351 | ASR_TM1638 | v0.0.4 | 12 | `asr_digitnums`, `asr_inout_onoff`, `asr_math_number_bit`, `asr_tm1638_board_begin`, `asr_tm1638_board_clear`, `asr_tm1638_board_display_bit`, `asr_tm1638_board_display_float`, `asr_tm1638_board_display_num` … |
 | 352 | HC595控制 | v0.0.3 | 2 | `asr_hc595_init`, `asr_hc595_send` |
@@ -329,7 +329,7 @@
 | 725 | 同步舵机（延时控制） | v0.0.2 | 2 | `1`, `222` |
 | 729 | mpu6050 | v0.01 | 2 | `yx69017_int`, `yx69017_juli` |
 | 730 | 自学习语音 | v1.0.0 | 1 | `zixuexi` |
-| 731 | MIDI | v0.0.1 | 3 | `hardware_midi_send`, `hardware_midi_send_percussion`, `hardware_midi_set_ins_type` |
+| 731 | MIDI | v0.0.1 | 0 |  |
 | 733 | 人体识别传感器 | v0.0.1 | 2 | `501`, `hc` |
 | 734 | sht40 | v0.0.2 | 1 | `sht40` |
 | 743 | 天气语音 | v0.01 | 1 | `asr_keyword_detect` |
@@ -349,7 +349,7 @@
 | 782 | DNN类别（ASREASY专用） | v0.0.1 | 1 | `asr_dnn_asreasy` |
 | 783 | 播放串口语音 | v0.0.1 | 2 | `customserialvoice1`, `init_serial_voice` |
 | 784 | ASRPRO语音合成 | v0.0.3 | 1 | `asrpro_yuyinhecheng` |
-| 790 | 好搭智眼Pro | v0.0.1 | 28 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
+| 790 | 好搭智眼Pro | v0.0.1 | 27 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
 | 808 | TW-TTS语音合成模块 | v0.01 | 12 | `tts_action`, `tts_alert`, `tts_init`, `tts_msg`, `tts_play`, `tts_play_num`, `tts_querystate`, `tts_ring` … |
 | 833 | 动态数组集合 | v0.0.3 | 15 | `data_vector_empty`, `data_vector_get`, `data_vector_get_from`, `data_vector_iterator_begin`, `data_vector_iterator_end`, `data_vector_length`, `declare_vector`, `declare_vector_assignment` … |
 | 834 | 映射表集合 | v0.0.1 | 13 | `data_map_count`, `data_map_empty`, `data_map_get`, `data_map_iterator`, `data_map_length`, `declare_map_iterator_assignment`, `declare_map_var`, `declare_map_var_assignment` … |
@@ -1181,7 +1181,7 @@
 | 757 | 不用返回值 | v0.13.8 | 1 | `v` |
 | 758 | i2s全双工 | v0.7 | 8 | `i2s`, `i2sb`, `i2sd`, `i2sg`, `i2sh`, `i2sl`, `i2sp`, `i2sz` |
 | 786 | TM1722 LED驱动 | v1.0.0 | 0 |  |
-| 791 | 好搭智眼Pro | v0.0.1 | 28 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
+| 791 | 好搭智眼Pro | v0.0.1 | 27 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
 | 807 | TW-TTS语音合成模块 | v0.0.2 | 12 | `tts_action`, `tts_alert`, `tts_init`, `tts_msg`, `tts_play`, `tts_play_num`, `tts_querystate`, `tts_ring` … |
 | 844 | MLX90614红外测温传感器 | v0.0.1 | 2 | `mlx90614_get_temp`, `mlx90614_init` |
 | 882 | 独立看门狗 | v1.0.6 | 0 |  |
@@ -1253,7 +1253,7 @@
 | 321 | CH32扫描IIC | v0.0.3 | 2 | `ch32_iicsaomiao_iic`, `stc8_my_saomiao` |
 | 335 | 注释框 | v0.0.4 | 9 | `annotating_code`, `annotating_code_bl`, `annotating_code_ccp`, `annotating_code_hdy01`, `annotating_code_hdy02`, `annotating_code_lsm`, `annotating_code_tyj`, `annotating_code_zx` … |
 | 359 | ST7789 | v0.0.6 | 21 | `set_direction`, `st7789_clear`, `st7789_color`, `st7789_color_block`, `st7789_drawcircle`, `st7789_drawline`, `st7789_drawpoint`, `st7789_drawrect` … |
-| 384 | 自己midi | v0.001 | 3 | `hardware_midi_send`, `hardware_midi_send_percussion`, `hardware_midi_set_ins_type` |
+| 384 | 自己midi | v0.001 | 0 |  |
 | 459 | 结构体 | v0.0.3 | 5 | `struct_declare`, `struct_declare_member`, `struct_definition`, `struct_get_member`, `struct_set_member` |
 | 476 | 多功能按键 | v0.0.1 | 1 | `onebutton_interrupt` |
 | 480 | GC9A01A | v0.0.2 | 22 | `gc9a01a_clear`, `gc9a01a_color`, `gc9a01a_color_block`, `gc9a01a_drawcircle`, `gc9a01a_drawline`, `gc9a01a_drawpoint`, `gc9a01a_drawrect`, `gc9a01a_hard_init` … |
@@ -1416,7 +1416,7 @@
 | 320 | ModbusSlave | v0.0.4 | 19 | `mbslavegetcoil`, `mbslavegetdisc`, `mbslavegetholdreg`, `mbslavegetinputreg`, `mbslaveinit`, `mbslaveinit1`, `mbslavepoll`, `mbslavesetcoil` … |
 | 329 | ASR_IIC扫描库 | v0.0.1 | 2 | `asr_iicsaomiao_iic`, `asr_my_saomiao` |
 | 335 | 注释框 | v0.0.4 | 9 | `annotating_code`, `annotating_code_bl`, `annotating_code_ccp`, `annotating_code_hdy01`, `annotating_code_hdy02`, `annotating_code_lsm`, `annotating_code_tyj`, `annotating_code_zx` … |
-| 340 | ASR内部数据存储 | v0.0.2 | 5 | `nvdata_delete`, `nvdata_init`, `nvdata_read`, `nvdata_write`, `variables_get` |
+| 340 | ASR内部数据存储 | v0.0.2 | 4 | `nvdata_delete`, `nvdata_init`, `nvdata_read`, `nvdata_write` |
 | 351 | ASR_TM1638 | v0.0.4 | 12 | `asr_digitnums`, `asr_inout_onoff`, `asr_math_number_bit`, `asr_tm1638_board_begin`, `asr_tm1638_board_clear`, `asr_tm1638_board_display_bit`, `asr_tm1638_board_display_float`, `asr_tm1638_board_display_num` … |
 | 352 | HC595控制 | v0.0.3 | 2 | `asr_hc595_init`, `asr_hc595_send` |
 | 371 | freertos库 | v0.0.2 | 39 | `asr_freertos_critical`, `asr_freertos_pvportmalloc`, `asr_freertos_taskfun`, `asr_freertos_uxsemaphoregetcount`, `asr_freertos_vportfree`, `asr_freertos_vportmaxdelay`, `asr_freertos_vtaskcreate`, `asr_freertos_vtaskcreate2` … |
@@ -1470,50 +1470,50 @@
 
 | id | 库名 | 版本 | 块数 | 块 type（前 8 个） |
 |---|---|---|---|---|
-| 645 | 物联数据中台 | v0.0.1 | 18 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
-| 669 | NTC | v0.0.1 | 3 | `esp32_ntc_init`, `esp32_ntc_read`, `variables_get` |
+| 645 | 物联数据中台 | v0.0.1 | 16 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
+| 669 | NTC | v0.0.1 | 2 | `esp32_ntc_init`, `esp32_ntc_read` |
 | 674 | RTC时钟 | v0.0.1 | 4 | `rtc_date`, `rtc_get_time`, `rtc_set_time`, `rtc_time` |
-| 675 | MQTT | v0.0.1 | 12 | `mqtt_connect`, `mqtt_disconnect`, `mqtt_init`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_msg`, `mqtt_rec_topic`, `mqtt_receive` … |
+| 675 | MQTT | v0.0.1 | 9 | `mqtt_connect`, `mqtt_disconnect`, `mqtt_init`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_msg`, `mqtt_rec_topic`, `mqtt_receive` … |
 | 676 | 看门狗 | v0.0.1 | 2 | `WDT_feed`, `WDT_set_timeout` |
-| 677 | socket | v0.0.1 | 20 | `math_number`, `socket_accept`, `socket_bind`, `socket_close`, `socket_connect`, `socket_getaddrinfo`, `socket_listen`, `socket_read` … |
+| 677 | socket | v0.0.1 | 17 | `socket_accept`, `socket_bind`, `socket_close`, `socket_connect`, `socket_getaddrinfo`, `socket_listen`, `socket_read`, `socket_readline` … |
 | 678 | NTP | v0.0.1 | 2 | `ntptime_settime`, `rtc_gettime` |
-| 679 | OneNET | v0.0.1 | 10 | `dict_create_with`, `dict_create_with_items_insert`, `math_number`, `onenet_mqtt_disconnect`, `onenet_mqtt_init`, `onenet_mqtt_publish`, `onenet_mqtt_rec_msg`, `onenet_mqtt_receive` … |
-| 680 | 阿里云-MQTT | v0.0.1 | 7 | `aliyun_mqtt_init`, `aliyun_mqtt_publish`, `aliyun_mqtt_receive`, `dict_create_with`, `dict_create_with_items_insert`, `math_number`, `variables_get` |
+| 679 | OneNET | v0.0.1 | 7 | `dict_create_with`, `dict_create_with_items_insert`, `onenet_mqtt_disconnect`, `onenet_mqtt_init`, `onenet_mqtt_publish`, `onenet_mqtt_rec_msg`, `onenet_mqtt_receive` |
+| 680 | 阿里云-MQTT | v0.0.1 | 5 | `aliyun_mqtt_init`, `aliyun_mqtt_publish`, `aliyun_mqtt_receive`, `dict_create_with`, `dict_create_with_items_insert` |
 | 681 | 天问大模型 | v0.0.2 | 4 | `getchineseanswer`, `getsrcbin2hex`, `haodallm`, `iis_get_as` |
 | 682 | 心知天气 | v0.0.1 | 7 | `china_city`, `daily`, `get_seni_weather`, `location`, `now`, `suggestion`, `w1` |
 | 683 | 文件操作 | v0.0.1 | 18 | `storage_can_write_ornot`, `storage_change_dir`, `storage_close_file`, `storage_delete_file`, `storage_file_seek`, `storage_file_tell`, `storage_file_write`, `storage_file_write_return` … |
-| 685 | ESPNow | v0.0.2 | 25 | `espnow`, `espnow_inint`, `espnow_native_active`, `espnow_native_add_peer`, `espnow_native_any`, `espnow_native_config_get`, `espnow_native_config_set`, `espnow_native_del_peer` … |
+| 685 | ESPNow | v0.0.2 | 22 | `espnow`, `espnow_inint`, `espnow_native_active`, `espnow_native_add_peer`, `espnow_native_any`, `espnow_native_config_get`, `espnow_native_config_set`, `espnow_native_del_peer` … |
 | 686 | SMTP | v0.0.1 | 6 | `umail`, `umail_connect`, `umail_qq_email_send`, `umail_quit`, `umail_to`, `umail_write` |
-| 689 | 蓝牙BLE | v0.0.3 | 55 | `ble_add_characteristic`, `ble_any`, `ble_centeral_characteristic_read`, `ble_centeral_characteristic_write`, `ble_centeral_close`, `ble_centeral_connect`, `ble_centeral_connected_info`, `ble_centeral_def_characteristic` … |
-| 692 | I2S | v0.0.1 | 10 | `byte_array_create`, `i2s_deinit`, `i2s_init`, `i2s_irq`, `i2s_readinto`, `i2s_readinto_1`, `i2s_shift`, `i2s_write` … |
-| 693 | struct | v0.0.1 | 7 | `arguments_create_with_items_insert`, `math_number`, `struct_pack`, `struct_pack_into`, `struct_unpack`, `struct_unpack_from`, `variables_get` |
-| 695 | urequests | v0.0.2 | 12 | `_response_close`, `_response_encode`, `_response_recv`, `dict_create_with_items_insert`, `logic_null`, `text`, `urequests`, `urequests_get` … |
-| 699 | HCSR04 | v0.0.1 | 3 | `hcsr04_distance`, `hcsr04_init`, `variables_get` |
-| 700 | 舵机 | v0.0.1 | 4 | `servo_init`, `servo_init2`, `servo_write`, `variables_get` |
+| 689 | 蓝牙BLE | v0.0.3 | 53 | `ble_add_characteristic`, `ble_any`, `ble_centeral_characteristic_read`, `ble_centeral_characteristic_write`, `ble_centeral_close`, `ble_centeral_connect`, `ble_centeral_connected_info`, `ble_centeral_def_characteristic` … |
+| 692 | I2S | v0.0.1 | 9 | `byte_array_create`, `i2s_deinit`, `i2s_init`, `i2s_irq`, `i2s_readinto`, `i2s_readinto_1`, `i2s_shift`, `i2s_write` … |
+| 693 | struct | v0.0.1 | 5 | `arguments_create_with_items_insert`, `struct_pack`, `struct_pack_into`, `struct_unpack`, `struct_unpack_from` |
+| 695 | urequests | v0.0.2 | 8 | `_response_close`, `_response_encode`, `_response_recv`, `dict_create_with_items_insert`, `urequests`, `urequests_get`, `urequests_post`, `urequests_post_file` |
+| 699 | HCSR04 | v0.0.1 | 2 | `hcsr04_distance`, `hcsr04_init` |
+| 700 | 舵机 | v0.0.1 | 3 | `servo_init`, `servo_init2`, `servo_write` |
 | 701 | 好搭超声波 | v0.0.1 | 1 | `ultrasonic_distance` |
-| 702 | DHTXX | v0.0.2 | 3 | `dhtxx_init`, `dhtxx_read`, `variables_get` |
-| 703 | AHTx0 | v0.0.1 | 3 | `ahtx0_get`, `ahtx0_init`, `variables_get` |
-| 704 | BMP280 | v0.0.1 | 3 | `bmp280_get`, `bmp280_init`, `variables_get` |
-| 705 | DS18B20 | v0.0.1 | 3 | `ds18b20_get`, `ds18b20_init`, `variables_get` |
-| 706 | TM1650 | v0.0.1 | 7 | `tm1650_clear`, `tm1650_init`, `tm1650_intensity`, `tm1650_showbit`, `tm1650_showdp`, `tm1650_shownum`, `variables_get` |
-| 707 | LCD1602 | v0.0.1 | 6 | `i2c_1602_backlight`, `i2c_1602_clear`, `i2c_1602_init`, `i2c_1602_print`, `i2c_1602_shows`, `variables_get` |
-| 708 | WS2812 | v0.0.1 | 9 | `variables_get`, `ws2812_pixel_clear`, `ws2812_pixel_init`, `ws2812_pixel_set_all_color`, `ws2812_pixel_set_all_color2`, `ws2812_pixel_set_color`, `ws2812_pixel_set_color2`, `ws2812_pixel_show` … |
+| 702 | DHTXX | v0.0.2 | 2 | `dhtxx_init`, `dhtxx_read` |
+| 703 | AHTx0 | v0.0.1 | 2 | `ahtx0_get`, `ahtx0_init` |
+| 704 | BMP280 | v0.0.1 | 2 | `bmp280_get`, `bmp280_init` |
+| 705 | DS18B20 | v0.0.1 | 2 | `ds18b20_get`, `ds18b20_init` |
+| 706 | TM1650 | v0.0.1 | 6 | `tm1650_clear`, `tm1650_init`, `tm1650_intensity`, `tm1650_showbit`, `tm1650_showdp`, `tm1650_shownum` |
+| 707 | LCD1602 | v0.0.1 | 5 | `i2c_1602_backlight`, `i2c_1602_clear`, `i2c_1602_init`, `i2c_1602_print`, `i2c_1602_shows` |
+| 708 | WS2812 | v0.0.1 | 8 | `ws2812_pixel_clear`, `ws2812_pixel_init`, `ws2812_pixel_set_all_color`, `ws2812_pixel_set_all_color2`, `ws2812_pixel_set_color`, `ws2812_pixel_set_color2`, `ws2812_pixel_show`, `ws2812_rainbow` |
 | 709 | IRSendRev | v0.0.1 | 7 | `irsendrev_available`, `irsendrev_recv`, `irsendrev_recv_addr`, `irsendrev_recv_begin`, `irsendrev_recv_callback`, `irsendrev_send_begin`, `irsendrev_send_nec` |
-| 711 | 巴法云-MQTT | v0.1.6 | 10 | `bemfa_mqtt_disconnect`, `bemfa_mqtt_init`, `bemfa_mqtt_publish`, `bemfa_mqtt_rec_msg`, `bemfa_mqtt_rec_topic`, `bemfa_mqtt_receive`, `bemfa_mqtt_subscribe`, `text` … |
-| 712 | ST7735S | v0.0.1 | 25 | `byte_array_create`, `st7735s_blit`, `st7735s_circle`, `st7735s_clearclock`, `st7735s_color_rgb`, `st7735s_dispchar`, `st7735s_draw_bin`, `st7735s_draw_bmp` … |
-| 713 | _thread | v0.0.1 | 16 | `_lock_acquire`, `_lock_acquire_arg`, `_lock_locked`, `_lock_locked_with`, `_lock_release`, `_thread_allocate_lock`, `_thread_exit`, `_thread_get_ident` … |
+| 711 | 巴法云-MQTT | v0.1.6 | 7 | `bemfa_mqtt_disconnect`, `bemfa_mqtt_init`, `bemfa_mqtt_publish`, `bemfa_mqtt_rec_msg`, `bemfa_mqtt_rec_topic`, `bemfa_mqtt_receive`, `bemfa_mqtt_subscribe` |
+| 712 | ST7735S | v0.0.1 | 24 | `byte_array_create`, `st7735s_blit`, `st7735s_circle`, `st7735s_clearclock`, `st7735s_color_rgb`, `st7735s_dispchar`, `st7735s_draw_bin`, `st7735s_draw_bmp` … |
+| 713 | _thread | v0.0.1 | 14 | `_lock_acquire`, `_lock_acquire_arg`, `_lock_locked`, `_lock_locked_with`, `_lock_release`, `_thread_allocate_lock`, `_thread_exit`, `_thread_get_ident` … |
 | 716 | 字符串自用库 | v0.0.4 | 6 | `freecharpoint`, `insertnull`, `inttocharpoint`, `isstringequals`, `newglobalcharpointtypevalue`, `newlocalcharpointtypevalue` |
-| 720 | OLED | v0.0.1 | 27 | `ssd13xx_ProgressBar`, `ssd13xx_bitmap_from_file`, `ssd13xx_clear_dispchar_5lines`, `ssd13xx_def_clock`, `ssd13xx_display_Bitmap`, `ssd13xx_display_DispChar`, `ssd13xx_display_DispChar_5lines`, `ssd13xx_display_RoundRect` … |
-| 721 | RDA5807M | v0.0.2 | 12 | `rda5807m_channel`, `rda5807m_frequency`, `rda5807m_init`, `rda5807m_mute`, `rda5807m_rssi`, `rda5807m_seek_down`, `rda5807m_seek_up`, `rda5807m_set_radio_c` … |
-| 722 | microdot | v0.0.1 | 17 | `dict_create_with_items_insert`, `lists_create_with`, `microdot_microdot_route`, `microdot_microdot_route2`, `microdot_microdot_run`, `microdot_none`, `microdot_request_data`, `microdot_response_default_content_type` … |
-| 726 | I2S_全双工 | v0.0.1 | 10 | `byte_array_create`, `i2s_irq`, `iis_deinit`, `iis_init`, `iis_readinto`, `iis_readinto_1`, `iis_shift`, `iis_write` … |
-| 727 | SHT30 | v0.0.1 | 3 | `sht30_get`, `sht30_init`, `variables_get` |
+| 720 | OLED | v0.0.1 | 26 | `ssd13xx_ProgressBar`, `ssd13xx_bitmap_from_file`, `ssd13xx_clear_dispchar_5lines`, `ssd13xx_def_clock`, `ssd13xx_display_Bitmap`, `ssd13xx_display_DispChar`, `ssd13xx_display_DispChar_5lines`, `ssd13xx_display_RoundRect` … |
+| 721 | RDA5807M | v0.0.2 | 11 | `rda5807m_channel`, `rda5807m_frequency`, `rda5807m_init`, `rda5807m_mute`, `rda5807m_rssi`, `rda5807m_seek_down`, `rda5807m_seek_up`, `rda5807m_set_radio_c` … |
+| 722 | microdot | v0.0.1 | 13 | `dict_create_with_items_insert`, `microdot_microdot_route`, `microdot_microdot_route2`, `microdot_microdot_run`, `microdot_none`, `microdot_request_data`, `microdot_response_default_content_type`, `microdot_response_set_cookie` … |
+| 726 | I2S_全双工 | v0.0.1 | 9 | `byte_array_create`, `i2s_irq`, `iis_deinit`, `iis_init`, `iis_readinto`, `iis_readinto_1`, `iis_shift`, `iis_write` … |
+| 727 | SHT30 | v0.0.1 | 2 | `sht30_get`, `sht30_init` |
 | 728 | RMT_NEC_433 | v0.0.1 | 6 | `nec_init`, `nec_send`, `rmt_1527_init`, `rmt_1527_send`, `rmt_2262_init`, `rmt_2262_send` |
 | 768 | 心知天气 | v0.10 | 8 | `ec`, `ex`, `ez`, `va`, `w`, `wea`, `xw`, `zx` |
 | 770 | 尝试 | v0.10 | 2 | `cv`, `zz` |
 | 771 | 心知天气 | v0.45 | 8 | `aaa`, `cxvb`, `gh`, `llll`, `mmmm`, `ssss`, `uuuu`, `zzzx` |
 | 772 | 心知天气农历 | v0.45 | 2 | `sssjhgf`, `xhjjegk` |
-| 776 | 好搭智眼Pro | v0.0.1 | 29 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
+| 776 | 好搭智眼Pro | v0.0.1 | 27 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
 | 796 | dirk的空白库 | v0.0.2 | 1 | `tts_init_pin` |
 | 797 | dirk_syn8266 | v0.0.1 | 4 | `tts_init_bianma`, `tts_init_speak`, `tts_init_speed`, `tts_init_volumn_setting` |
 | 798 | syn6288_speak | v0.0.1 | 1 | `syn8266_speak` |
@@ -1521,23 +1521,23 @@
 | 800 | esp32cam库 | v0.0.2 | 2 | `esp32cam_camera_udp`, `esp32cam_wifi` |
 | 801 | esp32cam库 | v0.0.3 | 2 | `esp32cam_camera_udp`, `esp32cam_wifi` |
 | 806 | 读取片内温度 | v1.0.0 | 1 | `temperature` |
-| 814 | TW-TTS语音合成模块 | v0.0.1 | 16 | `controls_if`, `local_variables_get`, `local_variables_set`, `logic_compare`, `tts_action`, `tts_alert`, `tts_init`, `tts_msg` … |
-| 860 | 红外接收发送 | v0.0.1 | 4 | `ir_callbackrev`, `ir_transmit`, `text_print`, `variables_get` |
+| 814 | TW-TTS语音合成模块 | v0.0.1 | 14 | `local_variables_get`, `local_variables_set`, `tts_action`, `tts_alert`, `tts_init`, `tts_msg`, `tts_play`, `tts_play_num` … |
+| 860 | 红外接收发送 | v0.0.1 | 2 | `ir_callbackrev`, `ir_transmit` |
 | 887 | 心率传感器 | v0.0.1 | 6 | `prspo2_get_hand_state`, `prspo2_get_mode_name`, `prspo2_get_state`, `prspo2_get_value`, `prspo2_init_hard`, `prspo2_init_soft` |
 | 890 | 语音识别模块 | v0.0.1 | 3 | `asr_has_data`, `asr_init`, `asr_read` |
-| 891 | ASR-TWO | v0.0.1 | 0 |  |
+| 891 | ASR-TWO | v0.0.1 | 24 | `asr_two_id1`, `asr_two_id10`, `asr_two_id11`, `asr_two_id2`, `asr_two_id3`, `asr_two_id4`, `asr_two_id5`, `asr_two_id6` … |
 | 897 | 双路电机模块 | v0.0.1 | 1 | `two_motor_rotation` |
 | 902 | 加速度模块 | v0.0.1 | 14 | `msa311`, `msa311_all`, `msa311_get_angle`, `msa311_get_angles`, `msa311_on_back`, `msa311_on_forward`, `msa311_on_left`, `msa311_on_none` … |
 | 906 | PCF857512c16路扩展库 | v0.0.2 | 5 | `derw`, `gt`, `jsy`, `sae`, `zswq` |
 | 908 | 浅度休眠light_sleep | v26.01 | 0 |  |
 | 909 | PAJ7620U2 | v0.0.1 | 3 | `paj_getdescription`, `paj_sethighrate`, `paj_state` |
-| 911 | MPU6050 | v0.0.1 | 6 | `mpu6050_ele`, `mpu6050_get`, `mpu6050_get_add`, `mpu6050_gett`, `mpu6050_init`, `variables_get` |
-| 912 | HX711 | v0.0.2 | 4 | `hx711_get`, `hx711_init`, `hx711_set`, `variables_get` |
-| 913 | MPU9250 | v0.0.14 | 7 | `acc_senser`, `el`, `get`, `gro_senser`, `imu`, `m_init`, `variables_get` |
-| 914 | SYN6288 | v0.0.5 | 3 | `syn6288_init`, `syn6288_speak`, `variables_get` |
-| 915 | Pulsesensor传感器 | v0.0.1 | 4 | `pulse`, `pulse_init`, `pulse_read`, `variables_get` |
-| 916 | ML307R | v0.0.1 | 6 | `ml_init`, `ml_nebt`, `ml_net`, `ml_netget`, `text`, `variables_get` |
-| 994 | ATGM336H | v0.0.1 | 3 | `agps`, `agps_init`, `variables_get` |
+| 911 | MPU6050 | v0.0.1 | 5 | `mpu6050_ele`, `mpu6050_get`, `mpu6050_get_add`, `mpu6050_gett`, `mpu6050_init` |
+| 912 | HX711 | v0.0.2 | 3 | `hx711_get`, `hx711_init`, `hx711_set` |
+| 913 | MPU9250 | v0.0.14 | 6 | `acc_senser`, `el`, `get`, `gro_senser`, `imu`, `m_init` |
+| 914 | SYN6288 | v0.0.5 | 2 | `syn6288_init`, `syn6288_speak` |
+| 915 | Pulsesensor传感器 | v0.0.1 | 3 | `pulse`, `pulse_init`, `pulse_read` |
+| 916 | ML307R | v0.0.1 | 4 | `ml_init`, `ml_nebt`, `ml_net`, `ml_netget` |
+| 994 | ATGM336H | v0.0.1 | 2 | `agps`, `agps_init` |
 | 1029 | SCD41-CO2 | v0.2.0 | 4 | `scd41_co2`, `scd41_humidity`, `scd41_init`, `scd41_temperature` |
 
 ## TWEN32（twen32）— 67 库
@@ -1554,7 +1554,7 @@
 | 123 | 1602液晶屏 | v0.0.2 | 4 | `hd_liquidcrystal_begin`, `hd_liquidcrystal_clear`, `hd_liquidcrystal_printstr`, `hd_liquidcrystal_setcursor` |
 | 124 | NRF24L01 | v0.0.4 | 15 | `nrf24l01_radio_init`, `nrf24l01_radio_rx_add`, `nrf24l01_radio_rx_ch`, `nrf24l01_radio_rx_name`, `nrf24l01_radio_rx_nbyte`, `nrf24l01_radio_rx_num`, `nrf24l01_radio_rx_setup`, `nrf24l01_radio_rx_str` … |
 | 125 | MP3 | v0.0.1 | 3 | `hd_mp3_play`, `hd_mp3_playnum`, `hd_mp3_vol` |
-| 126 | MIDI | v0.0.1 | 3 | `hardware_midi_send`, `hardware_midi_send_percussion`, `hardware_midi_set_ins_type` |
+| 126 | MIDI | v0.0.1 | 0 |  |
 | 127 | SH1106 | v0.0.6 | 16 | `ssd1106_clear`, `ssd1106_display`, `ssd1106_drawcircle`, `ssd1106_drawline`, `ssd1106_drawpoint`, `ssd1106_drawrect`, `ssd1106_init`, `ssd1106_print` … |
 | 128 | SSD1306 | v0.0.7 | 16 | `ssd1306_clear`, `ssd1306_display`, `ssd1306_drawcircle`, `ssd1306_drawline`, `ssd1306_drawpoint`, `ssd1306_drawrect`, `ssd1306_init`, `ssd1306_print` … |
 | 129 | SOFTIIC | v0.0.2 | 6 | `ksoftiic_begin`, `ksoftiic_read`, `ksoftiic_restart`, `ksoftiic_start`, `ksoftiic_stop`, `ksoftiic_write` |
@@ -1841,34 +1841,34 @@
 | id | 库名 | 版本 | 块数 | 块 type（前 8 个） |
 |---|---|---|---|---|
 | 11 | 音频 | v0.0.3 | 18 | `wulinkpython_asr`, `wulinkpython_audio_cmd`, `wulinkpython_audio_deinit`, `wulinkpython_audio_discern_recording`, `wulinkpython_audio_discern_recording_result`, `wulinkpython_audio_init`, `wulinkpython_audio_play`, `wulinkpython_audio_recording_result` … |
-| 12 | Blynk | v0.0.3 | 16 | `text_print`, `variables_get`, `wulinkpython_blynk_app_data`, `wulinkpython_blynk_app_notify`, `wulinkpython_blynk_email`, `wulinkpython_blynk_get_timers`, `wulinkpython_blynk_on_connected`, `wulinkpython_blynk_on_disconnected` … |
-| 13 | MQTT | v0.0.8 | 12 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
-| 14 | OneNet | v0.0.3 | 12 | `controls_if`, `dict_create_with_items_insert`, `text_is_number`, `variables_get`, `wulinkpython_onenet_disconnect`, `wulinkpython_onenet_pub_dict`, `wulinkpython_onenet_pub_value`, `wulinkpython_onenet_recv` … |
+| 12 | Blynk | v0.0.3 | 14 | `wulinkpython_blynk_app_data`, `wulinkpython_blynk_app_notify`, `wulinkpython_blynk_email`, `wulinkpython_blynk_get_timers`, `wulinkpython_blynk_on_connected`, `wulinkpython_blynk_on_disconnected`, `wulinkpython_blynk_run`, `wulinkpython_blynk_sensor_data_to_app` … |
+| 13 | MQTT | v0.0.8 | 11 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
+| 14 | OneNet | v0.0.3 | 10 | `dict_create_with_items_insert`, `text_is_number`, `wulinkpython_onenet_disconnect`, `wulinkpython_onenet_pub_dict`, `wulinkpython_onenet_pub_value`, `wulinkpython_onenet_recv`, `wulinkpython_onenet_recv_msg`, `wulinkpython_onenet_setup` … |
 | 15 | 串口 | v0.0.3 | 6 | `wulinkpython_uart_get_write_byte`, `wulinkpython_uart_get_write_str`, `wulinkpython_uart_init`, `wulinkpython_uart_write_byte`, `wulinkpython_uart_write_bytes`, `wulinkpython_uart_write_str` |
-| 16 | 网络 | v0.0.3 | 20 | `dict_create_with_items_insert`, `text`, `tuple_create_with_items_insert`, `wulinkpython_response`, `wulinkpython_response_attribute`, `wulinkpython_urequests_get_post`, `wulinkpython_urequests_post_file`, `wulinkpython_usocket_accept` … |
+| 16 | 网络 | v0.0.3 | 19 | `dict_create_with_items_insert`, `tuple_create_with_items_insert`, `wulinkpython_response`, `wulinkpython_response_attribute`, `wulinkpython_urequests_get_post`, `wulinkpython_urequests_post_file`, `wulinkpython_usocket_accept`, `wulinkpython_usocket_bind` … |
 | 17 | 天气 | v0.0.3 | 7 | `china_city`, `wulinkpython_define_seniverse_weather`, `wulinkpython_get_seniverse_weather_info`, `wulinkpython_get_seniverse_weather_info1`, `wulinkpython_get_seniverse_weather_info2`, `wulinkpython_get_seniverse_weather_info3`, `wulinkpython_seniverse_city_weather` |
 | 115 | 语音识别模块 | v0.0.5 | 3 | `asr_has_data`, `asr_init`, `asr_read` |
 | 176 | MFRC522 | v0.0.1 | 3 | `mfrc522_get_sign_in_id`, `mfrc522_init`, `mfrc522_set_sign_in_id` |
 | 177 | 语音合成 | v0.0.5 | 15 | `syn6288_action`, `syn6288_init`, `syn6288_play`, `syn6288_play_chord`, `syn6288_play_music`, `syn6288_play_prompt`, `syn6288_playarray`, `syn6288_playchinese` … |
 | 239 | 好搭智眼 | v0.0.9 | 18 | `haodaai_20Classes`, `haodaai_card`, `haodaai_color`, `haodaai_get`, `haodaai_get2`, `haodaai_get3`, `haodaai_getQrCodeValue`, `haodaai_getResult` … |
-| 297 | MIDI | v0.0.1 | 4 | `hardware_midi_init`, `hardware_midi_send`, `hardware_midi_send_percussion`, `hardware_midi_set_ins_type` |
+| 297 | MIDI | v0.0.1 | 1 | `hardware_midi_init` |
 | 298 | RC522 | v0.0.2 | 12 | `rc522_card_detection`, `rc522_clear_card_status`, `rc522_get_card_id`, `rc522_get_card_type`, `rc522_get_sign_in_id`, `rc522_init`, `rc522_judge_state`, `rc522_read` … |
 | 307 | HX711 | v0.0.1 | 3 | `hx711_clear`, `hx711_getweight`, `hx711_setscale` |
 | 370 | PCF8563 | v0.0.1 | 5 | `PCF8563_init`, `RTC_date`, `RTC_get_time`, `RTC_set_time`, `RTC_time` |
 | 419 | 北斗卫星定位 | v0.0.1 | 4 | `bds_datetime`, `bds_init`, `bds_read`, `bds_status` |
-| 496 | ASR-TWO | v0.0.2 | 0 |  |
+| 496 | ASR-TWO | v0.0.2 | 24 | `asr_two_id1`, `asr_two_id10`, `asr_two_id11`, `asr_two_id2`, `asr_two_id3`, `asr_two_id4`, `asr_two_id5`, `asr_two_id6` … |
 | 567 | 风速/风向转接模块 | v0.0.2 | 3 | `wind_direction`, `wind_direction_value`, `wind_speed` |
 | 585 | 语音合成V2 | v0.0.5 | 16 | `asr_TTS_action`, `asr_TTS_init`, `asr_TTS_play`, `asr_TTS_play_alert`, `asr_TTS_play_msg`, `asr_TTS_play_ring`, `asr_TTS_playarray`, `asr_TTS_playchinese` … |
 | 635 | NTC | v0.0.1 | 2 | `ntc_init`, `ntc_read` |
-| 645 | 物联数据中台 | v0.0.1 | 18 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
+| 645 | 物联数据中台 | v0.0.1 | 16 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
 | 653 | 无线遥控 | v0.0.1 | 3 | `bluerf_1527_send`, `bluerf_enable_tx`, `bluerf_init` |
 | 664 | 好搭大模型 | v0.0.2 | 3 | `haodallm_getaianswer`, `haodallm_getdata`, `haodallm_getsrcbin2hex` |
-| 696 | 蓝牙 | v0.0.1 | 52 | `ble_add_characteristic`, `ble_centeral_characteristic_read`, `ble_centeral_characteristic_write`, `ble_centeral_close`, `ble_centeral_connect`, `ble_centeral_connected_info`, `ble_centeral_def_characteristic`, `ble_centeral_is_connected` … |
-| 697 | ONENET(V2) | v0.0.1 | 10 | `dict_create_with`, `dict_create_with_items_insert`, `math_number`, `onenet_mqtt_disconnect`, `onenet_mqtt_init`, `onenet_mqtt_publish`, `onenet_mqtt_rec_msg`, `onenet_mqtt_receive` … |
-| 698 | 阿里云-MQTT | v0.0.1 | 7 | `aliyun_mqtt_init`, `aliyun_mqtt_publish`, `aliyun_mqtt_receive`, `dict_create_with`, `dict_create_with_items_insert`, `math_number`, `variables_get` |
+| 696 | 蓝牙 | v0.0.1 | 50 | `ble_add_characteristic`, `ble_centeral_characteristic_read`, `ble_centeral_characteristic_write`, `ble_centeral_close`, `ble_centeral_connect`, `ble_centeral_connected_info`, `ble_centeral_def_characteristic`, `ble_centeral_is_connected` … |
+| 697 | ONENET(V2) | v0.0.1 | 7 | `dict_create_with`, `dict_create_with_items_insert`, `onenet_mqtt_disconnect`, `onenet_mqtt_init`, `onenet_mqtt_publish`, `onenet_mqtt_rec_msg`, `onenet_mqtt_receive` |
+| 698 | 阿里云-MQTT | v0.0.1 | 5 | `aliyun_mqtt_init`, `aliyun_mqtt_publish`, `aliyun_mqtt_receive`, `dict_create_with`, `dict_create_with_items_insert` |
 | 719 | 好搭语音转文本 | v0.0.1 | 1 | `haodastt_upload_speech_to_text` |
 | 724 | RDA5807M | v0.0.2 | 11 | `rda5807m_channel`, `rda5807m_frequency`, `rda5807m_init`, `rda5807m_mute`, `rda5807m_rssi`, `rda5807m_seek_down`, `rda5807m_seek_up`, `rda5807m_set_radio_c` … |
-| 776 | 好搭智眼Pro | v0.0.1 | 29 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
+| 776 | 好搭智眼Pro | v0.0.1 | 27 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
 | 837 | 语音合成V2.1 | v0.0.1 | 16 | `asr_TTS_v2_1_action`, `asr_TTS_v2_1_init`, `asr_TTS_v2_1_play`, `asr_TTS_v2_1_play_alert`, `asr_TTS_v2_1_play_msg`, `asr_TTS_v2_1_play_ring`, `asr_TTS_v2_1_playarray`, `asr_TTS_v2_1_playchinese` … |
 | 842 | RGB | v0.0.1 | 9 | `wulinkpython_neopixel_all`, `wulinkpython_neopixel_all_gui`, `wulinkpython_neopixel_brightness`, `wulinkpython_neopixel_init`, `wulinkpython_neopixel_off`, `wulinkpython_neopixel_rainbow`, `wulinkpython_neopixel_show`, `wulinkpython_neopixel_single` … |
 | 867 | 心率传感器 | v0.0.1 | 4 | `prspo2_get_hand_state`, `prspo2_get_mode_name`, `prspo2_get_state`, `prspo2_get_value` |
@@ -1951,27 +1951,27 @@
 
 | id | 库名 | 版本 | 块数 | 块 type（前 8 个） |
 |---|---|---|---|---|
-| 850 | 阿里云-MQTT | v0.0.1 | 8 | `aliyun_mqtt_disconnect`, `aliyun_mqtt_init`, `aliyun_mqtt_loop`, `aliyun_mqtt_on_message_topic`, `aliyun_mqtt_publish`, `aliyun_mqtt_rec_msg`, `dict_create_with_items_insert`, `math_number` |
+| 850 | 阿里云-MQTT | v0.0.1 | 7 | `aliyun_mqtt_disconnect`, `aliyun_mqtt_init`, `aliyun_mqtt_loop`, `aliyun_mqtt_on_message_topic`, `aliyun_mqtt_publish`, `aliyun_mqtt_rec_msg`, `dict_create_with_items_insert` |
 | 851 | 红外接收发送 | v0.0.1 | 5 | `ir_decode_available`, `ir_decode_init`, `ir_decode_rec`, `ir_decode_select`, `ir_transmit` |
-| 853 | OneNET | v0.0.1 | 8 | `dict_create_with_items_insert`, `math_number`, `onenet_mqtt_disconnect`, `onenet_mqtt_init`, `onenet_mqtt_loop`, `onenet_mqtt_on_message_topic`, `onenet_mqtt_publish`, `onenet_mqtt_rec_msg` |
+| 853 | OneNET | v0.0.1 | 7 | `dict_create_with_items_insert`, `onenet_mqtt_disconnect`, `onenet_mqtt_init`, `onenet_mqtt_loop`, `onenet_mqtt_on_message_topic`, `onenet_mqtt_publish`, `onenet_mqtt_rec_msg` |
 | 854 | PCF8563 | v0.0.1 | 5 | `PCF8563_init`, `RTC_date`, `RTC_get_time`, `RTC_set_time`, `RTC_time` |
 | 855 | RC522 | v0.0.1 | 4 | `rc522_find_card`, `rc522_get_sign_in_id`, `rc522_init`, `rc522_set_sign_in_id` |
 | 856 | 舵机 | v0.0.1 | 2 | `servo_set`, `servo_write` |
 | 857 | 超声波传感器 | v0.0.1 | 1 | `ultrasonic_read` |
 | 858 | 心率传感器 | v0.0.1 | 7 | `prspo2_cycle_next_mode`, `prspo2_get_hand_state`, `prspo2_get_mode`, `prspo2_get_mode_name`, `prspo2_get_state`, `prspo2_get_value`, `prspo2_set_mode` |
-| 859 | TW-TTS语音合成 | v0.0.1 | 17 | `controls_if`, `local_variables_get`, `local_variables_set`, `logic_compare`, `tts_action`, `tts_alert`, `tts_init`, `tts_init_onlytx` … |
+| 859 | TW-TTS语音合成 | v0.0.1 | 15 | `local_variables_get`, `local_variables_set`, `tts_action`, `tts_alert`, `tts_init`, `tts_init_onlytx`, `tts_msg`, `tts_play` … |
 | 862 | 四路巡线传感器 | v0.0.1 | 2 | `line_sensor_init`, `line_sensor_read` |
 | 863 | 手势传感器 | v0.0.1 | 4 | `paj_getdescription`, `paj_init`, `paj_sethighrate`, `paj_state` |
-| 868 | 语音识别 | v0.0.1 | 4 | `asr_has_data`, `asr_init`, `asr_read`, `variables_get` |
+| 868 | 语音识别 | v0.0.1 | 3 | `asr_has_data`, `asr_init`, `asr_read` |
 | 869 | 风速/风向传感器 | v0.0.1 | 3 | `wind_direction`, `wind_direction_value`, `wind_speed` |
-| 870 | 心知天气 | v0.0.1 | 7 | `china_city`, `seni_comm`, `seni_daily`, `seni_get_data`, `seni_suggestion`, `seni_weather`, `variables_set` |
+| 870 | 心知天气 | v0.0.1 | 6 | `china_city`, `seni_comm`, `seni_daily`, `seni_get_data`, `seni_suggestion`, `seni_weather` |
 | 871 | 语音合成 | v0.0.5 | 15 | `syn6288_action`, `syn6288_init`, `syn6288_play`, `syn6288_play_chord`, `syn6288_play_music`, `syn6288_play_prompt`, `syn6288_playarray`, `syn6288_playchinese` … |
 | 872 | NTC | v0.0.1 | 1 | `ntc_read` |
-| 873 | 物联数据中台 | v0.0.1 | 12 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
+| 873 | 物联数据中台 | v0.0.1 | 11 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
 | 874 | HX711 | v0.0.1 | 3 | `hx711_clear`, `hx711_getweight`, `hx711_setscale` |
-| 875 | OpenCV | v0.0.1 | 51 | `cv2_adaptivethreshold`, `cv2_arrowedline`, `cv2_canny`, `cv2_circle`, `cv2_copymakeborder`, `cv2_cvtcolor`, `cv2_destroyallwindows`, `cv2_destroywindow` … |
-| 876 | ASR-TWO | v0.0.2 | 0 |  |
-| 877 | BMP280 | v0.0.1 | 3 | `bmp280_get`, `bmp280_init`, `variables_get` |
+| 875 | OpenCV | v0.0.1 | 49 | `cv2_adaptivethreshold`, `cv2_arrowedline`, `cv2_canny`, `cv2_circle`, `cv2_copymakeborder`, `cv2_cvtcolor`, `cv2_destroyallwindows`, `cv2_destroywindow` … |
+| 876 | ASR-TWO | v0.0.2 | 24 | `asr_two_id1`, `asr_two_id10`, `asr_two_id11`, `asr_two_id2`, `asr_two_id3`, `asr_two_id4`, `asr_two_id5`, `asr_two_id6` … |
+| 877 | BMP280 | v0.0.1 | 2 | `bmp280_get`, `bmp280_init` |
 | 878 | 好搭语音转文本 | v0.0.1 | 1 | `haodastt_upload_speech_to_text` |
 | 879 | LM35 | v0.0.1 | 1 | `lm35_read` |
 | 880 | RDA5807M | v0.0.1 | 11 | `rda5807m_channel`, `rda5807m_frequency`, `rda5807m_init`, `rda5807m_mute`, `rda5807m_rssi`, `rda5807m_seek_down`, `rda5807m_seek_up`, `rda5807m_set_radio_c` … |
@@ -1990,7 +1990,7 @@
 | 821 | DS3231时钟 | v0.0.1 | 13 | `ls2k0300_ds3231_clear_interrupt`, `ls2k0300_ds3231_convert_temperature`, `ls2k0300_ds3231_date`, `ls2k0300_ds3231_disable_interrupts`, `ls2k0300_ds3231_enable_interrupts_mode1`, `ls2k0300_ds3231_enable_interrupts_mode2`, `ls2k0300_ds3231_get`, `ls2k0300_ds3231_get_temperature` … |
 | 822 | ESP-BLE | v0.0.2 | 25 | `espble_adv_start`, `espble_adv_stop`, `espble_begin`, `espble_check`, `espble_checkmessage`, `espble_exitsppmode`, `espble_gatts_indicate`, `espble_gatts_notify` … |
 | 823 | ESP-WIFI | v0.0.2 | 25 | `espwifi_begin`, `espwifi_check`, `espwifi_checkmessage`, `espwifi_connectap`, `espwifi_connectserver`, `espwifi_exitpuredatamode`, `espwifi_getcwlap`, `espwifi_getgmr` … |
-| 824 | 好搭智眼Pro | v0.0.1 | 29 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
+| 824 | 好搭智眼Pro | v0.0.1 | 28 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num` … |
 | 825 | 四路巡线 | v0.0.1 | 6 | `get_compare`, `get_rec`, `line_sensor`, `line_sensor_hard`, `read_linead`, `set_lineheight` |
 | 826 | 电机 | v0.0.1 | 1 | `motor_setspeed` |
 | 827 | MP3 | v0.0.1 | 8 | `mp3_init`, `mp3_loop_play_file`, `mp3_loop_play_num`, `mp3_play`, `mp3_play_file_index`, `mp3_play_index`, `mp3_play_num`, `mp3_set_vol` |
@@ -2040,21 +2040,21 @@
 | 737 | WiFi管理模块 | v0.0.1 | 12 | `add_wifi_profile`, `check_internet_connection`, `connect_by_priority`, `connect_to_wifi`, `create_wifi_profile`, `disconnect_wifi`, `get_ip_address`, `get_specific_ip_info` … |
 | 759 | 智能博物2024 | v0.0.2 | 0 |  |
 | 760 | 扩展板外接设备模块 | v1.6.0 | 17 | `esp32_analog_read`, `esp32_analog_write`, `esp32_bmp280`, `esp32_button`, `esp32_dht11`, `esp32_digital_read`, `esp32_digital_write`, `esp32_ds18b20` … |
-| 761 | OpenCV | v0.0.1 | 51 | `cv2_adaptivethreshold`, `cv2_arrowedline`, `cv2_canny`, `cv2_circle`, `cv2_copymakeborder`, `cv2_cvtcolor`, `cv2_destroyallwindows`, `cv2_destroywindow` … |
-| 762 | Pygame交互界面 | v0.0.3 | 68 | `blit_surface`, `convert_opencv_bgr_to_pygame_rgb`, `create_font`, `create_sound`, `create_surface`, `display_init`, `display_quit`, `draw_circle` … |
+| 761 | OpenCV | v0.0.1 | 49 | `cv2_adaptivethreshold`, `cv2_arrowedline`, `cv2_canny`, `cv2_circle`, `cv2_copymakeborder`, `cv2_cvtcolor`, `cv2_destroyallwindows`, `cv2_destroywindow` … |
+| 762 | Pygame交互界面 | v0.0.3 | 67 | `blit_surface`, `convert_opencv_bgr_to_pygame_rgb`, `create_font`, `create_sound`, `create_surface`, `display_init`, `display_quit`, `draw_circle` … |
 | 763 | 摄像头视觉系统V3 | v3.2.1 | 55 | `vision_add_color_region`, `vision_add_object_recognition_class`, `vision_add_object_recognition_class_with_frame`, `vision_add_object_recognition_class_with_frame_result`, `vision_add_object_recognition_class_with_result`, `vision_algorithm_preset`, `vision_algorithm_toggle`, `vision_camera_close` … |
-| 764 | 音频模块 | v1.0.0 | 13 | `audio_list_devices`, `audio_play_bytes`, `audio_play_file`, `audio_player_cleanup`, `audio_player_init`, `audio_record_duration`, `audio_recorder_init`, `audio_save_file` … |
-| 765 | 语音AI模块 | v1.1.0 | 9 | `variables_get`, `variables_set`, `voice_api_init`, `voice_get_token`, `voice_llm_chat`, `voice_recognition`, `voice_translate_english`, `voice_tts_synthesize` … |
-| 766 | OCR文字识别 | v1.0.0 | 8 | `ocr_cleanup`, `ocr_get_success_status`, `ocr_get_text_result`, `ocr_recognize_image_text`, `ocr_recognize_text`, `ocr_recognizer_init`, `variables_get`, `variables_set` |
-| 767 | 离线语音识别模块 | v1.0.0 | 10 | `variables_get`, `variables_set`, `voice_analyze_quality`, `voice_cleanup`, `voice_enhance_audio`, `voice_initialize_recognizer`, `voice_recognition_demo_init`, `voice_recognize_from_file` … |
-| 773 | Paho-MQTT | v0.0.1 | 9 | `paho_mqtt_disconnect`, `paho_mqtt_init`, `paho_mqtt_loop`, `paho_mqtt_on_connect`, `paho_mqtt_on_message_topic`, `paho_mqtt_publish`, `paho_mqtt_rec_msg`, `paho_mqtt_subscribe` … |
-| 778 | try...except...模块 | v1.0.0 | 5 | `get_exception_info`, `text`, `text_join`, `text_print`, `try_except_block` |
+| 764 | 音频模块 | v1.0.0 | 11 | `audio_list_devices`, `audio_play_bytes`, `audio_play_file`, `audio_player_cleanup`, `audio_player_init`, `audio_record_duration`, `audio_recorder_init`, `audio_save_file` … |
+| 765 | 语音AI模块 | v1.1.0 | 7 | `voice_api_init`, `voice_get_token`, `voice_llm_chat`, `voice_recognition`, `voice_translate_english`, `voice_tts_synthesize`, `voice_tts_synthesize_and_play` |
+| 766 | OCR文字识别 | v1.0.0 | 6 | `ocr_cleanup`, `ocr_get_success_status`, `ocr_get_text_result`, `ocr_recognize_image_text`, `ocr_recognize_text`, `ocr_recognizer_init` |
+| 767 | 离线语音识别模块 | v1.0.0 | 8 | `voice_analyze_quality`, `voice_cleanup`, `voice_enhance_audio`, `voice_initialize_recognizer`, `voice_recognition_demo_init`, `voice_recognize_from_file`, `voice_record_fixed_duration`, `voice_record_manual` |
+| 773 | Paho-MQTT | v0.0.1 | 8 | `paho_mqtt_disconnect`, `paho_mqtt_init`, `paho_mqtt_loop`, `paho_mqtt_on_connect`, `paho_mqtt_on_message_topic`, `paho_mqtt_publish`, `paho_mqtt_rec_msg`, `paho_mqtt_subscribe` |
+| 778 | try...except...模块 | v1.0.0 | 2 | `get_exception_info`, `try_except_block` |
 | 779 | 智能博物2025 | v0.0.5 | 0 |  |
-| 781 | ASR-TWO | v0.0.2 | 0 |  |
+| 781 | ASR-TWO | v0.0.2 | 24 | `asr_two_id1`, `asr_two_id10`, `asr_two_id11`, `asr_two_id2`, `asr_two_id3`, `asr_two_id4`, `asr_two_id5`, `asr_two_id6` … |
 | 785 | 语音识别模块 | v0.0.2 | 3 | `asr_has_data`, `asr_init`, `asr_read` |
 | 792 | HTTP服务器 | v0.0.1 | 2 | `socket_get_host_ip`, `start_server_in_thread` |
-| 793 | 二维码 | v0.0.1 | 5 | `make_qr_pil`, `qr_pil_save`, `qr_pil_to_cv`, `variables_get`, `variables_set` |
-| 794 | OPENCV图片图层合并 | v0.0.1 | 3 | `cv2_paste_auto_center`, `variables_get`, `variables_set` |
+| 793 | 二维码 | v0.0.1 | 3 | `make_qr_pil`, `qr_pil_save`, `qr_pil_to_cv` |
+| 794 | OPENCV图片图层合并 | v0.0.1 | 1 | `cv2_paste_auto_center` |
 | 845 | 智能博物2026 | v1.3.25 | 0 |  |
 | 895 | 视频播放器 | v0.0.1 | 1 | `ffplay_play_video` |
 
@@ -2074,9 +2074,9 @@
 
 | id | 库名 | 版本 | 块数 | 块 type（前 8 个） |
 |---|---|---|---|---|
-| 5 | DS1302时钟 | v0.0.225 | 0 |  |
-| 6 | DS1307时钟 | v0.0.3 | 0 |  |
-| 7 | TM1629 | v0.0.2 | 0 |  |
+| 5 | DS1302时钟 | v0.0.225 | 5 | `DS1302_init`, `RTC_date`, `RTC_get_time`, `RTC_set_time`, `RTC_time` |
+| 6 | DS1307时钟 | v0.0.3 | 5 | `DS1307_init`, `RTC_date`, `RTC_get_time`, `RTC_set_time`, `RTC_time` |
+| 7 | TM1629 | v0.0.2 | 2 | `TM1629_init`, `TM1629_read_key` |
 | 388 | TM1637 | v0.0.1 | 8 | `digitnums`, `inout_onoff`, `math_number_bit`, `tm1637_begin`, `tm1637_clear`, `tm1637_display_bit`, `tm1637_display_num`, `tm1637_display_time` |
 | 917 | 双路电机模块 | v0.0.1 | 1 | `two_motor_rotation` |
 
@@ -2094,10 +2094,10 @@
 
 | id | 库名 | 版本 | 块数 | 块 type（前 8 个） |
 |---|---|---|---|---|
-| 5 | DS1302时钟 | v0.0.225 | 0 |  |
-| 6 | DS1307时钟 | v0.0.3 | 0 |  |
-| 7 | TM1629 | v0.0.2 | 0 |  |
-| 369 | PCF8563 | v0.0.1 | 0 |  |
+| 5 | DS1302时钟 | v0.0.225 | 5 | `DS1302_init`, `RTC_date`, `RTC_get_time`, `RTC_set_time`, `RTC_time` |
+| 6 | DS1307时钟 | v0.0.3 | 5 | `DS1307_init`, `RTC_date`, `RTC_get_time`, `RTC_set_time`, `RTC_time` |
+| 7 | TM1629 | v0.0.2 | 2 | `TM1629_init`, `TM1629_read_key` |
+| 369 | PCF8563 | v0.0.1 | 5 | `DS1302_init`, `RTC_date`, `RTC_get_time`, `RTC_set_time`, `RTC_time` |
 
 ## lv_python_4g（lv_python_4g）— 2 库
 
@@ -2117,7 +2117,7 @@
 
 | id | 库名 | 版本 | 块数 | 块 type（前 8 个） |
 |---|---|---|---|---|
-| 644 | 物联数据中台 | v0.0.1 | 12 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
+| 644 | 物联数据中台 | v0.0.1 | 11 | `mqtt_common_setup`, `mqtt_connect`, `mqtt_disconnect`, `mqtt_last_will`, `mqtt_publish`, `mqtt_rec_from_topic`, `mqtt_receive`, `mqtt_setup` … |
 
 ## ePython（ePython）— 1 库
 

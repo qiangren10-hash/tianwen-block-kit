@@ -41,7 +41,11 @@ def unescape(s):
 
 def block_types(xml_field):
     s = unescape(str(xml_field or ""))
-    return sorted(set(re.findall(r'<block type="([a-zA-Z0-9_]+)"', s)))
+    ts = set(re.findall(r'<block type="([a-zA-Z0-9_]+)"', s))
+    ts |= set(re.findall(r"<block type='([a-zA-Z0-9_]+)'", s))
+    # 剔除标准 Blockly 核心块（工具箱里引用它们不算库块）
+    core = set(json.load(open(os.path.join(KB, "_core_block_types.json"), encoding="utf-8")))
+    return sorted(ts - core)
 
 def js_paths(xml_field):
     s = unescape(str(xml_field or ""))

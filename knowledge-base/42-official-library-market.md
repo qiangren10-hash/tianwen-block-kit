@@ -32,7 +32,7 @@
 | 335 | 注释框 | v0.0.4 | 9 | `annotating_code`, `annotating_code_bl`, `annotating_code_ccp`, `annotating_code_hdy01`, `annotating_code_hdy02`, `annotating_code_lsm`, `annotating_code_tyj`, `annotating_code_zx`, `comment_picture_change` |
 | 338 | LED库 | v0.0.5 | 5 | `asrpro_isa_led_large`, `asrpro_isa_led_medium`, `asrpro_isa_led_off`, `asrpro_isa_led_on`, `asrpro_isa_led_small` |
 | 339 | LED亮度库 | v0.0.2 | 3 | `asrpro_hsd_led_gao`, `asrpro_hsd_led_wei`, `asrpro_hsd_led_zhong` |
-| 340 | ASR内部数据存储 | v0.0.2 | 5 | `nvdata_delete`, `nvdata_init`, `nvdata_read`, `nvdata_write`, `variables_get` |
+| 340 | ASR内部数据存储 | v0.0.2 | 4 | `nvdata_delete`, `nvdata_init`, `nvdata_read`, `nvdata_write` |
 | 341 | 且歌的LED | v0.0.1 | 1 | `asrpro_qiege_led` |
 | 351 | ASR_TM1638 | v0.0.4 | 12 | `asr_digitnums`, `asr_inout_onoff`, `asr_math_number_bit`, `asr_tm1638_board_begin`, `asr_tm1638_board_clear`, `asr_tm1638_board_display_bit`, `asr_tm1638_board_display_float`, `asr_tm1638_board_display_num`, `asr_tm1638_board_display_time`, `asr_tm1638_board_read_key`, `asr_tm1638_board_set_brightness`, `asr_tm1638_board_write_all_led` |
 | 352 | HC595控制 | v0.0.3 | 2 | `asr_hc595_init`, `asr_hc595_send` |
@@ -108,7 +108,7 @@
 | 725 | 同步舵机（延时控制） | v0.0.2 | 2 | `1`, `222` |
 | 729 | mpu6050 | v0.01 | 2 | `yx69017_int`, `yx69017_juli` |
 | 730 | 自学习语音 | v1.0.0 | 1 | `zixuexi` |
-| 731 | MIDI | v0.0.1 | 3 | `hardware_midi_send`, `hardware_midi_send_percussion`, `hardware_midi_set_ins_type` |
+| 731 | MIDI | v0.0.1 | 0 |  |
 | 733 | 人体识别传感器 | v0.0.1 | 2 | `501`, `hc` |
 | 734 | sht40 | v0.0.2 | 1 | `sht40` |
 | 743 | 天气语音 | v0.01 | 1 | `asr_keyword_detect` |
@@ -128,7 +128,7 @@
 | 782 | DNN类别（ASREASY专用） | v0.0.1 | 1 | `asr_dnn_asreasy` |
 | 783 | 播放串口语音 | v0.0.1 | 2 | `customserialvoice1`, `init_serial_voice` |
 | 784 | ASRPRO语音合成 | v0.0.3 | 1 | `asrpro_yuyinhecheng` |
-| 790 | 好搭智眼Pro | v0.0.1 | 28 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num`, `haodaaipro_custom_get`, `haodaaipro_face_recognizer_get`, `haodaaipro_face_recognizer_set`, `haodaaipro_find_apriltags_get`, `haodaaipro_find_blobs_get`, `haodaaipro_find_blobs_set`, `haodaaipro_find_blobs_set_num`, `haodaaipro_find_qrcode_get`, `haodaaipro_find_sport_get`, `haodaaipro_get_result`, `haodaaipro_get_result_num`, `haodaaipro_hand_keys_detection_get`, `haodaaipro_init_soft_iic`, `haodaaipro_line_tracking_get`, `haodaaipro_ocr_get`, `haodaaipro_pose_detection_get`, `haodaaipro_self_learning_get`, `haodaaipro_visionbegin`, `haodaaipro_waitdevicereadyok`, `variables_get` |
+| 790 | 好搭智眼Pro | v0.0.1 | 27 | `haodaaipro_card_recognizer_enum`, `haodaaipro_card_recognizer_get`, `haodaaipro_classifier_enum`, `haodaaipro_classifier_get`, `haodaaipro_color_recognizer_enum`, `haodaaipro_color_recognizer_get`, `haodaaipro_color_recognizer_set`, `haodaaipro_color_recognizer_set_num`, `haodaaipro_custom_get`, `haodaaipro_face_recognizer_get`, `haodaaipro_face_recognizer_set`, `haodaaipro_find_apriltags_get`, `haodaaipro_find_blobs_get`, `haodaaipro_find_blobs_set`, `haodaaipro_find_blobs_set_num`, `haodaaipro_find_qrcode_get`, `haodaaipro_find_sport_get`, `haodaaipro_get_result`, `haodaaipro_get_result_num`, `haodaaipro_hand_keys_detection_get`, `haodaaipro_init_soft_iic`, `haodaaipro_line_tracking_get`, `haodaaipro_ocr_get`, `haodaaipro_pose_detection_get`, `haodaaipro_self_learning_get`, `haodaaipro_visionbegin`, `haodaaipro_waitdevicereadyok` |
 | 808 | TW-TTS语音合成模块 | v0.01 | 12 | `tts_action`, `tts_alert`, `tts_init`, `tts_msg`, `tts_play`, `tts_play_num`, `tts_querystate`, `tts_ring`, `tts_speed`, `tts_state`, `tts_tone`, `tts_volume` |
 | 833 | 动态数组集合 | v0.0.3 | 15 | `data_vector_empty`, `data_vector_get`, `data_vector_get_from`, `data_vector_iterator_begin`, `data_vector_iterator_end`, `data_vector_length`, `declare_vector`, `declare_vector_assignment`, `declare_vector_iterator_assignment`, `fun_vector_add`, `fun_vector_clear`, `fun_vector_for`, `fun_vector_remove`, `fun_vector_remove_end`, `fun_vector_remove_first` |
 | 834 | 映射表集合 | v0.0.1 | 13 | `data_map_count`, `data_map_empty`, `data_map_get`, `data_map_iterator`, `data_map_length`, `declare_map_iterator_assignment`, `declare_map_var`, `declare_map_var_assignment`, `fun_map_add`, `fun_map_for`, `map_clear`, `map_remove`, `map_remove_iterator` |

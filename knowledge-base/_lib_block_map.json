@@ -4914,417 +4914,6 @@
    ]
   }
  ],
- "variables_get": [
-  {
-   "id": 340,
-   "title": "ASR内部数据存储",
-   "core": [
-    "twen_asr",
-    "asr_pro"
-   ]
-  },
-  {
-   "id": 14,
-   "title": "OneNet",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 13,
-   "title": "MQTT",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 776,
-   "title": "好搭智眼Pro",
-   "core": [
-    "ESP32",
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 695,
-   "title": "urequests",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 689,
-   "title": "蓝牙BLE",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 12,
-   "title": "Blynk",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 692,
-   "title": "I2S",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 712,
-   "title": "ST7735S",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 677,
-   "title": "socket",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 720,
-   "title": "OLED",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 669,
-   "title": "NTC",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 700,
-   "title": "舵机",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 645,
-   "title": "物联数据中台",
-   "core": [
-    "ESP32",
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 702,
-   "title": "DHTXX",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 705,
-   "title": "DS18B20",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 680,
-   "title": "阿里云-MQTT",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 706,
-   "title": "TM1650",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 708,
-   "title": "WS2812",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 721,
-   "title": "RDA5807M",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 722,
-   "title": "microdot",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 699,
-   "title": "HCSR04",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 693,
-   "title": "struct",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 679,
-   "title": "OneNET",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 707,
-   "title": "LCD1602",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 703,
-   "title": "AHTx0",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 704,
-   "title": "BMP280",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 713,
-   "title": "_thread",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 696,
-   "title": "蓝牙",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 726,
-   "title": "I2S_全双工",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 765,
-   "title": "语音AI模块",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 764,
-   "title": "音频模块",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 766,
-   "title": "OCR文字识别",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 790,
-   "title": "好搭智眼Pro",
-   "core": [
-    "asr_pro"
-   ]
-  },
-  {
-   "id": 762,
-   "title": "Pygame交互界面",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 761,
-   "title": "OpenCV",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 727,
-   "title": "SHT30",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 698,
-   "title": "阿里云-MQTT",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 860,
-   "title": "红外接收发送",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 697,
-   "title": "ONENET(V2)",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 644,
-   "title": "物联数据中台",
-   "core": [
-    "HaodaPython"
-   ]
-  },
-  {
-   "id": 773,
-   "title": "Paho-MQTT",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 767,
-   "title": "离线语音识别模块",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 913,
-   "title": "MPU9250",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 794,
-   "title": "OPENCV图片图层合并",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 791,
-   "title": "好搭智眼Pro",
-   "core": [
-    "tw32f003"
-   ]
-  },
-  {
-   "id": 911,
-   "title": "MPU6050",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 793,
-   "title": "二维码",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 873,
-   "title": "物联数据中台",
-   "core": [
-    "Vision"
-   ]
-  },
-  {
-   "id": 868,
-   "title": "语音识别",
-   "core": [
-    "Vision"
-   ]
-  },
-  {
-   "id": 912,
-   "title": "HX711",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 875,
-   "title": "OpenCV",
-   "core": [
-    "Vision"
-   ]
-  },
-  {
-   "id": 914,
-   "title": "SYN6288",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 877,
-   "title": "BMP280",
-   "core": [
-    "Vision"
-   ]
-  },
-  {
-   "id": 915,
-   "title": "Pulsesensor传感器",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 916,
-   "title": "ML307R",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 994,
-   "title": "ATGM336H",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 824,
-   "title": "好搭智眼Pro",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
  "ar_return_id": [
   {
    "id": 523,
@@ -5647,71 +5236,6 @@
    ]
   }
  ],
- "text": [
-  {
-   "id": 16,
-   "title": "网络",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 695,
-   "title": "urequests",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 685,
-   "title": "ESPNow",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 677,
-   "title": "socket",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 675,
-   "title": "MQTT",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 711,
-   "title": "巴法云-MQTT",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 722,
-   "title": "microdot",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 778,
-   "title": "try...except...模块",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 916,
-   "title": "ML307R",
-   "core": [
-    "ESP32C3"
-   ]
-  }
- ],
  "tuple_create_with_items_insert": [
   {
    "id": 16,
@@ -5905,29 +5429,6 @@
    "core": [
     "twen_asr",
     "asr_pro"
-   ]
-  }
- ],
- "controls_if": [
-  {
-   "id": 14,
-   "title": "OneNet",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 814,
-   "title": "TW-TTS语音合成模块",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 859,
-   "title": "TW-TTS语音合成",
-   "core": [
-    "Vision"
    ]
   }
  ],
@@ -8190,6 +7691,866 @@
     "twen_asr",
     "asr_pro",
     "asr_mcu"
+   ]
+  }
+ ],
+ "asr_two_id1": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id10": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id11": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id2": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id3": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id4": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id5": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id6": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id7": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id8": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_id9": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_init": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  }
+ ],
+ "asr_two_play": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_play1": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  }
+ ],
+ "asr_two_playdistance": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_playnum": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_playtemp_humi": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_playweight": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_readID": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  }
+ ],
+ "asr_two_set": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_set1": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  }
+ ],
+ "asr_two_vol": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_wakeup": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
+   ]
+  }
+ ],
+ "asr_two_wakeuptime": [
+  {
+   "id": 496,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32"
+   ]
+  },
+  {
+   "id": 781,
+   "title": "ASR-TWO",
+   "core": [
+    "AISeeKer"
+   ]
+  },
+  {
+   "id": 891,
+   "title": "ASR-TWO",
+   "core": [
+    "ESP32C3"
+   ]
+  },
+  {
+   "id": 876,
+   "title": "ASR-TWO",
+   "core": [
+    "Vision"
+   ]
+  },
+  {
+   "id": 839,
+   "title": "ASR-TWO",
+   "core": [
+    "LS2K0300"
    ]
   }
  ],
@@ -11181,100 +11542,6 @@
    ]
   }
  ],
- "variables_set": [
-  {
-   "id": 776,
-   "title": "好搭智眼Pro",
-   "core": [
-    "ESP32",
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 695,
-   "title": "urequests",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 722,
-   "title": "microdot",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 713,
-   "title": "_thread",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 765,
-   "title": "语音AI模块",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 764,
-   "title": "音频模块",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 766,
-   "title": "OCR文字识别",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 761,
-   "title": "OpenCV",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 767,
-   "title": "离线语音识别模块",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 794,
-   "title": "OPENCV图片图层合并",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 793,
-   "title": "二维码",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 875,
-   "title": "OpenCV",
-   "core": [
-    "Vision"
-   ]
-  },
-  {
-   "id": 870,
-   "title": "心知天气",
-   "core": [
-    "Vision"
-   ]
-  }
- ],
  "ssd1106_clear": [
   {
    "id": 560,
@@ -12897,15 +13164,6 @@
   }
  ],
  "_response_recv": [
-  {
-   "id": 695,
-   "title": "urequests",
-   "core": [
-    "ESP32C3"
-   ]
-  }
- ],
- "logic_null": [
   {
    "id": 695,
    "title": "urequests",
@@ -15763,86 +16021,6 @@
    "title": "蓝牙BLE",
    "core": [
     "ESP32C3"
-   ]
-  }
- ],
- "text_print": [
-  {
-   "id": 689,
-   "title": "蓝牙BLE",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 12,
-   "title": "Blynk",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 685,
-   "title": "ESPNow",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 675,
-   "title": "MQTT",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 645,
-   "title": "物联数据中台",
-   "core": [
-    "ESP32",
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 711,
-   "title": "巴法云-MQTT",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 679,
-   "title": "OneNET",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 696,
-   "title": "蓝牙",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 778,
-   "title": "try...except...模块",
-   "core": [
-    "AISeeKer"
-   ]
-  },
-  {
-   "id": 860,
-   "title": "红外接收发送",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 697,
-   "title": "ONENET(V2)",
-   "core": [
-    "ESP32"
    ]
   }
  ],
@@ -19985,36 +20163,6 @@
    ]
   }
  ],
- "text_join": [
-  {
-   "id": 685,
-   "title": "ESPNow",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 675,
-   "title": "MQTT",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 711,
-   "title": "巴法云-MQTT",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 778,
-   "title": "try...except...模块",
-   "core": [
-    "AISeeKer"
-   ]
-  }
- ],
  "set_direction_n": [
   {
    "id": 540,
@@ -21633,64 +21781,6 @@
    "title": "ST7735S",
    "core": [
     "ESP32C3"
-   ]
-  }
- ],
- "math_number": [
-  {
-   "id": 677,
-   "title": "socket",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 680,
-   "title": "阿里云-MQTT",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 693,
-   "title": "struct",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 679,
-   "title": "OneNET",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 698,
-   "title": "阿里云-MQTT",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 697,
-   "title": "ONENET(V2)",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 850,
-   "title": "阿里云-MQTT",
-   "core": [
-    "Vision"
-   ]
-  },
-  {
-   "id": 853,
-   "title": "OneNET",
-   "core": [
-    "Vision"
    ]
   }
  ],
@@ -26966,96 +27056,6 @@
    "title": "MIDI",
    "core": [
     "ESP32"
-   ]
-  }
- ],
- "hardware_midi_send": [
-  {
-   "id": 297,
-   "title": "MIDI",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 731,
-   "title": "MIDI",
-   "core": [
-    "asr_pro"
-   ]
-  },
-  {
-   "id": 126,
-   "title": "MIDI",
-   "core": [
-    "twen32"
-   ]
-  },
-  {
-   "id": 384,
-   "title": "自己midi",
-   "core": [
-    "ch32v103"
-   ]
-  }
- ],
- "hardware_midi_send_percussion": [
-  {
-   "id": 297,
-   "title": "MIDI",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 731,
-   "title": "MIDI",
-   "core": [
-    "asr_pro"
-   ]
-  },
-  {
-   "id": 126,
-   "title": "MIDI",
-   "core": [
-    "twen32"
-   ]
-  },
-  {
-   "id": 384,
-   "title": "自己midi",
-   "core": [
-    "ch32v103"
-   ]
-  }
- ],
- "hardware_midi_set_ins_type": [
-  {
-   "id": 297,
-   "title": "MIDI",
-   "core": [
-    "ESP32"
-   ]
-  },
-  {
-   "id": 731,
-   "title": "MIDI",
-   "core": [
-    "asr_pro"
-   ]
-  },
-  {
-   "id": 126,
-   "title": "MIDI",
-   "core": [
-    "twen32"
-   ]
-  },
-  {
-   "id": 384,
-   "title": "自己midi",
-   "core": [
-    "ch32v103"
    ]
   }
  ],
@@ -34094,15 +34094,6 @@
    ]
   }
  ],
- "lists_create_with": [
-  {
-   "id": 722,
-   "title": "microdot",
-   "core": [
-    "ESP32C3"
-   ]
-  }
- ],
  "microdot_microdot_route": [
   {
    "id": 722,
@@ -34826,6 +34817,29 @@
    ]
   },
   {
+   "id": 6,
+   "title": "DS1307时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "DS1302时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 369,
+   "title": "PCF8563",
+   "core": [
+    "arduino-haohaodada"
+   ]
+  },
+  {
    "id": 854,
    "title": "PCF8563",
    "core": [
@@ -34839,6 +34853,29 @@
    "title": "PCF8563",
    "core": [
     "ESP32"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "DS1307时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "DS1302时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 369,
+   "title": "PCF8563",
+   "core": [
+    "arduino-haohaodada"
    ]
   },
   {
@@ -34858,6 +34895,29 @@
    ]
   },
   {
+   "id": 6,
+   "title": "DS1307时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "DS1302时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 369,
+   "title": "PCF8563",
+   "core": [
+    "arduino-haohaodada"
+   ]
+  },
+  {
    "id": 854,
    "title": "PCF8563",
    "core": [
@@ -34871,6 +34931,29 @@
    "title": "PCF8563",
    "core": [
     "ESP32"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "DS1307时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "DS1302时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 369,
+   "title": "PCF8563",
+   "core": [
+    "arduino-haohaodada"
    ]
   },
   {
@@ -35031,6 +35114,26 @@
    "title": "LCD1602",
    "core": [
     "ESP32C3"
+   ]
+  }
+ ],
+ "TM1629_init": [
+  {
+   "id": 7,
+   "title": "TM1629",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  }
+ ],
+ "TM1629_read_key": [
+  {
+   "id": 7,
+   "title": "TM1629",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
    ]
   }
  ],
@@ -39478,6 +39581,16 @@
    ]
   }
  ],
+ "DS1307_init": [
+  {
+   "id": 6,
+   "title": "DS1307时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  }
+ ],
  "define_char": [
   {
    "id": 623,
@@ -40932,6 +41045,23 @@
    ]
   }
  ],
+ "DS1302_init": [
+  {
+   "id": 5,
+   "title": "DS1302时钟",
+   "core": [
+    "arduino-haohaodada",
+    "haodausb"
+   ]
+  },
+  {
+   "id": 369,
+   "title": "PCF8563",
+   "core": [
+    "arduino-haohaodada"
+   ]
+  }
+ ],
  "touchpoint_begin": [
   {
    "id": 170,
@@ -41123,22 +41253,6 @@
   }
  ],
  "local_variables_set": [
-  {
-   "id": 814,
-   "title": "TW-TTS语音合成模块",
-   "core": [
-    "ESP32C3"
-   ]
-  },
-  {
-   "id": 859,
-   "title": "TW-TTS语音合成",
-   "core": [
-    "Vision"
-   ]
-  }
- ],
- "logic_compare": [
   {
    "id": 814,
    "title": "TW-TTS语音合成模块",
@@ -53867,105 +53981,6 @@
    ]
   }
  ],
- "asr_two_id1": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id10": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id11": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id2": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id3": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id4": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id5": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id6": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id7": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id8": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_id9": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
  "asr_two_init_hard_iic": [
   {
    "id": 839,
@@ -53984,61 +53999,7 @@
    ]
   }
  ],
- "asr_two_play": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_playdistance": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_playnum": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_playtemp_humi": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_playweight": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
  "asr_two_read_id": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_set": [
   {
    "id": 839,
    "title": "ASR-TWO",
@@ -54057,33 +54018,6 @@
   }
  ],
  "asr_two_set3": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_vol": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_wakeup": [
-  {
-   "id": 839,
-   "title": "ASR-TWO",
-   "core": [
-    "LS2K0300"
-   ]
-  }
- ],
- "asr_two_wakeuptime": [
   {
    "id": 839,
    "title": "ASR-TWO",
