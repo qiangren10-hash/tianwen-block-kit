@@ -30,6 +30,7 @@
 | 19 | [开发板规格书要点](19-asrpro-board-spec.md) | ASRPRO 芯片参数、10 个 GPIO 完整管脚表（含 PA4=PG_EN 编程脚警示）、供电/电流约束、编程手册提取失败说明 |
 | 20 | [外设场景速查表](20-peripheral-quick-map.md) | "想驱动某外设→用哪些块"按场景映射；内置块空白清单（温湿度/超声波/PIR/电机无专用块的替代方案），防幻觉块名 |
 | 21 | [编译报错案例库](21-error-cases.md) | 真实报错→原因→解法→规避（play_audio 异步、PA4 烧录冲突、TF 序号、XML 非法字符等），持续追加 |
+| 22 | [官方GitHub组织与模块协议](22-official-github-ecosystem.md) | Haohaodada-official 8 仓库盘点、两条产品线辨析、ASR-THREE/ASR-TWO/AI摄像头/DFPlayer/DHT11 协议（ASRPRO 对接参考）、.hd 搜索策略；源码副本见 sources-pxt/ |
 
 机器可读数据：`_blocks_raw.json`（全部块定义的 JSON，供 `universal/block_lookup.py` 查询）。
 

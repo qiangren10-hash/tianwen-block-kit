@@ -8,6 +8,7 @@
 - 官方资料知识库：https://www.yuque.com/twen51
 - AI 编程助手指南：https://www.yuque.com/twen51/ai
 - 官方社区论坛：https://www.tianwen51.com/new/bbs/
+- 官方 GitHub 组织：https://github.com/Haohaodada-official（8 个仓库，均为 pxt/好搭Bit 生态，非天问Block；协议价值见 [22 篇](22-official-github-ecosystem.md)）
 
 ## 两种编程模式
 
@@ -43,6 +44,25 @@ STC89/90、STC12、STC15、STC8、STC16、STC32G 等 51 系列；ASRPRO 语音�
 - `tools/`：烧录/配置工具脚本
 - `main.c`、`Makefile`、`build.bat`（编译）、`flash.bat`（烧录）、`rebuild.bat`
 - `board_config.json`（顶层）：当前主板、下载方式、工作区、模式
+
+## 版本快照锚点（2026-12-16 本机核对）
+
+- 软件：天问Block AI版（主窗口标题「天问Block_AI_2026冬季正式版」）
+- 版本号：**V0.2.12**（启动画面与 `version.json` 双核对一致）
+- 安装路径：`C:\twenblock\twenblock.exe`；版本配置 `C:\twenblock\version.json` = `{"version":"0.2.12"}`
+- 自带官方范例：`device\<板型>\local-example\`，共 14 板型 1376 个 `.hd`（官方范例，非网上用户分享例程）
+
+| 板型目录 | .hd 数 | 板型目录 | .hd 数 |
+| --- | --- | --- | --- |
+| apm32f103 | 103 | stc12 | 13 |
+| asr_pro | 152 | stc15 | 47 |
+| asr_pro_e | 48 | stc32g | 122 |
+| c51 | 66 | stc32g144k | 172 |
+| ch32v003 | 139 | stc8 | 117 |
+| ch32v103 | 106 | tw32f003 | 97 |
+| ESP32C3 | 90 | Vision | 104 |
+
+- 板型手册：`device\<板型>\doc\` 下为 PDF（`*_core.pdf` 核心手册、`*_axiom_doc.pdf` 图形库说明、数据手册 PDF）；**安装目录内没有 STC32G / ESP32 的 docx 资料**，docx 需另从官方站点或论坛获取。
 
 ## AI 如何接入天问
 

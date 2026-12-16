@@ -9,3 +9,6 @@ env/
 .DS_Store
 Thumbs.db
 *.hd.bak
+
+# 官方GitHub仓库本地副本（285MB，不入git，见knowledge-base/22-official-github-ecosystem.md）
+tools/official-repos/
