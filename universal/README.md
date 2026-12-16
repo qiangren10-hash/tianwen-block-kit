@@ -58,6 +58,7 @@ python cli.py hd-validate D:/舵机测试.hd         # 校验 .hd
 | 文件 | 作用 |
 | --- | --- |
 | `server.py` | 标准 MCP Server（FastMCP，stdio），19 个工具 |
+| `find_mcp.py` | 内置 MCP 接口发现器：自动从本机天问安装目录找 mcp.json，找不到用兜底地址 |
 | `cli.py` | 零依赖命令行入口 |
 | `tianwen_mcp_client.py` | 底层 MCP 客户端（SSE + streamable-http 两种传输握手） |
 | `hd_tool.py` | .hd 工程处理（list / validate / set-field） |

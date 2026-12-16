@@ -21,10 +21,23 @@ import time
 import urllib.request
 import urllib.error
 
-SERVICES = {
-    "tianwen": {"name": "mtoken-tools", "url": "http://zs.haohaodada.com/project/MTOKEN/mcp", "transport": "sse"},
-    "stc": {"name": "stc-manual", "url": "https://help.stcaimcu.com/mcp", "transport": "streamable"},
-}
+# 内置"寻找 MCP 接口"：优先读本机天问 mcp.json，找不到才用兜底地址
+try:
+    import os as _os
+    _sys_path = _os.path.dirname(_os.path.abspath(__file__))
+    if _sys_path not in sys.path:
+        sys.path.insert(0, _sys_path)
+    from find_mcp import resolve as _resolve_mcp
+    _urls = _resolve_mcp()
+    SERVICES = {
+        "tianwen": {"name": "mtoken-tools", "url": _urls["tianwen"]["url"], "transport": _urls["tianwen"]["transport"]},
+        "stc": {"name": "stc-manual", "url": _urls["stc"]["url"], "transport": _urls["stc"]["transport"]},
+    }
+except Exception:
+    SERVICES = {
+        "tianwen": {"name": "mtoken-tools", "url": "http://zs.haohaodada.com/project/MTOKEN/mcp", "transport": "sse"},
+        "stc": {"name": "stc-manual", "url": "https://help.stcaimcu.com/mcp", "transport": "streamable"},
+    }
 
 
 class BaseClient:

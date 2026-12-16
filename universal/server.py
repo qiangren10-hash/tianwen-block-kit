@@ -38,8 +38,17 @@ except ImportError:
     raise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MTOKEN_URL = "http://zs.haohaodada.com/project/MTOKEN/mcp"
-STC_URL = "https://help.stcaimcu.com/mcp"
+sys.path.insert(0, HERE)
+
+# 内置"寻找 MCP 接口"：优先读本机天问 mcp.json，找不到才用兜底地址
+try:
+    from find_mcp import resolve as _resolve_mcp
+    _mcp_urls = _resolve_mcp()
+    MTOKEN_URL = _mcp_urls["tianwen"]["url"]
+    STC_URL = _mcp_urls["stc"]["url"]
+except Exception:
+    MTOKEN_URL = "http://zs.haohaodada.com/project/MTOKEN/mcp"
+    STC_URL = "https://help.stcaimcu.com/mcp"
 
 mcp = FastMCP("tianwen-block")
 

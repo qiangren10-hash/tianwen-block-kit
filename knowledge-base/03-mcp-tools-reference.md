@@ -50,3 +50,20 @@
 streamable-http 更简单：直接 POST JSON-RPC 到 /mcp，响应头 `Mcp-Session-Id` 存会话，Accept 设 `application/json, text/event-stream`。
 
 本工具包的 `universal/tianwen_mcp_client.py` 已实现两种传输的完整握手，可直接复用。
+
+## 内置"寻找 MCP 接口位置"
+
+服务地址可能变化、不同电脑安装目录不同，工具包内置了自动发现机制 `universal/find_mcp.py`（WorkBuddy 技能版在 `skills/tianwen-block/scripts/find_mcp.py`）：
+
+```bash
+python universal/find_mcp.py            # 列出发现的接口
+python universal/find_mcp.py --probe    # 带连通性探测
+python universal/find_mcp.py --json     # JSON 输出供程序解析
+```
+
+发现顺序（优先级从高到低）：
+1. 环境变量 `TIANWEN_HOME` 指向目录里的 `mcp.json`
+2. 常见安装路径：`C:\twenblock\mcp.json`、`C:\twenblock\twen\mcp.json`（Win）；`~/.twenblock/mcp.json`（Linux/Mac）等
+3. 内置默认地址兜底（永远可用）
+
+`server.py` 和 `tianwen_mcp_client.py` 启动时都会自动调用它解析地址，不写死。`resolve()` 返回 `{"tianwen": {...}, "stc": {...}}`，每项含 url / transport / source。实测能自动找到本机 `C:\twenblock\twen\mcp.json`。

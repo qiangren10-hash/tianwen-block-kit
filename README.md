@@ -28,6 +28,7 @@ tianwen-block-kit/
 ├── universal/               # 通用版：任何 MCP 客户端
 │   ├── server.py           标准 MCP Server（stdio，19 个工具）
 │   ├── cli.py              零依赖命令行工具
+│   ├── find_mcp.py          内置 MCP 接口发现器（自动寻找接口位置）
 │   ├── tianwen_mcp_client.py  底层 MCP 客户端
 │   ├── hd_tool.py           .hd 工程处理
 │   ├── requirements.txt
