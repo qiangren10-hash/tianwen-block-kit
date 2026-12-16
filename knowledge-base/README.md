@@ -23,6 +23,7 @@
 | 12 | [字符转图形逆向转换](12-code-to-blocks.md) | C 代码反推 .hd 图形工程的原理、可逆边界、用法（c2hd.py） |
 | 13 | [.hd 两种形态与 AI 理解](13-hd-understanding.md) | .hd 后缀歧义（图形XML/字符代码）、读法、注释里的设计意图、真实案例 |
 | 14 | [意图推断](14-intent-inference.md) | 从代码+原始提示词反推用户意图、对齐矩阵、经验固化（intent_trace.py） |
+| 15 | [用户偏好档案](15-user-preference-profile.md) | 真实对齐得出的 ASRPRO 语音机器人默认执行清单与反复提点经验 |
 
 机器可读数据：`_blocks_raw.json`（全部块定义的 JSON，供 `universal/block_lookup.py` 查询）。
 

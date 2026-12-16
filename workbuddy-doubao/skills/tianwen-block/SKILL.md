@@ -96,6 +96,7 @@ MCP 需用户在连接器页信任后才会激活。若工具不可用，可直�
 - `references/12-code-to-blocks.md`：字符编程→图形编程逆向转换（c2hd.py）的原理、可逆边界、用法。用户要"字符转图形/代码变积木"时读这篇。
 - `references/13-hd-understanding.md`：.hd 两种形态（图形XML/字符代码）区分与理解方法、注释里的设计意图、真实案例。用户发来任意 .hd 要你"看懂"时必读。
 - `references/14-intent-inference.md`：意图推断方法——从代码+原始提示词反推用户意图、对齐矩阵、经验固化。用户要"看懂我的意图/逆向提示词/对齐推断"时读这篇。
+- `references/15-user-preference-profile.md`：用户偏好档案——真实对齐得出的 ASRPRO 语音机器人默认执行清单（7 条反复提点经验）。用户要写天问语音机器人程序时，先读这篇，默认带上这些经验。
 - `references/_blocks_raw.json`：机器可读的块定义数据（block_lookup 的数据源）。
 - `references/tianwen-skill-spec.md`：天问元智 SKILL.md 技能的完整制作规范（来自官方 Models 技能制作指南）。
 - `scripts/hd_tool.py`：.hd 工程辅助（list 列块 / validate 校验 / set-field 改字段）。
