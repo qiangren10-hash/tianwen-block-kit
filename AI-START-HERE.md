@@ -46,7 +46,7 @@ tianwen-block-kit/
 ├── knowledge-base/         ← 27 篇深度文档 + golden-samples/ 精选范本
 │   └── _blocks_raw.json    ← 机器层（块数据库，脚本用；AI 别直接读它）
 ├── tools/
-├── universal/  ← 工具脚本（block_lookup / hd_tool / c2hd / hd_understand / intent_trace）          ← block_lookup / hd_tool / c2hd / hd_understand / intent_trace
+├── universal/              ← 工具脚本（block_lookup / hd_tool / c2hd / hd_understand / intent_trace）
 │   └── attachments_v5/     ← 出厂资料原件（大文件，不入 git 的在 official-hd/）
 └── deepseek-harness/ workbuddy-doubao/ ← 平台适配层
 ```
