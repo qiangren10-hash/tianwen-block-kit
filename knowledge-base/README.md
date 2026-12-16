@@ -28,6 +28,8 @@
 | 17 | [ASRPRO V5.0 模块](17-asrpro-v5-module.md) | V5.0 板载资源（WS2812B@PA4/MP3/锂电）、TF卡序号规则、MP3库BUG规避、播放指令ID表 |
 | 18 | [ASR_LU_MP3 库参考](18-asr-lu-mp3-library.md) | 鹿小班MP3库6个块的type/字段/生成代码映射、播放模式0x01-0x06、出厂例程说明（块已并入_blocks_raw.json可查） |
 | 19 | [开发板规格书要点](19-asrpro-board-spec.md) | ASRPRO 芯片参数、10 个 GPIO 完整管脚表（含 PA4=PG_EN 编程脚警示）、供电/电流约束、编程手册提取失败说明 |
+| 20 | [外设场景速查表](20-peripheral-quick-map.md) | "想驱动某外设→用哪些块"按场景映射；内置块空白清单（温湿度/超声波/PIR/电机无专用块的替代方案），防幻觉块名 |
+| 21 | [编译报错案例库](21-error-cases.md) | 真实报错→原因→解法→规避（play_audio 异步、PA4 烧录冲突、TF 序号、XML 非法字符等），持续追加 |
 
 机器可读数据：`_blocks_raw.json`（全部块定义的 JSON，供 `universal/block_lookup.py` 查询）。
 
