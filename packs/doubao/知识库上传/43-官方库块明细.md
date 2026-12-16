@@ -1,10 +1,10 @@
-# 43 - 官方库块明细（field/下拉取值/C代码映射）
+# 43 - ASRPRO 官方库块明细（field/下拉取值/C代码映射）
 
-> 逆向自官网 www.haohaodada.com 的 186 个块定义/生成器 JS（asr_pro 适用库全量）。
-> 用法：生成库块前查本篇拿 field 名和下拉取值；C 代码列是软件编译时该块生成的真实代码。
+> 逆向自官网块定义/生成器 JS（ASRPRO 适用官方库全量）。
+> 生成库块前查本篇拿 field 名和下拉取值；C 代码列是软件编译时该块生成的真实代码。
 > 原始 JS 存 tools/official-libs-js/<库id>/，需要更细节直接读文件。
 
-## 舵机（id=154, v0.0.3）— 1 块
+## 舵机（id=154, v0.0.3, 适用: twen_asr/asr_pro）— 1 块
 
 ### `servo_write`
 
@@ -14,7 +14,7 @@
 - setup 注入：servo_
 - 生成代码：`include_asr_servo#include "myLib/asr_servo.h"var_declare_servo_Servo servo_servo_attach_servo_.attach();servo_.write();`
 
-## WS2812（id=137, v0.0.8）— 12 块
+## WS2812（id=137, v0.0.8, 适用: twen_asr/asr_pro）— 12 块
 
 ### `asr_ws2812_pixel_clear`
 
@@ -100,7 +100,7 @@
 - 自动包含：#include "myLib/asr_ws2812.h" WS2812 ASR_WS2812_
 - 生成代码：`include_ASR_WS2812#include "myLib/asr_ws2812.h"WS2812_WS2812 ASR_WS2812_();ASR_WS2812_.setBrightness();`
 
-## DHTxx（id=146, v0.0.6）— 3 块
+## DHTxx（id=146, v0.0.6, 适用: twen_asr/asr_pro）— 3 块
 
 ### `asr_dhtxx_init`
 
@@ -125,7 +125,7 @@
 - 自动包含：#include "myLib/asr_dhtxx.h"
 - 生成代码：`include_ASR_DHTxx#include "myLib/asr_dhtxx.h"asr_dht_.read_temperature()`
 
-## 播放语音ID（id=433, v0.0.1）— 2 块
+## 播放语音ID（id=433, v0.0.1, 适用: twen_asr/asr_pro）— 2 块
 
 ### `play_audio`
 
@@ -140,7 +140,92 @@
 - 自动包含：#include "myLib/asr_event.h"
 - 生成代码：`include_mylib_asr_event#include "myLib/asr_event.h"`
 
-## SSD1306（id=255, v0.0.8）— 21 块
+## ASR简易库（id=157, v0.0.7, 适用: twen_asr/asr_pro）— 14 块
+
+### `baudrate`
+
+- 下拉 `baud` 取值：9600=9600；1200=1200；2400=24000；4800=4800；14400=14400；19200=19200；28800=28800；38400=38400；57600=57600；115200=115200
+
+### `hz_select`
+
+- 下拉 `hz` 取值：50=50；10=10；100=100；1K=1000；10K=10000；100K=100000；1M=1000000
+
+### `pulse_state`
+
+- 下拉 `state` 取值：高脉冲=1；低脉冲=0
+
+### `simpleasr_exit`
+
+- 显示：退出语音
+- 生成代码：`//{playid:10002,voice:}`
+
+### `simpleasr_main_io`
+
+- 显示：添加命令词 语音回复词 引脚 为
+- 值输入：`ioinput`, `state`
+- 自动包含：#include "myLib/asr_simple_lib.h"
+- 生成代码：`include_asr_simple_lib#include "myLib/asr_simple_lib.h"//{ID:NULL,keyword:"命令词",ASR:"",ASRTO:""}if(snid == NULL){asr_simple_digital_write(,);}`
+
+### `simpleasr_main_pulse`
+
+- 显示：添加命令词 语音回复词 引脚 为 毫秒
+- 值输入：`ioinput`, `state`, `time`
+- 自动包含：#include "myLib/asr_simple_lib.h"
+- setup 注入：asr_simple_timer_init();
+- 生成代码：`include_asr_simple_lib#include "myLib/asr_simple_lib.h"asr_simple_timer_initasr_simple_timer_init();//{ID:NULL,keyword:"命令词",ASR:"",ASRTO:""}if(snid == NULL){asr_simple_pulse(,,);}`
+
+### `simpleasr_main_pwm`
+
+- 显示：添加命令词 语音回复词 引脚 PWM 频率 占空比%
+- 值输入：`ioinput`, `hz`, `percent`
+- 自动包含：#include "myLib/asr_simple_lib.h"
+- 生成代码：`include_asr_simple_lib#include "myLib/asr_simple_lib.h"//{ID:NULL,keyword:"命令词",ASR:"",ASRTO:""}if(snid == NULL){asr_simple_set_pwm(,,);}`
+
+### `simpleasr_main_serial`
+
+- 显示：添加命令词 语音回复词   波特率 输出方式 串口输出
+- 值输入：`baud`
+- 下拉 `serial_select` 取值：Serial=Serial；Serial1=Serial1
+- 下拉 `mode` 取值：16进制=HEX；字符=String
+- 自动包含：#include "myLib/asr_simple_lib.h"
+- 生成代码：`include_asr_simple_lib#include "myLib/asr_simple_lib.h"setup_serial_.begin();String.println("");.write(0x);if(snid == NULL){}//{ID:NULL,keyword:"命令词",ASR:"",ASRTO:""}`
+
+### `simpleasr_main_softserial`
+
+- 显示：添加命令词 语音回复词 软串口 RX# TX# 波特率
+- 值输入：`NUM`, `RX`, `TX`, `baud`
+- 下拉 `mode` 取值：16进制=HEX；字符=String
+- 自动包含：#include "myLib/asr_simple_lib.h" SoftwareSerial 
+- 生成代码：`mySerialinclude_asr_simple_lib#include "myLib/asr_simple_lib.h"var_SoftwareSerial(,);setup_serial_.begin();String.println("");.write((uint8_t)0x);if(snid == NULL){}//{ID:NULL,keywo`
+
+### `simpleasr_pins_digital`
+
+- 下拉 `PIN` 取值：P0_0=0；P0_1=1；P0_2=2；P0_3=3；P0_4=4；P0_5=5；P0_6=6；P0_7=7；P1_0=8；P1_1=9；P1_2=10；P1_3=11；P1_4=12；P1_5=13；P1_6=14；P1_7=15；P2_0=16；P2_1=17；P2_2=18；P2_3=19；P2_4=20；P2_5=21；P2_6=22；P2_7=23；P3_0=24；P3_1=25
+
+### `simpleasr_pins_pwm`
+
+- 下拉 `PIN` 取值：P0_0(PWM0)=0；P0_1(PWM1)=1；P0_2(PWM2)=2；P0_3(PWM3)=3；P0_4(PWM4)=4；P0_7(PWM3)=7；P1_0(PWM4)=8；P1_1(PWM0)=9；P1_2(PWM1)=10；P1_3(PWM2)=11；P1_4(PWM3)=12；P1_5(PWM4)=13；P1_6(WPM5)=14
+
+### `simpleasr_setup`
+
+- 显示：播报音设置 音量 语速
+- 下拉 `NAME` 取值：小蝶-清新女声=小蝶-清新女声；云儿-温柔女声=云儿-温柔女声；橙子-甜美客服=橙子-甜美客服；娇娇-邻家女声=娇娇-邻家女声；小美-娇美女声=小美-娇美女声；阿栋-浑厚男声=阿栋-浑厚男声；阿文-温和男声=阿文-温和男声；程程-标准男童=程程-标准男童；可可-欢快女童=可可-欢快女童；小萌-可爱女童=小萌-可爱女童
+- 下拉 `vol` 取值：10=10；2=2；4=4；6=6；8=8；12=12；14=14；16=16；18=18；20=20
+- 下拉 `speed` 取值：10=10；2=2；4=4；6=6；8=8；12=12；14=14；16=16；18=18；20=20
+- 自动包含：//{ID:250,keyword:"命令词",ASR:"最大音量",ASRTO:"音量调整到最大"} //{ID:251,keyword:"命令词",ASR:"中等音量",ASRTO:"音量调整到中等"}
+- 生成代码：`volmax//{ID:250,keyword:"命令词",ASR:"最大音量",ASRTO:"音量调整到最大"}volmed//{ID:251,keyword:"命令词",ASR:"中等音量",ASRTO:"音量调整到中等"}volmin//{ID:252,keyword:"命令词",ASR:"最小音量",ASRTO:"音量调整到最小"}//{speak:`
+
+### `simpleasr_wakeup`
+
+- 显示：添加唤醒词 语音回复词
+- 生成代码：`//{ID:NULL,keyword:"唤醒词",ASR:"",ASRTO:""}`
+
+### `simpleasr_welcom`
+
+- 显示：添加欢迎词
+- 生成代码：`//{playid:10001,voice:}`
+
+## SSD1306（id=255, v0.0.8, 适用: twen_asr/asr_pro）— 21 块
 
 ### `ssd1306_clear`
 
@@ -287,7 +372,7 @@
 - 自动包含：#include "myLib/asr_ssd1306.h"
 - 生成代码：`include_ssd1306#include "myLib/asr_ssd1306.h"ssd1306._triangle(,,,,,,);`
 
-## 32位小工具（id=309, v0.0.3）— 12 块
+## 32位小工具（id=309, v0.0.3, 适用: twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v208/ch57x）— 12 块
 
 ### `asr_pinmode`
 
@@ -351,7 +436,7 @@
 - 值输入：`NAME`
 - 生成代码：`+=`
 
-## 无线遥控（id=156, v0.1.4）— 6 块
+## 无线遥控（id=156, v0.1.4, 适用: twen_asr/asr_pro）— 6 块
 
 ### `bluerf_1527_send`
 
@@ -391,7 +476,7 @@
 - 显示：无线遥控杜亚电机对码(P2键)
 - 生成代码：`my_dooya.matchCode();`
 
-## ST7735（id=159, v0.0.10）— 22 块
+## ST7735（id=159, v0.0.10, 适用: twen_asr/asr_pro）— 22 块
 
 ### `st7735_backlight`
 
@@ -553,7 +638,7 @@
 - 自动包含：#include "myLib/asr_st7735.h"
 - 生成代码：`include_spitft#include "myLib/asr_st7735.h"spi_tft._triangle(,,,,,,);`
 
-## ESP-WIFI（id=409, v0.0.2）— 31 块
+## ESP-WIFI（id=409, v0.0.2, 适用: asr_pro）— 31 块
 
 ### `asr_esp8266_getworkingid`
 
@@ -786,7 +871,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_ESP_WIFI#include "myLib/ESP_WIFI.h"wifi_.setPureDataMode();`
 
-## ✍补充库✌（id=138, v8.8.8）— 37 块
+## ✍补充库✌（id=138, v8.8.8, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x/custom_51）— 37 块
 
 ### `ai_assign_call`
 
@@ -1000,7 +1085,7 @@
 - 自动包含：volatile 
 - 生成代码：`decltextglobalvarNAME_VARiivar0staticstatic volatilevolatileglobalvolatile_=; //=; //BLOCKvolatilevolatile\tstatic volatilevolatilevolatilestatic volatilevolatile`
 
-## TM1650（id=280, v0.0.3）— 9 块
+## TM1650（id=280, v0.0.3, 适用: twen_asr/asr_pro）— 9 块
 
 ### `asr_tm1650_begin`
 
@@ -1057,7 +1142,7 @@
 
 - 下拉 `PIN` 取值：0=0；1=1；2=2；3=3；4=4；5=5；6=6；7=7；8=8；9=9
 
-## 注释框（id=335, v0.0.4）— 10 块
+## 注释框（id=335, v0.0.4, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x/custom_51/lv_python_4g）— 10 块
 
 ### `annotating_code`
 
@@ -1121,7 +1206,7 @@
 
 - 显示：插入图片 宽度 高度 (修改宽度和高度，可以调整图片显示的大小) 请在下面输入图片的网络地址
 
-## TM1637（id=315, v0.0.5）— 9 块
+## TM1637（id=315, v0.0.5, 适用: twen_asr/asr_pro/asr_mcu）— 9 块
 
 ### `digitnums`
 
@@ -1176,7 +1261,7 @@
 - 自动包含：#include " TM1637 tm1637_
 - 生成代码：`include_myLib_asr_tm1637#include "myLib/asr_tm1637.h"var_declare_TM1637 tm1637____TM1637 tm1637__(,);tm1637__.display_time(,,);`
 
-## ModbusMaster（id=319, v0.0.2）— 12 块
+## ModbusMaster（id=319, v0.0.2, 适用: twen_asr/asr_pro）— 12 块
 
 ### `mb_func_enabled`
 
@@ -1278,7 +1363,7 @@
 - 自动包含：#include "mylib/MB_Master.h"
 - 生成代码：`include_asr_modbus_mb_m#include "mylib/MB_Master.h"mbMaster_.ReqWriteHoldingRegister_S(,,,,)`
 
-## ASR内部数据存储（id=340, v0.0.2）— 4 块
+## ASR内部数据存储（id=340, v0.0.2, 适用: twen_asr/asr_pro）— 4 块
 
 ### `nvdata_delete`
 
@@ -1308,7 +1393,7 @@
 - 自动包含：#include "
 - 生成代码：`include_pro_nvdata#include "pro_nvdata.h"asrpro_nvdata_write(&,sizeof(),);`
 
-## 红外学习简易库（id=523, v0.0.6）— 11 块
+## 红外学习简易库（id=523, v0.0.6, 适用: asr_pro）— 11 块
 
 ### `ir_learn_air`
 
@@ -1384,7 +1469,7 @@
 - 自动包含：#include " extern "C"\n{\n #include "ir_data.h"\n}\n
 - 生成代码：`dev_1$1000include_myLib_blueIr#include "myLib/blueIr.h"include_ir_data_hextern "C" {  #include "ir_data.h" }blueIrSendAllCommand(&,);`
 
-## 超声波（id=282, v0.0.6）— 2 块
+## 超声波（id=282, v0.0.6, 适用: twen_asr/asr_pro）— 2 块
 
 ### `ultrasonic_getdistance`
 
@@ -1400,7 +1485,7 @@
 - 自动包含：#include "myLib/asr_ultrasonic.h" Ultrasonic Ultrasonic_
 - 生成代码：`include_asr_ultrasonic#include "myLib/asr_ultrasonic.h"var_declare_Ultrasonic__Ultrasonic Ultrasonic__(,);Ultrasonic__.getDistance(400)`
 
-## IRSendRev（id=316, v0.0.2）— 7 块
+## IRSendRev（id=316, v0.0.2, 适用: twen_asr/asr_pro/asr_mcu）— 7 块
 
 ### `irsendrev_available`
 
@@ -1447,7 +1532,7 @@
 - 自动包含：#include "myLib/asr_IRSendRev.h" IRSendRev irsendrev;
 - 生成代码：`include_asr_IRSendRev#include "myLib/asr_IRSendRev.h"var_declare_irsendrevIRSendRev irsendrev;irsendrev.send_nec(,);`
 
-## [WS2812]彩灯（id=464, v0.01）— 25 块
+## [WS2812]彩灯（id=464, v0.01, 适用: twen_asr/asr_pro/asr_mcu）— 25 块
 
 ### `del_app`
 
@@ -1585,7 +1670,7 @@
 - 显示：显示rgb
 - 生成代码：`ws2812.pixel_show();`
 
-## cJSON（id=416, v0.0.2）— 20 块
+## cJSON（id=416, v0.0.2, 适用: twen_asr/asr_pro）— 20 块
 
 ### `asr_cjson_addfalsetoobject`
 
@@ -1720,7 +1805,7 @@
 - 自动包含：#include "
 - 生成代码：`include_#include ""`
 
-## DS3231（id=212, v0.0.7）— 14 块
+## DS3231（id=212, v0.0.7, 适用: twen_asr/asr_pro/asr_mcu）— 14 块
 
 ### `ds3231_clear_interrupt`
 
@@ -1811,7 +1896,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_asr_ds3231#include "myLib/asr_ds3231.h"1ds3231.year =; ds3231.month =; ds3231.day =ds3231.weekday =ds3231.hour =; ds3231.minute =; ds3231.second =ds3231.write_rtc(); `
 
-## MiBox（id=417, v0.0.1）— 4 块
+## MiBox（id=417, v0.0.1, 适用: twen_asr/asr_pro/asr_mcu）— 4 块
 
 ### `ir_mibox_begin`
 
@@ -1838,7 +1923,7 @@
 - 自动包含：#include "myLib/ir_MiBox.h" IRMiBox mibox;
 - 生成代码：`include_myLib_ir_MiBox#include "myLib/ir_MiBox.h"var_declare_miboxIRMiBox mibox;mibox.send_MiBox_repeat(,);//MiBox红外循环多次发送`
 
-## DS18B20（id=155, v0.0.3）— 2 块
+## DS18B20（id=155, v0.0.3, 适用: twen_asr/asr_pro/asr_mcu）— 2 块
 
 ### `asr_ds18b20_init`
 
@@ -1854,7 +1939,7 @@
 - 自动包含：#include " DS18B20 DS18B20_
 - 生成代码：`include_myLib/asr_ds18b20#include "myLib/asr_ds18b20.h"var_declare_DS18B20 DS18B20__DS18B20 DS18B20_();DS18B20_.read_temperature()`
 
-## 天问红外学习库（id=446, v0.0.5）— 17 块
+## 天问红外学习库（id=446, v0.0.5, 适用: asr_pro）— 17 块
 
 ### `ar_return_id`
 
@@ -1960,7 +2045,7 @@
 - 值输入：`data`
 - 生成代码：`ir_Send_IR(&);`
 
-## OLED12864（id=534, v0.0.2）— 13 块
+## OLED12864（id=534, v0.0.2, 适用: asr_pro）— 13 块
 
 ### `oled12864_bmp_hd`
 
@@ -2057,7 +2142,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_SSD1306_OLED12864#include "myLib/SSD1306_OLED12864.h"OLED12864.(,,,,,,1);`
 
-## 无线接收（id=310, v0.0.5）— 6 块
+## 无线接收（id=310, v0.0.5, 适用: twen_asr/asr_pro）— 6 块
 
 ### `rcswitch_available`
 
@@ -2097,7 +2182,7 @@
 - 值输入：`ioinput`
 - 生成代码：`myswitch_.getReceivedValue()`
 
-## 常用算法（id=485, v0.0.1）— 1 块
+## 常用算法（id=485, v0.0.1, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch32v208/ch57x/custom_51）— 1 块
 
 ### `ca_get_sum_check`
 
@@ -2107,7 +2192,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_common_algorithm#include "myLib/common_algorithm.h"ca_get_(,)`
 
-## SH1106（id=560, v0.0.2）— 19 块
+## SH1106（id=560, v0.0.2, 适用: twen_asr/asr_pro）— 19 块
 
 ### `ssd1106_clear`
 
@@ -2246,7 +2331,7 @@
 - 自动包含：#include "myLib/asr_sh1106.h"
 - 生成代码：`include_SH1106#include "myLib/asr_sh1106.h"sh1106._triangle(,,,,,,);`
 
-## MP3模块（id=305, v0.0.4）— 9 块
+## MP3模块（id=305, v0.0.4, 适用: twen_asr/asr_pro）— 9 块
 
 ### `asr_mp3_cmd`
 
@@ -2300,7 +2385,7 @@
 - 显示：查询MP3是否有返回数据
 - 下拉 `chuankou` 取值：UART0= Serial；UART1= Serial1；UART2= Serial2
 
-## 多功能按键（id=476, v0.0.1）— 1 块
+## 多功能按键（id=476, v0.0.1, 适用: tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch32v208/ch57x）— 1 块
 
 ### `onebutton_interrupt`
 
@@ -2312,7 +2397,7 @@
 - setup 注入：button_ button_
 - 生成代码：`DOinclude_myLib_OneButton#include "myLib/OneButton.h"button__beginbutton_.begin();button____button_.(_);var_declare_OneButton button_OneButton button_(,falsetrue);_void_() {}asr_pr`
 
-## 结构体（id=459, v0.0.3）— 5 块
+## 结构体（id=459, v0.0.3, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch32v208/ch57x/custom_51）— 5 块
 
 ### `struct_declare`
 
@@ -2342,7 +2427,7 @@
 - 值输入：`VALUE`
 - 生成代码：`****.=`
 
-## LB语音基础库（id=571, v2.0.4）— 8 块
+## LB语音基础库（id=571, v2.0.4, 适用: asr_pro）— 8 块
 
 ### `lb_yu_yin_ciss_get`
 
@@ -2400,7 +2485,7 @@
 - 自动包含：uint32_t 
 - 生成代码：`codetxtG1A__Listvar_declare_uint32_t[]={};//识别ID分组for(uint32_t i=0;i<sizeof()/4;i++){if(snid==[i]){break;} }`
 
-## ESP-BLE（id=410, v0.0.2）— 28 块
+## ESP-BLE（id=410, v0.0.2, 适用: twen_asr/asr_pro/asr_mcu）— 28 块
 
 ### `espble_adv_start`
 
@@ -2599,7 +2684,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_ESP_BLE#include "myLib/ESP_BLE.h"ble_.setSPPMode(,,,)`
 
-## ModbusSlave（id=320, v0.0.4）— 20 块
+## ModbusSlave（id=320, v0.0.4, 适用: twen_asr/asr_pro）— 20 块
 
 ### `mb_func_enabled`
 
@@ -2751,7 +2836,7 @@
 - 自动包含：#define S_REG_INPUT_START 
 - 生成代码：`include_mylib_inputreg_start#define S_REG_INPUT_START`
 
-## ESP-WIFI-EX（id=469, v0.0.1）— 37 块
+## ESP-WIFI-EX（id=469, v0.0.1, 适用: asr_pro）— 37 块
 
 ### `asr_esp8266_ex_getworkingid`
 
@@ -3022,7 +3107,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_ESP_WIFI_EX#include "myLib/ESP_WIFI_EX.h"wifi_.setPureDataMode();`
 
-## I2C（id=490, v0.0.3）— 6 块
+## I2C（id=490, v0.0.3, 适用: twen_asr/asr_pro）— 6 块
 
 ### `ksoftiic_init`
 
@@ -3067,7 +3152,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_asr_softiic#include "myLib/asr_softiic.h"KSoftIIC__.write();`
 
-## 串口模块（id=306, v0.0.4）— 2 块
+## 串口模块（id=306, v0.0.4, 适用: twen_asr/asr_pro/asr_mcu）— 2 块
 
 ### `asr_jq8900_cmd`
 
@@ -3081,7 +3166,7 @@
 - 自动包含：#include "
 - 生成代码：`include_setup#include "setup.h"`
 
-## ST7789（id=540, v0.0.3）— 23 块
+## ST7789（id=540, v0.0.3, 适用: asr_pro）— 23 块
 
 ### `set_direction_n`
 
@@ -3250,7 +3335,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_ASPPRO_ST7789#include "myLib/ASPPRO_ST7789.h"tftlcd_ST7789._triangle(,,,,,,);`
 
-## WS2812__A（id=431, v0.0.8）— 14 块
+## WS2812__A（id=431, v0.0.8, 适用: twen_asr/asr_pro）— 14 块
 
 ### `asr_ws2812_a_pixel_clear`
 
@@ -3350,7 +3435,7 @@
 - 自动包含：#include "myLib/asr_ws2812.h" WS2812 ASR_WS2812_
 - 生成代码：`include_ASR_WS2812#include "myLib/asr_ws2812.h"WS2812_WS2812 ASR_WS2812_();ASR_WS2812_.setBrightness();`
 
-## DS1302实时时钟（id=488, v0.0.1）— 5 块
+## DS1302实时时钟（id=488, v0.0.1, 适用: asr_pro）— 5 块
 
 ### `ds1302_init`
 
@@ -3387,7 +3472,7 @@
 - 自动包含：#include " SYSTEMTIME TIME_RTC;
 - 生成代码：`include_myLib_asr_ds1302#include "myLib/asr_ds1302.h"var_declare_SYSTEMTIME TIME_RTC;SYSTEMTIME TIME_RTC;`
 
-## freertos库（id=371, v0.0.2）— 39 块
+## freertos库（id=371, v0.0.2, 适用: twen_asr/asr_pro）— 39 块
 
 ### `asr_freertos_critical`
 
@@ -3616,7 +3701,7 @@
 - 下拉 `timex` 取值：1=1；2=2；3=3；4=4；5=5；6=6；7=7；8=8
 - 生成代码：`xTimerStop(softtimer_,0)`
 
-## 小工具集（32）（id=626, v0.0.1）— 20 块
+## 小工具集（32）（id=626, v0.0.1, 适用: tw32f003/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x）— 20 块
 
 ### `wt_bian_liang`
 
@@ -3718,7 +3803,7 @@
 - 值输入：`NAME`, `CAN`
 - 下拉 `LIAN` 取值：+==+=；-==-=；*==*=；/==/=；&==&=；|==|=；!==!=；<<==<<=；>>==>>=
 
-## 同步舵机（延时控制）（id=725, v0.0.2）— 2 块
+## 同步舵机（延时控制）（id=725, v0.0.2, 适用: c51/asr_pro）— 2 块
 
 ### `_1`
 
@@ -3736,7 +3821,7 @@
 - setup 注入：myclass_
 - 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
 
-## 16位以上收发(串口或无线可用)mcu32（id=537, v0.0.1）— 7 块
+## 16位以上收发(串口或无线可用)mcu32（id=537, v0.0.1, 适用: tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch32v208）— 7 块
 
 ### `shou_fa_fa32`
 
@@ -3781,7 +3866,7 @@
 
 - 显示：说明：初始化-加载数值-队列-发送 说明：接收队列-接收处理
 
-## [MIDI]无源蜂咛器（id=457, v0.01）— 11 块
+## [MIDI]无源蜂咛器（id=457, v0.01, 适用: twen_asr/asr_pro/asr_mcu）— 11 块
 
 ### `midi_beat0`
 
@@ -3840,7 +3925,7 @@
 - 显示：播放编好的MIDI代码   T = 
 - 生成代码：`midi.play_diy(midi_array ,(sizeof(midi_array) / sizeof(midi_array[0])),);//自定义代码`
 
-## 好搭智眼（id=366, v0.0.4）— 14 块
+## 好搭智眼（id=366, v0.0.4, 适用: asr_pro）— 14 块
 
 ### `haodaai_20classes`
 
@@ -3934,7 +4019,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_asr_haodaAI#include "myLib/asr_haodaAI.h"haodaai.set_param_Num();`
 
-## 端口电平转16进制计算（id=547, v0.02）— 1 块
+## 端口电平转16进制计算（id=547, v0.02, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch32v208/ch57x/custom_51）— 1 块
 
 ### `jishuan_kuang02`
 
@@ -3949,7 +4034,7 @@
 - 下拉 `NAME7` 取值：低=0；高=1
 - 生成代码：`//10进制转换结果//16进制转换结果`
 
-## 1602液晶屏（id=493, v0.0.2）— 12 块
+## 1602液晶屏（id=493, v0.0.2, 适用: asr_pro）— 12 块
 
 ### `asr_liquidcrystal_backlight`
 
@@ -4035,7 +4120,7 @@
 - 自动包含：#include "myLib/ASR_LiquidCrystal.h" ASR_LiquidCrystal ASR_LiquidCrystal_
 - 生成代码：`include_ASR_LiquidCrystal#include "myLib/ASR_LiquidCrystal.h"declare_ASR_LiquidCrystal__ASR_LiquidCrystal ASR_LiquidCrystal__(,);ASR_LiquidCrystal__.setCursor(,);`
 
-## W25QXX（id=591, v0.0.1）— 10 块
+## W25QXX（id=591, v0.0.1, 适用: asr_pro）— 10 块
 
 ### `id_control`
 
@@ -4103,7 +4188,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_W25Qxx#include "myLib/W25Qxx.h"W25Qx_dev.wakeUp();`
 
-## DNN类别（id=418, v0.0.2）— 1 块
+## DNN类别（id=418, v0.0.2, 适用: twen_asr/asr_pro）— 1 块
 
 ### `asr_dnn`
 
@@ -4112,7 +4197,7 @@
 - 自动包含：//{DNN:
 - 生成代码：`var_declare_DNN_type//{DNN:}`
 
-## LED库（id=338, v0.0.5）— 5 块
+## LED库（id=338, v0.0.5, 适用: asr_pro）— 5 块
 
 ### `asrpro_isa_led_large`
 
@@ -4144,7 +4229,7 @@
 - 自动包含：#include "
 - 生成代码：`include_asr_event.h#include "asr_event.h"set_pwm((4),1000,500);`
 
-## HC595控制（id=352, v0.0.3）— 2 块
+## HC595控制（id=352, v0.0.3, 适用: twen_asr/asr_pro/asr_mcu）— 2 块
 
 ### `asr_hc595_init`
 
@@ -4160,7 +4245,7 @@
 - 自动包含：#include " HC595
 - 生成代码：`include_myLib/asr_hc595#include "myLib/asr_hc595.h"var_declare_HC595hc595_____HC595hc595__(,,);hc595__.send_multi_byte(,);`
 
-## ST7789（id=387, v0.0.1）— 21 块
+## ST7789（id=387, v0.0.1, 适用: twen_asr/asr_pro）— 21 块
 
 ### `asr_st7789_clear`
 
@@ -4297,7 +4382,7 @@
 - 下拉 `triangle_type` 取值：空心=draw；实心=fill
 - 生成代码：`spi_tft._triangle(,,,,,,);`
 
-## ASR_RC522（id=642, v0.0.1）— 10 块
+## ASR_RC522（id=642, v0.0.1, 适用: asr_pro）— 10 块
 
 ### `rc522_init`
 
@@ -4367,7 +4452,7 @@
 - 自动包含：#include "mylib/ASR_RC522.h"
 - 生成代码：`include_rc522#include "mylib/ASR_RC522.h"rc522.rc522_pcd_write(,)`
 
-## NRF24L01（id=564, v0.0.1）— 16 块
+## NRF24L01（id=564, v0.0.1, 适用: asr_pro）— 16 块
 
 ### `nrf24l01_radio_rx_add`
 
@@ -4474,7 +4559,7 @@
 - 自动包含：#include 
 - 生成代码：`include_myLib_asr_NRF24L01#include"myLib/asr_NRF24L01.h"nrf24l01.write();`
 
-## TW-TTS语音合成模块（id=808, v0.01）— 12 块
+## TW-TTS语音合成模块（id=808, v0.01, 适用: asr_pro）— 12 块
 
 ### `tts_action`
 
@@ -4569,7 +4654,7 @@
 - 自动包含：#include  #include "
 - 生成代码：`include_HardwareSerial#include"HardwareSerial.h"include_mylib_TW_TTS#include "mylib/TW_TTS.h"tts_.tts_volume();`
 
-## 语音合成（id=627, v0.01）— 10 块
+## 语音合成（id=627, v0.01, 适用: asr_pro）— 10 块
 
 ### `tts_action`
 
@@ -4650,7 +4735,7 @@
 - 自动包含：#include  #include "
 - 生成代码：`include_HardwareSerial#include"HardwareSerial.h"include_mylib_tts_asr#include "mylib/tts_asr.h"tts_.tts_volume();`
 
-## 且歌的LED（id=341, v0.0.1）— 7 块
+## 且歌的LED（id=341, v0.0.1, 适用: asr_pro）— 7 块
 
 ### `asrpro_qiege_led`
 
@@ -4690,7 +4775,7 @@
 - 自动包含：#include "mylib/TM1650.h"
 - 生成代码：`include_TM1650#include "mylib/TM1650.h"TM1650_displayBit(,,);`
 
-## 1602液晶屏（id=546, v0.0.1）— 18 块
+## 1602液晶屏（id=546, v0.0.1, 适用: asr_pro）— 18 块
 
 ### `liquidcrysta_clear_v103`
 
@@ -4819,7 +4904,7 @@
 - 自动包含：#include "myLib/asr_LCD1602_IIC.h" CH32V_IIC CH32V_IIC_
 - 生成代码：`include_asr_LCD1602_IIC#include "myLib/asr_LCD1602_IIC.h"declare_CH32V_IIC__CH32V_IIC CH32V_IIC__(,);CH32V_IIC__.setCursor(,);`
 
-## 拼图加速器（id=587, v1.3.1）— 16 块
+## 拼图加速器（id=587, v1.3.1, 适用: stc8/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003）— 16 块
 
 ### `lb_fma_math_array_get`
 
@@ -4931,7 +5016,7 @@
 - 下拉 `m` 取值：在=y；不在=n
 - 生成代码：`y(>=)&&(<=)(<)//(>)`
 
-## GC9A01A（id=478, v0.0.1）— 21 块
+## GC9A01A（id=478, v0.0.1, 适用: twen_asr/asr_pro）— 21 块
 
 ### `gc9a01a_clear`
 
@@ -5085,7 +5170,7 @@
 - 自动包含：#include 
 - 生成代码：`include_myLib_GC9A01A#include"myLib/GC9A01A.h"gc9a01a._triangle(,,,,,,);`
 
-## 播音（id=660, v0.0.3）— 5 块
+## 播音（id=660, v0.0.3, 适用: twen_asr/asr_pro）— 5 块
 
 ### `bo_shen`
 
@@ -5124,7 +5209,7 @@
 - 自动包含：#include "myLib/LB_YuYinKu1A.h" #include "myLib/asr_event.h"
 - 生成代码：`include_mylib_LB_YuYinKu1A#include "myLib/LB_YuYinKu1A.h"include_mylib_asr_event#include "myLib/asr_event.h"`
 
-## ASR_TM1638（id=351, v0.0.4）— 13 块
+## ASR_TM1638（id=351, v0.0.4, 适用: twen_asr/asr_pro）— 13 块
 
 ### `asr_digitnums`
 
@@ -5205,7 +5290,7 @@
 - 自动包含：#include " TM1638_BOARD tm1638_
 - 生成代码：`include_myLib_ASR_TM1638_BOARD#include "myLib/ASR_TM1638_BOARD.h"var_declare_TM1638_BOARD tm1638______TM1638_BOARD tm1638___(,,);tm1638___.write_all_LED();`
 
-## 数码管直驱库（id=501, v0.0.2）— 7 块
+## 数码管直驱库（id=501, v0.0.2, 适用: asr_pro）— 7 块
 
 ### `display_xiaoshu`
 
@@ -5252,7 +5337,7 @@
 - 显示：数码管扫描1MS调用 详情右键帮助
 - 生成代码：`smg_scan_callback();//数码管扫描回调`
 
-## 万能函数和寄存器（id=633, v0.0.1）— 14 块
+## 万能函数和寄存器（id=633, v0.0.1, 适用: stc8/stc16/stc32g/tw32f003/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003）— 14 块
 
 ### `bianliang32_tyes`
 
@@ -5344,7 +5429,7 @@
 - 下拉 `HEXTOBIT` 取值：B7=<< 7；B6=<<6；B5=<<5；B4=<<4；B3=<<3；B2=<<2；B1=<<1；B0=<<0
 - 生成代码：`()/**/`
 
-## EC11编码器扫描库(32位)（id=608, v0.1.4）— 3 块
+## EC11编码器扫描库(32位)（id=608, v0.1.4, 适用: tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x）— 3 块
 
 ### `tw32_ec11_jisuan`
 
@@ -5367,7 +5452,23 @@
 - 自动包含：#define KEY_COUNT_DESHAKING  #define KEY_COUNT_LONGT 
 - 生成代码：`defineKEY_COUNT_DESHAKING#define KEY_COUNT_DESHAKING//按键消抖时间MSdefineKEY_COUNT_LONGT#define KEY_COUNT_LONGT//长按按键判断时间MSdefineKEY_COUNT_DUAL#define KEY_COUNT_DUAL//双击按键判断时间MSdefineKE`
 
-## HC595控制（id=511, v0.0.2）— 6 块
+## 无线发送-1527（id=133, v0.1.2, 适用: twen_asr/asr_pro）— 2 块
+
+### `rf1527_init`
+
+- 显示：无线发送-1527 初始化 引脚 占用定时器 地址
+- 值输入：`ioinput`, `arg1`
+- 下拉 `Timer` 取值：TIMER0=0；TIMER1=1；TIMER2=2；TIMER3=3
+- 自动包含：#include "asr_rf1527.h" rf1527 rf_
+- 生成代码：`include_rf1527.h#include "asr_rf1527.h"define_rf1527_classrf1527 rf_(,TIMER,);`
+
+### `rf1527_send`
+
+- 显示：引脚 无线发送-1527 数据 重复次数
+- 值输入：`pin`, `arg1`, `arg2`
+- 生成代码：`rf_.send(,);`
+
+## HC595控制（id=511, v0.0.2, 适用: asr_pro）— 6 块
 
 ### `asr__hc595_send_x_y`
 
@@ -5406,7 +5507,7 @@
 - setup 注入：_HC595_Init();
 - 生成代码：`define_HC595_DS#defineHC595_DSdefine_HC595_STCP#defineHC595_STCPdefine_HC595_SHCP#defineHC595_SHCPdefine_hc595_num#definehc595_numinclude_myLib_asr_ch595#include "myLib/asr_ch595.h`
 
-## ASRPRO语音合成（id=784, v0.0.3）— 1 块
+## ASRPRO语音合成（id=784, v0.0.3, 适用: asr_pro）— 1 块
 
 ### `asrpro_serial`
 
@@ -5416,7 +5517,7 @@
 - setup 注入：Serial.begin(9600);
 - 生成代码：`asrpro_serial_initasrpro_serial_init#include "HardwareSerial.h"asrpro_serial_setupSerial.begin(9600);// 发送语音合成指令到ASRPRO模块Serial.print("TEXT:");  // 指令前缀Serial.print();  // 用户输入文本Se`
 
-## 超声波（id=658, v0.0.2）— 1 块
+## 超声波（id=658, v0.0.2, 适用: c51/stc12/stc15/stc8/stc16/stc32g/asr_pro）— 1 块
 
 ### `csb`
 
@@ -5426,7 +5527,7 @@
 - setup 注入：myclass_
 - 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
 
-## LED亮度库（id=339, v0.0.2）— 3 块
+## LED亮度库（id=339, v0.0.2, 适用: asr_pro）— 3 块
 
 ### `asrpro_hsd_led_gao`
 
@@ -5440,7 +5541,7 @@
 
 - 显示：led中亮
 
-## MAX_7219_级联_全能版（id=639, v6.6.6）— 6 块
+## MAX_7219_级联_全能版（id=639, v6.6.6, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x/custom_51/lv_python_4g）— 6 块
 
 ### `stc_init_7219`
 
@@ -5485,13 +5586,13 @@
 - 下拉 `dian` 取值：不显=0x00；显示=0x80
 - 生成代码：`Write_hang_lie_Max7219(,,,);`
 
-## 打开LED（id=482, v0.0.1）— 1 块
+## 打开LED（id=482, v0.0.1, 适用: asr_pro）— 1 块
 
 ### `zd`
 
 - 显示：打开LED
 
-##   位运算（id=613, v0.0.3）— 8 块
+##   位运算（id=613, v0.0.3, 适用: stc32g/asr_pro/ch32v103/ch32v003）— 8 块
 
 ### `add_ope`
 
@@ -5541,7 +5642,7 @@
 - 值输入：`PIN`
 - 生成代码：`--`
 
-## smarthome（id=578, v0.0.2）— 3 块
+## smarthome（id=578, v0.0.2, 适用: asr_pro）— 3 块
 
 ### `smarthome`
 
@@ -5563,7 +5664,7 @@
 - 自动包含：#include "mylib/xxx.h"
 - 生成代码：`include_mylib_xxx#include "mylib/xxx.h"xxx_init();//xxx初始化或输出`
 
-## [WS2812]333（id=584, v0.01）— 1 块
+## [WS2812]333（id=584, v0.01, 适用: twen_asr/asr_pro/asr_mcu）— 1 块
 
 ### `ws2812_demo_33`
 
@@ -5571,7 +5672,7 @@
 - 下拉 `pin` 取值：PC4=20
 - 生成代码：`ws2812.rainbow(,);`
 
-## 播放串口语音（id=783, v0.0.1）— 1 块
+## 播放串口语音（id=783, v0.0.1, 适用: asr_pro）— 1 块
 
 ### `customserialvoice`
 
@@ -5579,7 +5680,7 @@
 - 自动包含：#include "CustomSerialVoice.h" void initCustomSerialVoice();
 - 生成代码：`include_CustomSerialVoice#include "CustomSerialVoice.h"declare_initCustomSerialVoicevoid initCustomSerialVoice();var_receivedStringString receivedString = "";initCustomSerialVoice(`
 
-## My_IR（id=512, v0.0.2）— 8 块
+## My_IR（id=512, v0.0.2, 适用: twen_asr/asr_pro/asr_mcu）— 8 块
 
 ### `irsendrev_available`
 
@@ -5633,7 +5734,7 @@
 - 自动包含：#include "myLib/My_IR.h" IRSendRev irsendrev;
 - 生成代码：`include_asr_IRSendRev#include "myLib/My_IR.h"var_declare_irsendrevIRSendRev irsendrev;irsendrev.sendRaw(,, 38000);`
 
-## 进制转换twen版（id=582, v0.0.2）— 4 块
+## 进制转换twen版（id=582, v0.0.2, 适用: tw32f003/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003）— 4 块
 
 ### `ascii_to_bcd`
 
@@ -5663,7 +5764,7 @@
 - 自动包含：uint8_t dec_to_bcd(uint8_t val); \n uint8_t dec_to_bcd(uint8_t val) {return((val/10*16)+(val%10));}\n
 - 生成代码：`var_declare_uint8_t dec_to_bcd_uint8_t val);uint8_t dec_to_bcd(uint8_t val);var_declare_uint8_t dec_to_bcd_uint8_t val) {return__val_10*16)+_val%10));}uint8_t dec_to_bcd(uint8_t va`
 
-## 字符串自用库（id=716, v0.0.4）— 6 块
+## 字符串自用库（id=716, v0.0.4, 适用: Air001/asr_pro/ESP32C3）— 6 块
 
 ### `freecharpoint`
 
@@ -5701,7 +5802,54 @@
 - 值输入：`lcpn`, `lcpv`
 - 生成代码：`char*=`
 
-## TW32_NTC查表计算库（id=606, v0.0.6）— 4 块
+## ASR_EEPROM（id=242, v0.0.6, 适用: twen_asr/asr_pro）— 6 块
+
+### `zly188_eeprom_read_data`
+
+- 显示：EEPROM读 地址
+- 值输入：`addr`
+- 下拉 `data` 取值：无符号8位整数=one_uchar；无符号16位整数=one_ushort；无符号32位整数=one_uint32；8位整数=one_char；16位整数=one_short；32位整数=one_int32
+- 自动包含：#include "
+- 生成代码：`include_#include ""`
+
+### `zly188_eeprom_read_data_buf`
+
+- 显示：EEPROM读 从地址 长度 到
+- 值输入：`addr`, `len`
+- 下拉 `data` 取值：无符号8位整数=_uchar；无符号16位整数=_ushort；无符号32位整数=_uint32；8位整数=_char；16位整数=_short；32位整数=_int32
+- 自动包含：#include "
+- 生成代码：`include_#include ""`
+
+### `zly188_eeprom_sector_erase`
+
+- 显示：EEPROM擦除 第 扇区
+- 值输入：`addr`
+- 自动包含：#include "
+- 生成代码：`include_#include ""`
+
+### `zly188_eeprom_write_data`
+
+- 显示：EEPROM写 到地址
+- 值输入：`dat`, `addr`
+- 下拉 `data` 取值：无符号8位整数=_one_uchar；无符号16位整数=_one_ushort；无符号32位整数=_one_uint32；8位整数=_one_char；16位整数=_one_short；32位整数=_one_int32
+- 自动包含：#include "
+- 生成代码：`include_#include ""`
+
+### `zly188_eeprom_write_data_buf`
+
+- 显示：EEPROM写 到地址 长度 从
+- 值输入：`addr`, `len`
+- 下拉 `data` 取值：无符号8位整数=_uchar；无符号16位整数=_ushort；无符号32位整数=_uint32；8位整数=_char；16位整数=_short；32位整数=_int32
+- 自动包含：#include "
+- 生成代码：`include_#include ""`
+
+### `zly_eeprom_init`
+
+- 显示：EEPROM初始化
+- 自动包含：#include "
+- 生成代码：`include_#include ""eeprom_init();//eeprom初始化确认存储位置和空间大小`
+
+## TW32_NTC查表计算库（id=606, v0.0.6, 适用: tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x/apm32f103）— 4 块
 
 ### `tw32__lvbo`
 
@@ -5726,7 +5874,7 @@
 - 自动包含：#include "mylib/TW32_chabiao.h" const  
 - 生成代码：`include_TW32_CHABIAO#include "mylib/TW32_chabiao.h"include_const[][2]={};`
 
-## 射频模块收发库（id=609, v0.0.1）— 18 块
+## 射频模块收发库（id=609, v0.0.1, 适用: asr_pro）— 18 块
 
 ### `rf_receive_init`
 
@@ -5840,7 +5988,7 @@
 - 显示：【射频发射模块】<发射杜亚电机对码>
 - 生成代码：`mySend_dooya.matchCode();`
 
-## 程序转向控制（id=617, v0.01）— 5 块
+## 程序转向控制（id=617, v0.01, 适用: stc32g/asr_pro/ch32v103/ch32v003）— 5 块
 
 ### `break`
 
@@ -5869,7 +6017,7 @@
 - 值输入：`NAME`
 - 生成代码：`return`
 
-## 自学习语音（id=730, v1.0.0）— 2 块
+## 自学习语音（id=730, v1.0.0, 适用: asr_pro）— 2 块
 
 ### `example_value_input`
 
@@ -5886,7 +6034,7 @@
         
   `
 
-## 宏定义（id=623, v0.0.3）— 3 块
+## 宏定义（id=623, v0.0.3, 适用: stc32g/asr_pro/ch32v103/ch32v003）— 3 块
 
 ### `define_char`
 
@@ -5902,7 +6050,7 @@
 - 自动包含：#define 
 - 生成代码：`define_#define`
 
-## [ASRPRO拓展板]工程分享（id=487, v0.01）— 3 块
+## [ASRPRO拓展板]工程分享（id=487, v0.01, 适用: asr_pro）— 3 块
 
 ### `asr_demo`
 
@@ -5916,7 +6064,7 @@
 
 - 显示：pcb开源地址
 
-## MIDI（id=731, v0.0.1）— 8 块
+## MIDI（id=731, v0.0.1, 适用: asr_pro）— 8 块
 
 ### `hardware_midi_send`
 
@@ -5957,7 +6105,7 @@
 ### `midi_timbre_percussion`
 
 
-## 字符串自用库（id=652, v0.0.3）— 6 块
+## 字符串自用库（id=652, v0.0.3, 适用: asr_pro）— 6 块
 
 ### `freecharpoint`
 
@@ -5996,7 +6144,7 @@
 - 值输入：`lcpn`, `lcpv`
 - 生成代码：`char*=`
 
-## 软件IIC（id=650, v0.04）— 6 块
+## 软件IIC（id=650, v0.04, 适用: twen_asr/asr_pro）— 6 块
 
 ### `moonwind_ksoftiic_init`
 
@@ -6043,7 +6191,7 @@
 - 自动包含：#include "
 - 生成代码：`include_myLib_asr_softiic#include "myLib/asr_softiic.h"KSoftIIC__.write();`
 
-## NTC温度传感器（id=618, v0.01）— 4 块
+## NTC温度传感器（id=618, v0.01, 适用: asr_pro）— 4 块
 
 ### `ntcxx_init`
 
@@ -6070,7 +6218,7 @@
 - 显示：读取温度值*C
 - 生成代码：`thermistor->readCelsius()`
 
-## 好搭智眼Pro（id=790, v0.0.1）— 27 块
+## 好搭智眼Pro（id=790, v0.0.1, 适用: asr_pro）— 27 块
 
 ### `haodaaipro_card_recognizer_enum`
 
@@ -6269,7 +6417,7 @@
 - 自动包含：#include "
 - 生成代码：`include_asr_haodaAIPro#include "asr_haodaAIPro.h"haodaaipro.waitDeviceReadyOk();`
 
-## BMP280（ASR版）（id=636, v0.0.2）— 1 块
+## BMP280（ASR版）（id=636, v0.0.2, 适用: twen_asr/asr_pro/asr_mcu）— 1 块
 
 ### `bmp280_begin`
 
@@ -6280,7 +6428,713 @@
 - setup 注入：bmp280_
 - 生成代码：`include_myLib_asr_bmp280#include "myLib/asr_bmp280.h"var_declare_BMP280 bmp280_BMP280 bmp280_define_bmp280_#definebmp280_bmp280__begin___bmp280_.begin(,,);bmp280_.read()`
 
-## DNN类别（ASREASY专用）（id=782, v0.0.1）— 1 块
+## 非阻塞等待（id=753, v0.9, 适用: tw32f003/Air001/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x）— 21 块
+
+### `bb`
+
+- 显示：重复执行 如果 结束循环
+- 值输入：`n`
+- 语句槽：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`NAMEwhile(true){if(){         break;}   }mmmmfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `begin`
+
+
+### `c`
+
+- 显示：重复执行 次 如果 结束循环
+- 值输入：`nn`
+- 语句槽：`bb`
+- 生成代码：`bbfor (int index=0,index<+1,index++){if(){         break;} }`
+
+### `cc`
+
+- 显示：DFRobot_SYN6288合成语音
+- 值输入：`NAME`
+- 生成代码：`int j=0;for(int count=0,count<String().length(),count++){   char write_text=((char)(String().substring(j,count);   Serial.println(gbk.find_gbk(write_text));   j=count;`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `jj`
+
+- 显示：初始化DFRobot_SYN6288(tx:PB_5,rx:PB_6)
+- 自动包含：#include  #include 
+- setup 注入：setPinFun(13,SECOND_FUNCTION); setPinFun(14,SECOND_FUNCTION);
+- 生成代码：`include_gbk_encoder#include"gbk_encoder.h"include_HardwareSerial#include"HardwareSerial.h"var_declare_gbk=GBK_GBK_Encodergbk=GBK.GBK_Encoder();setPinFun_13_SECOND_FUNCTIONsetPinFun`
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmm`
+
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include " from libs import lib
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)m*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = myl`
+
+### `n`
+
+- 显示：读取
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `q`
+
+- 显示：等待(非阻塞) 毫秒
+- 生成代码：`int waitms=; int waitsetup=0; int wakeup=millis(); if(wakeup-waitsetup==waitms){   waitsetup=wakeup; }`
+
+### `ssss`
+
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+## 循环（id=751, v0.9, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/custom_51）— 18 块
+
+### `bb`
+
+- 显示：重复执行 如果 结束循环
+- 值输入：`n`
+- 语句槽：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`NAMEwhile(true){if(){         break;}   }mmmmfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `begin`
+
+
+### `c`
+
+- 显示：重复执行 次 如果 结束循环
+- 值输入：`nn`
+- 语句槽：`bb`
+- 生成代码：`bbfor (int index=0,index<+1,index++){if(){         break;} }`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmm`
+
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include " from libs import lib
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)m*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = myl`
+
+### `n`
+
+- 显示：读取
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `ssss`
+
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+## 获取脉冲宽度（id=576, v0.0.1, 适用: asr_pro）— 2 块
+
+### `pulsewidth_getwidth`
+
+- 显示：读PWM脉宽在 频率 引脚
+- 值输入：`FRQ`, `PIN`
+- 自动包含：#include "myLib/asr_pulsewidth.h" PulseWidth PulseWidth
+- 生成代码：`include_asr_pulsewidth#include "myLib/asr_pulsewidth.h"var_declare_PulseWidth_PulseWidth PulseWidth_();PulseWidth_.getWidth()`
+
+### `ultrasonic_getdistance`
+
+- 显示：读超声波传感器在
+- 值输入：`PIN`
+- 自动包含：#include "myLib/asr_ultrasonic.h" Ultrasonic Ultrasonic_
+- 生成代码：`include_asr_ultrasonic#include "myLib/asr_ultrasonic.h"var_declare_Ultrasonic_Ultrasonic Ultrasonic_();Ultrasonic_.getDistance(400)`
+
+## 天气语音（id=743, v0.01, 适用: asr_pro）— 2 块
+
+### `asr_keyword_detect`
+
+- 显示：天气
+- 值输入：`THRESHOLD`
+- 语句槽：`KEYWORD`
+- 自动包含：#include " #include "
+- 生成代码：`KEYWORDinclude_#include ""include_#include ""`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+- 自动包含：#include " #include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"include_import mylib#include "import mylib"var_declare_instance = mylib_)instance = mylib()instance.set()`
+
+## 人体识别传感器（id=733, v0.0.1, 适用: asr_pro）— 3 块
+
+### `_501`
+
+- 显示：人体识别传感器 input
+- 值输入：`ARG1`
+- 自动包含：#include "mylib/xxx1.h"
+- 生成代码：`include_mylib_xxx1#include "mylib/xxx1.h"xxx_init();//xxx1_初始化或输出`
+
+### `hc`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `hc_sr501`
+
+- 显示：人体识别传感器初始化 input
+- 值输入：`input`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_HC-SR501 PA0#defineHC-SR501 PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclas`
+
+## 记事本1.1（id=671, v0.0.1, 适用: twen_asr/asr_pro）— 1 块
+
+### `tm`
+
+- 显示：记事本1.0
+- 自动包含：#include " int num=0;
+- 生成代码：`include_myLib_asr_event#include "myLib/asr_event.h"var_declare_int num=0;int num=0;var_declare_struct time2   __任务结构  时间 -任务 { __char year; char month;char day;char hour;char minit`
+
+## 天问人工智能（id=754, v0.13, 适用: asr_pro）— 33 块
+
+### `bb`
+
+- 显示：重复执行 如果 结束循环
+- 值输入：`n`
+- 语句槽：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`NAMEwhile(true){if(){         break;}   }mmmmfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `begin`
+
+- 显示：触控屏初始化(硬件SPI和CS:16,IRQ:17)
+- 自动包含：#include  TW_QTouchScreen screen;
+- setup 注入：screen.begin();
+- 生成代码：`include_QiHuTouchScreen#include<QiHuTouchScreen.h>var_declare_TW_QTouchScreen screen;TW_QTouchScreen screen;screen_beginscreen.begin();`
+
+### `c`
+
+- 显示：重复执行 次 如果 结束循环
+- 值输入：`nn`
+- 语句槽：`bb`
+- 生成代码：`bbfor (int index=0,index<+1,index++){if(){         break;} }`
+
+### `cc`
+
+- 显示：DFRobot_SYN6288合成语音
+- 值输入：`NAME`
+- 生成代码：`int j=0;for(int count=0,count<String().length(),count++){   char write_text=((char)(String().substring(j,count);   Serial.println(gbk.find_gbk(write_text));   j=count;`
+
+### `ccccc`
+
+- 自动包含：#include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"`
+
+### `draw_now`
+
+- 显示：显示状态栏 文本
+- 值输入：`NAME`
+- 生成代码：`screen.drawStatusBar();`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `jj`
+
+- 显示：初始化DFRobot_SYN6288(tx:PB_5,rx:PB_6)
+- 自动包含：#include  #include 
+- setup 注入：setPinFun(13,SECOND_FUNCTION); setPinFun(14,SECOND_FUNCTION);
+- 生成代码：`include_myLib_gbk_encoder#include"myLib/gbk_encoder.h"include_HardwareSerial#include"HardwareSerial.h"var_declare_GBK_Encoder gbk;GBK_Encoder gbk;setPinFun_13_SECOND_FUNCTIONsetPin`
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmm`
+
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include " from libs import lib
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)m*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = myl`
+
+### `n`
+
+- 显示：读取
+
+### `newbutton`
+
+- 显示：新建一个按钮 id 在X Y 高 长
+- 生成代码：`screen.createButton(,,,,);`
+
+### `newpross`
+
+- 显示：新建进度条 id x y w h
+- 生成代码：`screen.createProgressBar(,,,,);`
+
+### `newslide`
+
+- 显示：创造滑块 id x y w h
+- 生成代码：`screen.createSlider(,,,,);`
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `q`
+
+- 显示：等待(非阻塞) 毫秒
+- 生成代码：`int waitms=; int waitsetup=0; int wakeup=millis(); if(wakeup-waitsetup==waitms){   waitsetup=wakeup; }`
+
+### `read_slide`
+
+- 显示：读取滑块(0~100) id
+- 生成代码：`screen.getSliderValue()`
+
+### `readbutton`
+
+- 显示：获取按钮按下状态 id
+- 生成代码：`screen.isButtonPressed()`
+
+### `show_warring`
+
+- 显示：显示警告 文本
+- 值输入：`NAME`
+- 生成代码：`screen.showWarning();`
+
+### `ssss`
+
+
+### `updatepross`
+
+- 显示：更新进度条 id 进度
+- 值输入：`NAME`
+- 生成代码：`screen.updateProgressBar(,);`
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `write_serial`
+
+- 显示：向串口写入
+- 值输入：`NAME`
+- 生成代码：`screen.sendSerial();`
+
+### `writeqhcode`
+
+- 显示：显示二维码 文本 x y 边长
+- 生成代码：`screen.displayQRCode(,,,);`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+### `z`
+
+- 显示：请求天问AI内容 ESP_WIFI ssid password 请求内容
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：Serial=Serial；Serial1=Serial1；Serial2=Serial2
+- 自动包含：#include  #include 
+- setup 注入：wifi_
+- 生成代码：`include_myLib_cJSON#include"myLib/cJSON.h"include_myLib_ESP_WIFI#include"myLib/ESP_WIFI.h"def_char* extract_chinese_response_const char *json_ char *output_ int output_size) {     `
+
+## VL53L0X（id=598, v0.0.1, 适用: asr_pro）— 1 块
+
+### `vl53l0x_readrangesinglemillimeters`
+
+- 显示：VL53L0X读取测量结果 SDA SCL
+- 值输入：`SDA`, `SCL`
+- 自动包含：#include " VL53L0X vl53l0x_
+- setup 注入：vl53l0x_
+- 生成代码：`include_myLib_asr_VL53L0X#include "myLib/asr_VL53L0X.h"var_declare_VL53L0X vl53l0x____VL53L0X vl53l0x__(,);vl53l0x___beginvl53l0x__.begin();vl53l0x__.readRangeSingleMillimeters()`
+
+## WNIIC（id=483, v0.0.1, 适用: tw32f003/twen_asr/asr_pro/asr_mcu/ch32v003）— 6 块
+
+### `wniic_begin`
+
+- 显示：万能IIC 初始化 SDA SCL 设备地址 芯片型号
+- 值输入：`SDA`, `SCL`, `ADDR`
+- 下拉 `mcutype` 取值：tw32f0xx=_TW32F_；ch32v0xx=_CH32V_；asr=_ASR_PRO_
+- 自动包含：#include " #define 
+- 生成代码：`include_mylib_TW32f0xx_twwniic#include "mylib/TW32f0xx_twwniic.h"define_#definewniic.begin(,,);`
+
+### `wniic_read`
+
+- 显示：万能IIC 读数据 地址 长度 到
+- 值输入：`addr`, `length`
+- 生成代码：`wniic.read(,,);`
+
+### `wniic_read_one_byte`
+
+- 显示：万能IIC 读数据 地址
+- 值输入：`addr`
+- 生成代码：`wniic.read_one_byte()`
+
+### `wniic_twbuf`
+
+- 显示：万能IIC 初始化 数组 [ ]
+- 下拉 `types` 取值：无符号8位整数=uint8_t；有符号8位整数=int8_t；字符或字母=char
+- 生成代码：`var_declare_[][]`
+
+### `wniic_write`
+
+- 显示：万能IIC 写数据 地址 长度 从
+- 值输入：`addr`, `length`
+- 生成代码：`wniic.write(,,);`
+
+### `wniic_write_one_byte`
+
+- 显示：万能IIC 写数据 地址 数据
+- 值输入：`addr`, `data`
+- 生成代码：`wniic.write_one_byte(,);`
+
+## 获取脉冲宽度（id=577, v0.0.2, 适用: asr_pro）— 2 块
+
+### `pulsewidth_getwidth`
+
+- 显示：读PWM脉宽在 频率 引脚
+- 值输入：`FRQ`, `PIN`
+- 自动包含：#include "myLib/asr_pulsewidth.h" PulseWidth PulseWidth
+- 生成代码：`include_asr_pulsewidth#include "myLib/asr_pulsewidth.h"var_declare_PulseWidth_PulseWidth PulseWidth_();PulseWidth_.getWidth()`
+
+### `pulsewidth_getwidth_1`
+
+- 显示：读PWM脉宽在 频率 引脚
+- 值输入：`FRQ`, `PIN`
+- 自动包含：#include "myLib/asr_pulsewidth.h" PulseWidth PulseWidth
+- 生成代码：`include_asr_pulsewidth#include "myLib/asr_pulsewidth.h"var_declare_PulseWidth_PulseWidth PulseWidth_();PulseWidth_.getWidth()`
+
+## 天问（id=756, v0.13.8, 适用: asr_pro）— 33 块
+
+### `bb`
+
+- 显示：重复执行 如果 结束循环
+- 值输入：`n`
+- 语句槽：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`NAMEwhile(true){if(){         break;}   }mmmmfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `begin`
+
+- 显示：触控屏初始化(硬件SPI和CS:16,IRQ:17)
+- 自动包含：#include  TW_QTouchScreen screen;
+- setup 注入：screen.begin();
+- 生成代码：`include_QiHuTouchScreen#include<QiHuTouchScreen.h>var_declare_TW_QTouchScreen screen;TW_QTouchScreen screen;screen_beginscreen.begin();`
+
+### `c`
+
+- 显示：重复执行 次 如果 结束循环
+- 值输入：`nn`
+- 语句槽：`bb`
+- 生成代码：`bbfor (int index=0,index<+1,index++){if(){         break;} }`
+
+### `cc`
+
+- 显示：DFRobot_SYN6288合成语音
+- 值输入：`NAME`
+- 生成代码：`int j=0;for(int count=0,count<String().length(),count++){   char write_text=((char)(String().substring(j,count);   Serial.println(gbk.find_gbk(write_text));   j=count;`
+
+### `ccccc`
+
+- 自动包含：#include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"`
+
+### `draw_now`
+
+- 显示：显示状态栏 文本
+- 值输入：`NAME`
+- 生成代码：`screen.drawStatusBar();`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `jj`
+
+- 显示：初始化DFRobot_SYN6288(tx:PB_5,rx:PB_6)
+- 自动包含：#include  #include 
+- setup 注入：setPinFun(13,SECOND_FUNCTION); setPinFun(14,SECOND_FUNCTION);
+- 生成代码：`include_myLib_gbk_encoder#include"myLib/gbk_encoder.h"include_HardwareSerial#include"HardwareSerial.h"var_declare_GBK_Encoder gbk;GBK_Encoder gbk;setPinFun_13_SECOND_FUNCTIONsetPin`
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmm`
+
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include " from libs import lib
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)m*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = myl`
+
+### `n`
+
+- 显示：读取
+
+### `newbutton`
+
+- 显示：新建一个按钮 id 在X Y 高 长
+- 生成代码：`screen.createButton(,,,,);`
+
+### `newpross`
+
+- 显示：新建进度条 id x y w h
+- 生成代码：`screen.createProgressBar(,,,,);`
+
+### `newslide`
+
+- 显示：创造滑块 id x y w h
+- 生成代码：`screen.createSlider(,,,,);`
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `q`
+
+- 显示：等待(非阻塞) 毫秒
+- 生成代码：`int waitms=; int waitsetup=0; int wakeup=millis(); if(wakeup-waitsetup==waitms){   waitsetup=wakeup; }`
+
+### `read_slide`
+
+- 显示：读取滑块(0~100) id
+- 生成代码：`screen.getSliderValue()`
+
+### `readbutton`
+
+- 显示：获取按钮按下状态 id
+- 生成代码：`screen.isButtonPressed()`
+
+### `show_warring`
+
+- 显示：显示警告 文本
+- 值输入：`NAME`
+- 生成代码：`screen.showWarning();`
+
+### `ssss`
+
+
+### `twen`
+
+- 显示：请求天问AI内容 ESP_WIFI ssid password 内容
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：Serial=Serial；Serial1=Serial1；Serial2=Serial2
+- 自动包含：#include  #include 
+- setup 注入：wifi_
+- 生成代码：`include_myLib_cJSON#include"myLib/cJSON.h"include_myLib_ESP_WIFI#include"myLib/ESP_WIFI.h"def_char* extract_chinese_response_const char *json_ char *output_ int output_size) {     `
+
+### `updatepross`
+
+- 显示：更新进度条 id 进度
+- 值输入：`NAME`
+- 生成代码：`screen.updateProgressBar(,);`
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `write_serial`
+
+- 显示：向串口写入
+- 值输入：`NAME`
+- 生成代码：`screen.sendSerial();`
+
+### `writeqhcode`
+
+- 显示：显示二维码 文本 x y 边长
+- 生成代码：`screen.displayQRCode(,,,);`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+## DNN类别（ASREASY专用）（id=782, v0.0.1, 适用: asr_pro/asreasy）— 1 块
 
 ### `asr_dnn_asreasy`
 
@@ -6289,7 +7143,994 @@
 - 自动包含：//{DNN:
 - 生成代码：`var_declare_DNN_type//{DNN:}`
 
-## ILI9341（id=989, v0.0.3）— 22 块
+## PCA9554扩展引脚库（id=637, v0.0.1, 适用: asr_pro）— 4 块
+
+### `pca9554_digitalread`
+
+- 显示：PCA9554 SDA SCL 读引脚
+- 值输入：`sda`, `scl`
+- 下拉 `pin` 取值：0=0；1=1；2=2；3=3；4=4；5=5；6=6；7=7
+- 生成代码：`pca9554__.digitalread()`
+
+### `pca9554_digitalwrite`
+
+- 显示：PCA9554 SDA SCL 写引脚 为
+- 值输入：`sda`, `scl`
+- 下拉 `pin` 取值：0=0；1=1；2=2；3=3；4=4；5=5；6=6；7=7
+- 下拉 `value` 取值：低=0；高=1
+- 生成代码：`pca9554__.digitalwrite(,);`
+
+### `pca9554_init`
+
+- 显示：PCA9554初始化 SDA SCL
+- 值输入：`sda`, `scl`
+- 自动包含：#include " PCA9554 
+- 生成代码：`include_myLib_asr_pca9554#include "myLib/asr_pca9554.h"var_declare_PCA9554pca9554____PCA9554pca9554__(,);pca9554__.begin();`
+
+### `pca9554_pinmode`
+
+- 显示：PCA9554 引脚模式 SDA SCL 0 1 2
+- 值输入：`sda`, `scl`
+- 生成代码：`TRUETRUETRUETRUETRUETRUETRUETRUEpca9554__.setPinMode(,,,,,,,);`
+
+## 文本处理（id=745, v0.0.3, 适用: twen_asr/asr_pro）— 1 块
+
+### `wenbensr`
+
+- 显示：wwwbbb
+- 值输入：`wenben`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_asr_ds18b20#include "myLib/asr_ds18b20.h"var_declare_String wwwbbb;uint16_t bucang;char dddd[240];String wwwbbb;uint16_t bucang;char dddd[`
+
+## i2s全双工（id=758, v0.7, 适用: tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x/custom_51）— 47 块
+
+### `bb`
+
+- 显示：重复执行 如果 结束循环
+- 值输入：`n`
+- 语句槽：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`NAMEwhile(true){if(){         break;}   }mmmmfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `begin`
+
+- 显示：触控屏初始化(硬件SPI和CS:16,IRQ:17)
+- 自动包含：#include  TW_QTouchScreen screen;
+- setup 注入：screen.begin();
+- 生成代码：`include_QiHuTouchScreen#include<QiHuTouchScreen.h>var_declare_TW_QTouchScreen screen;TW_QTouchScreen screen;screen_beginscreen.begin();`
+
+### `c`
+
+- 显示：重复执行 次 如果 结束循环
+- 值输入：`nn`
+- 语句槽：`bb`
+- 生成代码：`bbfor (int index=0,index<+1,index++){if(){         break;} }`
+
+### `cc`
+
+- 显示：DFRobot_SYN6288合成语音
+- 值输入：`NAME`
+- 生成代码：`int j=0;for(int count=0,count<String().length(),count++){   char write_text=((char)(String().substring(j,count);   Serial.println(gbk.find_gbk(write_text));   j=count;`
+
+### `ccccc`
+
+- 自动包含：#include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"`
+
+### `draw_now`
+
+- 显示：显示状态栏 文本
+- 值输入：`NAME`
+- 生成代码：`screen.drawStatusBar();`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `fier`
+
+- 显示：从文件 读取内容
+- 生成代码：`.read()`
+
+### `file`
+
+- 显示：文件 写入
+- 值输入：`NAME`
+- 生成代码：`.print()`
+
+### `fileclose`
+
+- 显示：关闭文件
+- 生成代码：`.close();`
+
+### `filename`
+
+- 显示：声明文件指针 为
+- 值输入：`NAME`
+- 生成代码：`File=`
+
+### `fileread`
+
+- 显示：打开文件 文件名 为
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：读=；写=,FILE_WRITE
+- 自动包含：#include 
+- setup 注入：while(!SPIFFS.begin(true)){}
+- 生成代码：`include_SPIFFS#include<SPIFFS.h>while_!SPIFFS_begin_true)){}while(!SPIFFS.begin(true)){}SPIFFS.open()`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `i2s`
+
+- 显示：i2s全双工初始化
+- 自动包含：#include 
+- 生成代码：`include_myLib_i2s_TW_I2S#include"myLib/i2s/TW_I2S.h"TW_I2S.i2s_init();`
+
+### `i2sb`
+
+- 显示：i2s开始播放
+- 生成代码：`TW_I2S.i2s_start_playing()`
+
+### `i2sd`
+
+- 显示：i2s开始录音
+- 生成代码：`TW_I2S.i2s_start_recording()`
+
+### `i2sg`
+
+- 显示：i2s结束录音
+- 生成代码：`TW_I2S.i2s_stop_recording()`
+
+### `i2sh`
+
+- 显示：i2s读取数据 缓冲器 大小
+- 生成代码：`TW_I2S.i2s_read(,)`
+
+### `i2sl`
+
+- 显示：i2s停止播放
+- 生成代码：`TW_I2S.i2s_stop_playing();`
+
+### `i2sp`
+
+- 显示：i2s写入 缓冲器 大小
+- 生成代码：`TW_I2S.i2s_write(,)`
+
+### `i2sz`
+
+- 显示：i2s关闭
+- 生成代码：`TW_I2S.i2s_end();`
+
+### `jj`
+
+- 显示：初始化DFRobot_SYN6288(tx:PB_5,rx:PB_6)
+- 自动包含：#include  #include 
+- setup 注入：setPinFun(13,SECOND_FUNCTION); setPinFun(14,SECOND_FUNCTION);
+- 生成代码：`include_myLib_gbk_encoder#include"myLib/gbk_encoder.h"include_HardwareSerial#include"HardwareSerial.h"var_declare_GBK_Encoder gbk;GBK_Encoder gbk;setPinFun_13_SECOND_FUNCTIONsetPin`
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmm`
+
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include " from libs import lib
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)m*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = myl`
+
+### `n`
+
+- 显示：读取
+
+### `newbutton`
+
+- 显示：新建一个按钮 id 在X Y 高 长
+- 生成代码：`screen.createButton(,,,,);`
+
+### `newpross`
+
+- 显示：新建进度条 id x y w h
+- 生成代码：`screen.createProgressBar(,,,,);`
+
+### `newslide`
+
+- 显示：创造滑块 id x y w h
+- 生成代码：`screen.createSlider(,,,,);`
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `q`
+
+- 显示：等待(非阻塞) 毫秒
+- 生成代码：`int waitms=; int waitsetup=0; int wakeup=millis(); if(wakeup-waitsetup==waitms){   waitsetup=wakeup; }`
+
+### `read_slide`
+
+- 显示：读取滑块(0~100) id
+- 生成代码：`screen.getSliderValue()`
+
+### `readbutton`
+
+- 显示：获取按钮按下状态 id
+- 生成代码：`screen.isButtonPressed()`
+
+### `show_warring`
+
+- 显示：显示警告 文本
+- 值输入：`NAME`
+- 生成代码：`screen.showWarning();`
+
+### `ssss`
+
+
+### `twen`
+
+- 显示：请求天问AI内容 ESP_WIFI ssid password 内容
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：Serial=Serial；Serial1=Serial1；Serial2=Serial2
+- 自动包含：#include  #include 
+- setup 注入：wifi_
+- 生成代码：`include_myLib_cJSON#include"myLib/cJSON.h"include_myLib_ESP_WIFI#include"myLib/ESP_WIFI.h"def_char* extract_chinese_response_const char *json_ char *output_ int output_size) {     `
+
+### `updatepross`
+
+- 显示：更新进度条 id 进度
+- 值输入：`NAME`
+- 生成代码：`screen.updateProgressBar(,);`
+
+### `v`
+
+- 值输入：`NAME`
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `write_serial`
+
+- 显示：向串口写入
+- 值输入：`NAME`
+- 生成代码：`screen.sendSerial();`
+
+### `writeqhcode`
+
+- 显示：显示二维码 文本 x y 边长
+- 生成代码：`screen.displayQRCode(,,,);`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+## lm35温度（id=752, v0.9, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x/custom_51）— 16 块
+
+### `begin`
+
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include "
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)`
+
+### `n`
+
+- 显示：读取
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `ssss`
+
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `x`
+
+- 显示：LM35温度转换公式 ADC值
+- 值输入：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()mmSyn.Delay_To_Say_Fineshed()`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+## 激光测距TOF250_IIC库（id=657, v0.0.1, 适用: asr_pro）— 1 块
+
+### `tof250_iic_getdist`
+
+- 显示：获得TOF250距离 I2C
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+## ✍补充库✌（id=958, v6.6.6, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x/custom_51/stc32g144k/apm32f103）— 15 块
+
+### `block_define_int`
+
+- 显示：✍注释✌// 声明 为 初始化✍执行
+
+### `block_include_int`
+
+- 显示：✍注释✌//
+
+### `block_include_sys_int`
+
+- 显示：✍注释✌// #include  < .h>
+
+### `break_int`
+
+- 下拉 `yu` 取值：ʚ♡ɞ continue；开始下一次的循环,结束本次循环 ʚ♡ɞ=continue；ʚ♡ɞ break；本结构体终止循环,直接跳出循环 ʚ♡ɞ=break；ʚ♡ɞ return；无值函数到此处结束并退出,有值函数到此处结束并返零退出 ʚ♡ɞ=return
+- 生成代码：`;//放在判断语句的结构里作为语句的跳出和下一次的开始。`
+
+### `define_int`
+
+- 显示：✍注释✌// 声明 为 初始化✍执行
+- 生成代码：`TRUE`
+
+### `for_int`
+
+- 显示：ʚ♡ɞ   for✍循环的条件 [ 初始值 退出条件值 更换值 ] ʚ♡ɞ 执行✍
+- 值输入：`yu`, `jun`, `wei`
+- 语句槽：`NAME`
+- 生成代码：`NAMEfor () {}`
+
+### `fuzhi`
+
+- 显示：变量  
+- 值输入：`jun`
+- 下拉 `wei` 取值：赋值为= = ；+= + ；-= - ；×= * ；÷= / ；=== == ；≠= != ；<= < ；≤= <= ；>= > ；≥= >= ；&= & ；|= | ；^= ^ ；>>= >> ；<<= << ；且= && ；或= || 
+
+### `include_int`
+
+- 显示：✍注释✌//
+- 生成代码：`TRUE`
+
+### `include_sys_int`
+
+- 显示：✍注释✌// #include  < .h>
+- 生成代码：`TRUE`
+
+### `io_int`
+
+- 显示：✍注释✌// 声明 选定引脚为 引脚模式为 并 初始化✍执行
+- 值输入：`PIN`
+- 下拉 `IO` 取值：双向IO口=双向IO口/M1&=~//M0&=~/；高阻输入口=高阻输入口/M1|=)//M0&=~/；推挽输出口=推挽输出口/M1&=~//M0|=(/；开漏输出口=开漏输出口/M1|=)//M0|=(/
+- 生成代码：`TRUETRUE`
+
+### `kong`
+
+- 显示：㊙
+
+### `quanju_int`
+
+- 显示：ʚ♡ɞ \t全局宏定义容器ʚ♡ɞ 使用 < > 包含的头文件时:编译器会先进入到软件安装包里的文件夹处开始搜索这个头文件 #include < .h> 使用“ ”包含的头文件时:编译器会先进入到当前工程所在的文件夹处开始搜索这个头文件
+- 语句槽：`QH`
+- 自动包含：#include " #include <
+- 生成代码：`TRUETRUEQHQHinclude_intKUMZSDYTRUEinclude_h_#include ".h" //include_sys_intKUMZSDYTRUEinclude_sys_#include <.h> //block_include_intKUMZSinclude_h_#include ".h" //block_include_sys_`
+
+### `shuzu_i`
+
+- 显示：✍语句后方注释✌// ʚ♡ɞ [ ] ʚ♡ɞ 从｛ ｝创建
+- 下拉 `yu` 取值：ʚ♡ɞ 子函数内部静态数组声明 ʚ♡ɞ=static；ʚ♡ɞ 子函数内部数组声明 ʚ♡ɞ=
+- 下拉 `JC` 取值：ʚ♡ɞ data ʚ♡ɞ= ；ʚ♡ɞ code ʚ♡ɞ= code ；ʚ♡ɞ xdata ʚ♡ɞ= xdata 
+- 下拉 `SZ` 取值：ʚ♡ɞ 无符号8位整数_0~255 ʚ♡ɞ=uint8 ；ʚ♡ɞ 无符号16位整数_0~65535 ʚ♡ɞ=uint16 ；ʚ♡ɞ 无符号32位整数_0~4294967295 ʚ♡ɞ=uint32 ；ʚ♡ɞ 8位整数_-128~+127 ʚ♡ɞ=int8 ；ʚ♡ɞ 16位整数_-32768~+32767 ʚ♡ɞ=int16 ；ʚ♡ɞ 32位整数_-2147483648~+2147483647 ʚ♡ɞ=int32 ；ʚ♡ɞ 浮点数_±1.175494E-38~±3.402823E+38 ʚ♡ɞ=float ；ʚ♡ɞ 比特_0~1 ʚ♡ɞ=bit 
+- 生成代码：`[]={};//`
+
+### `shuzu_int`
+
+- 显示：✍语句后方注释✌// ʚ♡ɞ 行数 [ ] 列数 [ ] ʚ♡ɞ 从｛
+- 下拉 `MSZ` 取值：ʚ♡ɞ 子函数内部静态数组声明 ʚ♡ɞ=static；ʚ♡ɞ 子函数内部数组声明 ʚ♡ɞ=
+- 下拉 `JC` 取值：ʚ♡ɞ data ʚ♡ɞ= ；ʚ♡ɞ code ʚ♡ɞ= code ；ʚ♡ɞ xdata ʚ♡ɞ= xdata 
+- 下拉 `SZ` 取值：ʚ♡ɞ 无符号8位整数_0~255 ʚ♡ɞ=uint8 ；ʚ♡ɞ 无符号16位整数_0~65535 ʚ♡ɞ=uint16 ；ʚ♡ɞ 无符号32位整数_0~4294967295 ʚ♡ɞ=uint32 ；ʚ♡ɞ 8位整数_-128~+127 ʚ♡ɞ=int8 ；ʚ♡ɞ 16位整数_-32768~+32767 ʚ♡ɞ=int16 ；ʚ♡ɞ 32位整数_-2147483648~+2147483647 ʚ♡ɞ=int32 ；ʚ♡ɞ 浮点数_±1.175494E-38~±3.402823E+38 ʚ♡ɞ=float ；ʚ♡ɞ 比特_0~1 ʚ♡ɞ=bit 
+- 生成代码：`[][]={};//`
+
+### `static_int`
+
+- 显示：✍语句后方注释✌// 变量 赋值为
+- 值输入：`yu`
+- 下拉 `MSM` 取值：ʚ♡ɞ 子函数内部静态变量声明 ʚ♡ɞ=static；ʚ♡ɞ 子函数内部变量声明 ʚ♡ɞ=
+- 下拉 `JC` 取值：ʚ♡ɞ data ʚ♡ɞ= ；ʚ♡ɞ code ʚ♡ɞ= code ；ʚ♡ɞ xdata ʚ♡ɞ= xdata 
+- 下拉 `SZ` 取值：ʚ♡ɞ 无符号8位整数_0~255 ʚ♡ɞ=uint8 ；ʚ♡ɞ 无符号16位整数_0~65535 ʚ♡ɞ=uint16 ；ʚ♡ɞ 无符号32位整数_0~4294967295 ʚ♡ɞ=uint32 ；ʚ♡ɞ 8位整数_-128~+127 ʚ♡ɞ=int8 ；ʚ♡ɞ 16位整数_-32768~+32767 ʚ♡ɞ=int16 ；ʚ♡ɞ 32位整数_-2147483648~+2147483647 ʚ♡ɞ=int32 ；ʚ♡ɞ 浮点数_±1.175494E-38~±3.402823E+38 ʚ♡ɞ=float ；ʚ♡ɞ 比特_0~1 ʚ♡ɞ=bit 
+- 生成代码：`=//`
+
+## mpu6050（id=729, v0.01, 适用: asr_pro）— 2 块
+
+### `mpu6050_init`
+
+- 显示：mpu6050初始化
+- 自动包含：#include "
+- 生成代码：`include_wire_lib#include <Wire.h>#include "wire_lib#include <Wire.h>"var_declare_`
+
+### `mpu6050_read`
+
+- 显示：读取
+- 值输入：`_`
+- 下拉 `AXIS` 取值：X轴=AcX；Y轴=AcY；Z轴=AcZ
+- 自动包含：#define 
+- 生成代码：`var_declare_define_#define`
+
+## MAX6675（id=597, v0.0.1, 适用: asr_pro）— 3 块
+
+### `max6675_read_reg_`
+
+- 显示：MAX6675读取原始数据
+- 自动包含：#include "
+- 生成代码：`include_myLib_asr_MAX6675#include "myLib/asr_MAX6675.h"max6675.read_reg()`
+
+### `max6675_read_temp_`
+
+- 显示：MAX6675读取温度
+- 自动包含：#include "
+- 生成代码：`include_myLib_asr_MAX6675#include "myLib/asr_MAX6675.h"max6675.read_temp()`
+
+### `max6675_softspi_init_`
+
+- 显示：MAX6675初始化（软件SPI） SO SCK CS
+- 值输入：`SO`, `SCK`, `CS`
+- 自动包含：#include " MAX6675 max6675(
+- 生成代码：`include_myLib_asr_MAX6675#include "myLib/asr_MAX6675.h"var_declare_MAX6675 max6675___MAX6675 max6675(,,);max6675.begin();`
+
+## MAX31865（id=607, v0.0.1, 适用: asr_pro）— 9 块
+
+### `max31865_autoconvert`
+
+- 显示：MAX31865设置自动转换模式
+- 下拉 `b` 取值：不使能=false；使能=true
+- 自动包含：#include "
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"max31865.autoConvert();`
+
+### `max31865_clearfault`
+
+- 显示：MAX31865清除所有故障状态
+- 自动包含：#include "
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"max31865.clearFault();`
+
+### `max31865_enable50hz`
+
+- 显示：MAX31865过滤掉 及其谐波噪声
+- 下拉 `b` 取值：50Hz=true；60Hz=false
+- 自动包含：#include "
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"max31865.enable50Hz();`
+
+### `max31865_enablebias`
+
+- 显示：MAX31865使能VBIAS
+- 下拉 `b` 取值：使能=true；不使能=false
+- 自动包含：#include "
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"max31865.enableBias();`
+
+### `max31865_readfault`
+
+- 显示：MAX31865读故障状态
+- 自动包含：#include "
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"max31865.readFault()`
+
+### `max31865_readrtd`
+
+- 显示：MAX31865读取RTD值
+- 自动包含：#include "
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"max31865.readRTD()`
+
+### `max31865_setwires`
+
+- 显示：MAX31865设置RTD接线方式
+- 下拉 `wires` 取值：MAX31865_2WIRE=MAX31865_2WIRE；MAX31865_3WIRE=MAX31865_3WIRE；MAX31865_4WIRE=MAX31865_4WIRE
+- 自动包含：#include "
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"max31865.setWires();`
+
+### `max31865_softspi_init`
+
+- 显示：MAX31865初始化（软件SPI） CS SI SO CLK
+- 值输入：`CS`, `SI`, `SO`, `CLK`
+- 自动包含：#include " MAX31865 max31865(
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"var_declare_MAX31865 max31865____MAX31865 max31865(,,,);max31865.begin();`
+
+### `max31865_temperature`
+
+- 显示：MAX31865从RTD中读出温度 标称电阻 匹配参考电阻
+- 值输入：`RTDnominal`, `refResistor`
+- 自动包含：#include "
+- 生成代码：`include_myLib\\asr_MAX31865#include "myLib\\asr_MAX31865.h"max31865.temperature(,)`
+
+## 字符串工具（id=835, v0.0.2, 适用: asr_pro/asr_mcu）— 7 块
+
+### `data_blank`
+
+- 显示：字符串 没有内容
+- 值输入：`input_string`
+- 生成代码：`.trim().length() == 0`
+
+### `data_contains`
+
+- 显示：字符串 含有
+- 值输入：`input_string`, `target_string`
+- 生成代码：`.indexOf(, 0) != -1`
+
+### `data_empty`
+
+- 显示：字符串 为空
+- 值输入：`input_string`
+- 生成代码：`.length() == 0`
+
+### `data_split_string_by_delimiter`
+
+- 显示：对字符串 通过（分隔符） 分割为动态数组
+- 值输入：`input_string`, `delimiter`
+- 自动包含：#include "
+- 生成代码：`include_stringutil#include "stringutil.h"SplitStringByDelimiter(,)`
+
+### `data_sub_string`
+
+- 显示：裁剪字符串 索引范围从 开始到结束
+- 值输入：`input_string`, `start_index`
+- 生成代码：`.substring()`
+
+### `data_sub_string_rannge`
+
+- 显示：裁剪字符串 索引范围从 开始到 结束
+- 值输入：`input_string`, `start_index`, `end_index`
+- 生成代码：`.substring(,)`
+
+### `fun_trim_string`
+
+- 显示：去除两端空格
+- 值输入：`input_string`
+- 生成代码：`.trim();`
+
+## pca9685（id=687, v0.0.2, 适用: asr_pro）— 1 块
+
+### `pca9685`
+
+- 显示：PCA9685
+- 自动包含：#include "
+- 生成代码：`include_myLib_asrpro_pca9865#include "myLib/asrpro_pca9865.h"`
+
+## 定时器_ASR（id=147, v0.0.3, 适用: twen_asr/asr_pro）— 5 块
+
+### `tim_attachinterrupt`
+
+- 显示：定时器 设置每隔 执行
+- 值输入：`TIME`
+- 语句槽：`DO`
+- 下拉 `tim_select` 取值：0=0；1=1；2=2；3=3
+- 下拉 `UNIT` 取值：秒=1000000；毫秒=1000；微秒=1
+- 自动包含：#include "myLib/asr_hwtimer.h"
+- setup 注入：TIM_attachInterrupt
+- 生成代码：`DOinclude_asr_hwtimer#include "myLib/asr_hwtimer.h"*TIM_attachInterrupt_void() {}TIM_attachInterrupt(TIMER,,);`
+
+### `tim_detachinterrupt`
+
+- 显示：TIM定时器 复位
+- 下拉 `tim_select` 取值：0=0；1=1；2=2；3=3
+- 自动包含：#include "myLib/asr_hwtimer.h"
+- 生成代码：`include_asr_hwtimer#include "myLib/asr_hwtimer.h"TIM_detachInterrupt(TIMER);`
+
+### `tim_disable`
+
+- 显示：定时器 关闭
+- 下拉 `tim_select` 取值：0=0；1=1；2=2；3=3
+- 自动包含：#include "myLib/asr_hwtimer.h"
+- 生成代码：`include_asr_hwtimer#include "myLib/asr_hwtimer.h"TIM_Disable(TIMER);`
+
+### `tim_duty_updata`
+
+- 显示：定时器 更新定时时间
+- 值输入：`TIME`
+- 下拉 `tim_select` 取值：0=0；1=1；2=2；3=3
+- 下拉 `UNIT` 取值：秒=1000000；毫秒=1000；微秒=1
+- 自动包含：#include "myLib/asr_hwtimer.h"
+- 生成代码：`include_asr_hwtimer#include "myLib/asr_hwtimer.h"*TIM_Duty_Updata(TIMER,);`
+
+### `tim_enable`
+
+- 显示：定时器 启动
+- 下拉 `tim_select` 取值：0=0；1=1；2=2；3=3
+- 自动包含：#include "myLib/asr_hwtimer.h"
+- 生成代码：`include_asr_hwtimer#include "myLib/asr_hwtimer.h"TIM_Enable(TIMER);`
+
+## 不用返回值（id=757, v0.13.8, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asr_mcu/ch32v103/ch32v003/ch57x/custom_51）— 34 块
+
+### `bb`
+
+- 显示：重复执行 如果 结束循环
+- 值输入：`n`
+- 语句槽：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`NAMEwhile(true){if(){         break;}   }mmmmfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `begin`
+
+- 显示：触控屏初始化(硬件SPI和CS:16,IRQ:17)
+- 自动包含：#include  TW_QTouchScreen screen;
+- setup 注入：screen.begin();
+- 生成代码：`include_QiHuTouchScreen#include<QiHuTouchScreen.h>var_declare_TW_QTouchScreen screen;TW_QTouchScreen screen;screen_beginscreen.begin();`
+
+### `c`
+
+- 显示：重复执行 次 如果 结束循环
+- 值输入：`nn`
+- 语句槽：`bb`
+- 生成代码：`bbfor (int index=0,index<+1,index++){if(){         break;} }`
+
+### `cc`
+
+- 显示：DFRobot_SYN6288合成语音
+- 值输入：`NAME`
+- 生成代码：`int j=0;for(int count=0,count<String().length(),count++){   char write_text=((char)(String().substring(j,count);   Serial.println(gbk.find_gbk(write_text));   j=count;`
+
+### `ccccc`
+
+- 自动包含：#include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"`
+
+### `draw_now`
+
+- 显示：显示状态栏 文本
+- 值输入：`NAME`
+- 生成代码：`screen.drawStatusBar();`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `jj`
+
+- 显示：初始化DFRobot_SYN6288(tx:PB_5,rx:PB_6)
+- 自动包含：#include  #include 
+- setup 注入：setPinFun(13,SECOND_FUNCTION); setPinFun(14,SECOND_FUNCTION);
+- 生成代码：`include_myLib_gbk_encoder#include"myLib/gbk_encoder.h"include_HardwareSerial#include"HardwareSerial.h"var_declare_GBK_Encoder gbk;GBK_Encoder gbk;setPinFun_13_SECOND_FUNCTIONsetPin`
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmm`
+
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include " from libs import lib
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)m*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = myl`
+
+### `n`
+
+- 显示：读取
+
+### `newbutton`
+
+- 显示：新建一个按钮 id 在X Y 高 长
+- 生成代码：`screen.createButton(,,,,);`
+
+### `newpross`
+
+- 显示：新建进度条 id x y w h
+- 生成代码：`screen.createProgressBar(,,,,);`
+
+### `newslide`
+
+- 显示：创造滑块 id x y w h
+- 生成代码：`screen.createSlider(,,,,);`
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `q`
+
+- 显示：等待(非阻塞) 毫秒
+- 生成代码：`int waitms=; int waitsetup=0; int wakeup=millis(); if(wakeup-waitsetup==waitms){   waitsetup=wakeup; }`
+
+### `read_slide`
+
+- 显示：读取滑块(0~100) id
+- 生成代码：`screen.getSliderValue()`
+
+### `readbutton`
+
+- 显示：获取按钮按下状态 id
+- 生成代码：`screen.isButtonPressed()`
+
+### `show_warring`
+
+- 显示：显示警告 文本
+- 值输入：`NAME`
+- 生成代码：`screen.showWarning();`
+
+### `ssss`
+
+
+### `twen`
+
+- 显示：请求天问AI内容 ESP_WIFI ssid password 内容
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：Serial=Serial；Serial1=Serial1；Serial2=Serial2
+- 自动包含：#include  #include 
+- setup 注入：wifi_
+- 生成代码：`include_myLib_cJSON#include"myLib/cJSON.h"include_myLib_ESP_WIFI#include"myLib/ESP_WIFI.h"def_char* extract_chinese_response_const char *json_ char *output_ int output_size) {     `
+
+### `updatepross`
+
+- 显示：更新进度条 id 进度
+- 值输入：`NAME`
+- 生成代码：`screen.updateProgressBar(,);`
+
+### `v`
+
+- 值输入：`NAME`
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `write_serial`
+
+- 显示：向串口写入
+- 值输入：`NAME`
+- 生成代码：`screen.sendSerial();`
+
+### `writeqhcode`
+
+- 显示：显示二维码 文本 x y 边长
+- 生成代码：`screen.displayQRCode(,,,);`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+## ASR_PRO_IO（id=304, v0.0.3, 适用: twen_asr/asr_pro）— 7 块
+
+### `asr_pro_io`
+
+- 下拉 `NAME` 取值：PA_0=PA_0；PA_1=PA_1；PA_2=PA_2；PA_3=PA_3；PA_4=PA_4；PA_5=PA_5；PA_6=PA_6；PA_7=PA_7；PB_0=PB_0；PB_1=PB_1；PB_2=PB_2；PB_3=PB_3；PB_4=PB_4；PB_5=PB_5；PB_6=PB_6；PB_7=PB_7；PC_0=PC_0；PC_1=PC_1；PC_2=PC_2；PC_3=PC_3；PC_4=PC_4；PC_5=PC_5；PD_0=PD_0；PD_1=PD_1；PD_2=PD_2；PD_3=PD_3；PD_4=PD_4
+
+### `asrpro_io_adio`
+
+- 显示：设置引脚 为
+- 下拉 `IO_NAME` 取值：PA_0=PA0；PA_1=PA1；PC_1=PC1；PC_2=PC2；PC_3=PC3；PC_4=PC4
+- 下拉 `MODE` 取值：数字引脚=DIGITAL_MODE；模拟引脚=ANALOG_MODE
+
+### `asrpro_io_direction`
+
+- 显示：设置引脚 为
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：输出=DPMU_IO_DIRECTION_OUTPUT；输入=DPMU_IO_DIRECTION_INPUT
+
+### `asrpro_io_driver_strength`
+
+- 显示：设置引脚 驱动
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：5ma输出=0；10ma输出=1；15ma输出=2；20ma输出=3
+
+### `asrpro_io_open_drain`
+
+- 显示：设置引脚 为
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：开漏有效=ENABLE ；开漏无效=DISABLE
+
+### `asrpro_io_pull`
+
+- 显示：设置引脚 为
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：上拉=DPMU_IO_PULL_UP；下拉=DPMU_IO_PULL_DOWN；上下拉无效=DPMU_IO_PULL_DISABLE
+
+### `asrpro_io_set`
+
+- 显示：设置引脚 复用功能为
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：FIRST_FUNCTION=FIRST_FUNCTION；SECOND_FUNCTION=SECOND_FUNCTION；THIRD_FUNCTION=THIRD_FUNCTION；FORTH_FUNCTION=FORTH_FUNCTION；FIFTH_FUNCTION=FIFTH_FUNCTION；SIXTH_FUNCTION=SIXTH_FUNCTION
+
+## 傅里叶转换（id=667, v0.0.1, 适用: asr_pro）— 1 块
+
+### `wood_fft`
+
+- 显示：傅里叶转换 输入数组(长度必须256)& 输出数组&
+- 值输入：`in_list`, `fft_list`
+- 自动包含：#include " uint8_t global_value;
+- setup 注入：myclass_
+- 生成代码：`include_myLib_fft#include "myLib/fft.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();myclass__initmyclass_.init();mycl`
+
+## 猜谜游戏（id=744, v0.01, 适用: asr_pro）— 3 块
+
+### `asr_keyword_detect`
+
+- 显示：天气
+- 值输入：`THRESHOLD`
+- 语句槽：`KEYWORD`
+- 自动包含：#include " #include "
+- 生成代码：`KEYWORDinclude_#include ""include_#include ""`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+- 自动包含：#include " #include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"include_import mylib#include "import mylib"var_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `riddle_game`
+
+- 显示：游戏互动
+- 语句槽：`NAME`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`NAMEdefine_#define MAX_RIDDLES 5#define#define MAX_RIDDLES 5include_#include <String.h>#include <stdlib.h>#include "#include <String.h>#include <stdlib.h>"var_declare___ 谜语结构体，存题目和`
+
+## 音量设置（id=846, v0.0.1, 适用: asr_pro）— 1 块
+
+### `setvolumemode`
+
+- 显示：设置音量模式
+- 下拉 `mode` 取值：轻柔=SOFT；中等=MEDIUM；最小=MIN
+- 自动包含：#include "volume_mode.h"
+- 生成代码：`include_volume_mode#include "volume_mode.h"setVolumeMode("");`
+
+## SC7A20H传感器库（id=749, v0.0.9, 适用: twen_asr/asr_pro）— 6 块
+
+### `get_x`
+
+- 显示：读X轴的值
+- 生成代码：`sc7a20h.data_x`
+
+### `get_y`
+
+- 显示：读Y轴的值
+- 生成代码：`sc7a20h.data_y`
+
+### `get_z`
+
+- 显示：读Z轴的值
+- 生成代码：`sc7a20h.data_z`
+
+### `sc7a20h_id`
+
+- 显示：读取传感器ID
+- 自动包含：#include "
+- 生成代码：`include_myLib_asr_sc7a20h#include "myLib/asr_sc7a20h.h"sc7a20h.SC7A20H_ReadID()`
+
+### `sc7a20h_init`
+
+- 显示：SC7A20H初始化 SDA SCL ADDR
+- 值输入：`sda`, `scl`, `addr`
+- 自动包含：#include " SC7A20H  sc7a20h(
+- 生成代码：`include_myLib_asr_sc7a20h#include "myLib/asr_sc7a20h.h"var_declare_SC7A20H  sc7a20h___SC7A20H  sc7a20h(,,);sc7a20h.SC7A20H_Driver_Init();`
+
+### `sc7a20h_readxyz`
+
+- 显示：读SC7A20H    XYZ值
+- 自动包含：#include "
+- 生成代码：`include_myLib_asr_sc7a20h#include "myLib/asr_sc7a20h.h"sc7a20h.SC7A20H_Get_XYZ();`
+
+## ILI9341（id=989, v0.0.3, 适用: asr_pro）— 22 块
 
 ### `ili9341_clear`
 
@@ -6449,4 +8290,838 @@
 - 下拉 `triangle_type` 取值：空心=draw；实心=fill
 - 自动包含：#include "
 - 生成代码：`include_myLib_asr_ili9341#include "myLib/asr_ili9341.h"tftlcd_ILI9341._triangle(,,,,,,);`
+
+## 传感器光敏噪声温湿度灰尘（id=901, v0.0.3, 适用: c51/stc12/stc15/stc8/stc16/stc32g/asr_pro）— 2 块
+
+### `cgq_init`
+
+- 显示：传感器初始化类型 在
+- 值输入：`ioinput`
+- 下拉 `type` 取值：DHT11=噪声传感器；光敏传感器=灰尘传感器
+- 自动包含：#define SENSOR_IO  #define SENSOR_IO_MODE {
+- 生成代码：`define_SENSOR_IO#define SENSOR_IOdefine_SENSOR_IO_MODE#define SENSOR_IO_MODE {M1&=~M0&=~;}//串口RX/TX引脚include_SoftwareSerial#include <SoftwareSerial.h>define_SS_BAUD#define SS_BAUD `
+
+### `dhtxx_read`
+
+- 显示：DHTXX读取
+- 下拉 `state` 取值：温度=temp；湿度=humidity
+- 自动包含：#include "mylib/dhtxx.h"
+- 生成代码：`include_dhtxx#include "mylib/dhtxx.h"dhtxx_read_()`
+
+## 动态数组集合（id=833, v0.0.3, 适用: asr_pro/asr_mcu）— 15 块
+
+### `data_vector_empty`
+
+- 显示：动态数组 为空
+- 自动包含：#include 
+- 生成代码：`include_vector>#include<vector>.empty()`
+
+### `data_vector_get`
+
+- 显示：动态数组 索引为 的元素
+- 值输入：`index`
+- 自动包含：#include 
+- 生成代码：`include_vector>#include<vector>[]`
+
+### `data_vector_get_from`
+
+- 显示：动态数组 的 元素
+- 下拉 `position` 取值：首个=front；末尾=back
+- 自动包含：#include 
+- 生成代码：`include_vector>#include<vector>()`
+
+### `data_vector_iterator_begin`
+
+- 显示：动态数组 起始迭代器
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.begin()`
+
+### `data_vector_iterator_end`
+
+- 显示：动态数组 末尾迭代器
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.end()`
+
+### `data_vector_length`
+
+- 显示：动态数组 的数量
+- 自动包含：#include 
+- 生成代码：`include_vector>#include<vector>.size()`
+
+### `declare_vector`
+
+- 显示：声明 是类型 的动态数组
+- 自动包含：#include 
+- 生成代码：`include_vector>#include<vector>std::vector<>`
+
+### `declare_vector_assignment`
+
+- 显示：声明 是类型 的动态数组并赋值为
+- 值输入：`assignment`
+- 自动包含：#include 
+- 生成代码：`include_vector>#include<vector>std::vector<>=`
+
+### `declare_vector_iterator_assignment`
+
+- 显示：声明 是动态数组 的 迭代器并赋值
+- 下拉 `iterator` 取值：起始=begin；末尾=end
+- 自动包含：#include 
+- 生成代码：`include_vector>#include<vector>auto=.();`
+
+### `fun_vector_add`
+
+- 显示：动态数组 添加元素
+- 值输入：`data`
+- 自动包含：#include 
+- 生成代码：`include_vector>#include<vector>.push_back();`
+
+### `fun_vector_clear`
+
+- 显示：清空动态数组
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.clear();`
+
+### `fun_vector_for`
+
+- 显示：遍历动态数组 并使用 作为遍历元素
+- 语句槽：`code`
+- 自动包含：#include 
+- 生成代码：`codeinclude_vector>#include<vector>for ( const auto &) {}`
+
+### `fun_vector_remove`
+
+- 显示：动态数组 移除索引为 的元素
+- 值输入：`index`
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.erase(.begin() +);`
+
+### `fun_vector_remove_end`
+
+- 显示：移除动态数组 最后元素
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>if (!.empty()) {.pop_back();}`
+
+### `fun_vector_remove_first`
+
+- 显示：移除动态数组 起始元素
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>if (!.empty()) {.erase(.begin()); }`
+
+## 状态位工具（id=836, v0.0.1, 适用: asr_pro/asr_mcu）— 6 块
+
+### `data_flag_has`
+
+- 显示：有 状态
+- 生成代码：`(&) ==`
+
+### `declare_flag_val_assignment`
+
+- 显示：声明 为状态 的第 个状态
+- 值输入：`bit`
+- 生成代码：`const auto=<<`
+
+### `declare_flag_var`
+
+- 显示：声明 为最多支持 个的状态类型
+- 下拉 `bit` 取值：8=8；16=16；32=32；64=64
+- 生成代码：`uint_t`
+
+### `declare_flag_var_assignment`
+
+- 显示：声明 为最多支持 个的状态类型并赋值为
+- 值输入：`value`
+- 下拉 `bit` 取值：8=8；16=16；32=32；64=64
+- 生成代码：`uint_t=`
+
+### `fun_flag_add`
+
+- 显示：添加 状态
+- 生成代码：`/=`
+
+### `fun_flag_remove`
+
+- 显示：移除 状态
+- 生成代码：`&=~`
+
+## TouchTFT（id=755, v0.10, 适用: asr_pro/asr_mcu）— 33 块
+
+### `bb`
+
+- 显示：重复执行 如果 结束循环
+- 值输入：`n`
+- 语句槽：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`NAMEwhile(true){if(){         break;}   }mmmmfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `begin`
+
+- 显示：触控屏初始化(硬件SPI和CS:16,IRQ:17)
+- 自动包含：#include  TW_QTouchScreen screen;
+- setup 注入：screen.begin();
+- 生成代码：`include_QiHuTouchScreen#include<QiHuTouchScreen.h>var_declare_TW_QTouchScreen screen;TW_QTouchScreen screen;screen_beginscreen.begin();`
+
+### `c`
+
+- 显示：重复执行 次 如果 结束循环
+- 值输入：`nn`
+- 语句槽：`bb`
+- 生成代码：`bbfor (int index=0,index<+1,index++){if(){         break;} }`
+
+### `cc`
+
+- 显示：DFRobot_SYN6288合成语音
+- 值输入：`NAME`
+- 生成代码：`int j=0;for(int count=0,count<String().length(),count++){   char write_text=((char)(String().substring(j,count);   Serial.println(gbk.find_gbk(write_text));   j=count;`
+
+### `ccccc`
+
+- 自动包含：#include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"`
+
+### `draw_now`
+
+- 显示：显示状态栏 文本
+- 值输入：`NAME`
+- 生成代码：`screen.drawStatusBar();`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `jj`
+
+- 显示：初始化DFRobot_SYN6288(tx:PB_5,rx:PB_6)
+- 自动包含：#include  #include 
+- setup 注入：setPinFun(13,SECOND_FUNCTION); setPinFun(14,SECOND_FUNCTION);
+- 生成代码：`include_myLib_gbk_encoder#include"myLib/gbk_encoder.h"include_HardwareSerial#include"HardwareSerial.h"var_declare_GBK_Encoder gbk;GBK_Encoder gbk;setPinFun_13_SECOND_FUNCTIONsetPin`
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmm`
+
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include " from libs import lib
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)m*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = myl`
+
+### `n`
+
+- 显示：读取
+
+### `newbutton`
+
+- 显示：新建一个按钮 id 在X Y 高 长
+- 生成代码：`screen.createButton(,,,,);`
+
+### `newpross`
+
+- 显示：新建进度条 id x y w h
+- 生成代码：`screen.createProgressBar(,,,,);`
+
+### `newslide`
+
+- 显示：创造滑块 id x y w h
+- 生成代码：`screen.createSlider(,,,,);`
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `q`
+
+- 显示：等待(非阻塞) 毫秒
+- 生成代码：`int waitms=; int waitsetup=0; int wakeup=millis(); if(wakeup-waitsetup==waitms){   waitsetup=wakeup; }`
+
+### `read_slide`
+
+- 显示：读取滑块(0~100) id
+- 生成代码：`screen.getSliderValue()`
+
+### `readbutton`
+
+- 显示：获取按钮按下状态 id
+- 生成代码：`screen.isButtonPressed()`
+
+### `show_warring`
+
+- 显示：显示警告 文本
+- 值输入：`NAME`
+- 生成代码：`screen.showWarning();`
+
+### `ssss`
+
+
+### `updatepross`
+
+- 显示：更新进度条 id 进度
+- 值输入：`NAME`
+- 生成代码：`screen.updateProgressBar(,);`
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `write_serial`
+
+- 显示：向串口写入
+- 值输入：`NAME`
+- 生成代码：`screen.sendSerial();`
+
+### `writeqhcode`
+
+- 显示：显示二维码 文本 x y 边长
+- 生成代码：`screen.displayQRCode(,,,);`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+### `z`
+
+- 显示：请求天问AI内容 ESP_WIFI ssid password 请求内容
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：Serial=Serial；Serial1=Serial1；Serial2=Serial2
+- 自动包含：#include  #include 
+- setup 注入：wifi_
+- 生成代码：`include_myLib_cJSON#include"myLib/cJSON.h"include_myLib_ESP_WIFI#include"myLib/ESP_WIFI.h"def_char* extract_chinese_response_const char *json_ char *output_ int output_size) {     `
+
+## 映射表集合（id=834, v0.0.1, 适用: asr_pro/asr_mcu）— 13 块
+
+### `data_map_count`
+
+- 显示：映射表 中存在键为 的元素
+- 值输入：`key`
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.count() > 0`
+
+### `data_map_empty`
+
+- 显示：映射表 为空
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.empty()`
+
+### `data_map_get`
+
+- 显示：映射表 键为 的元素
+- 值输入：`key`
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>[]`
+
+### `data_map_iterator`
+
+- 显示：映射表 的 迭代器
+- 下拉 `type` 取值：起始=begin；末尾=end
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.()`
+
+### `data_map_length`
+
+- 显示：映射表 的数量
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.size()`
+
+### `declare_map_iterator_assignment`
+
+- 显示：声明 是映射表 的 迭代器并赋值
+- 下拉 `type` 取值：起始=begin；末尾=end
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>auto &=.();`
+
+### `declare_map_var`
+
+- 显示：声明 是键类型为 值类型为 的映射表
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>std::map<,>`
+
+### `declare_map_var_assignment`
+
+- 显示：声明 是键类型为 值类型为 的映射表并赋值为
+- 值输入：`value`
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>std::map<,>=`
+
+### `fun_map_add`
+
+- 显示：映射表 添加键为 值为 的元素
+- 值输入：`key`, `value`
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>[] =`
+
+### `fun_map_for`
+
+- 显示：遍历映射表 ，使用 为键， 为值
+- 语句槽：`code`
+- 自动包含：#include 
+- 生成代码：`codeinclude_map>#include<map>for (const auto &_pair :) {\tconst auto=_pair.first;\tconst auto= _pair.second;}`
+
+### `map_clear`
+
+- 显示：清空映射表
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.clear();`
+
+### `map_remove`
+
+- 显示：映射表 删除键为 的元素
+- 值输入：`key`
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.erase();`
+
+### `map_remove_iterator`
+
+- 显示：映射表 删除迭代器为 的元素
+- 值输入：`iterator`
+- 自动包含：#include 
+- 生成代码：`include_map>#include<map>.erase();`
+
+## MLX90614红外测温传感器（id=881, v1.0.0, 适用: asr_pro）— 2 块
+
+### `mlx90614_get_temp`
+
+- 显示：MLX90614红外测温传感器 
+- 下拉 `temp` 取值：目标物体温度(℃)=readTobj1()；周围环境温度(℃)=readTa()
+- 生成代码：`mlx.`
+
+### `mlx90614_init`
+
+- 显示：MLX90614 红外测温传感器初始化 SDA SCL
+- 值输入：`SDA`, `SCL`
+- 自动包含：#include  MLX90614 mlx;
+- setup 注入：mlx.begin(
+- 生成代码：`include_mlx90614#include<mlx90614.h>var_declare_MLX90614 mlx;MLX90614 mlx;mlx_begin__mlx.begin(,);`
+
+## sht40（id=734, v0.0.2, 适用: asr_pro）— 1 块
+
+### `sht40`
+
+- 显示：SHT40模块初始化 SDA SCL 温度变量 湿度变量 执行间隔(毫秒)
+- 值输入：`PIN`, `PIN1`, `wd`, `sd`, `sj`
+- 语句槽：`NAME`
+- 自动包含：#include " float 
+- setup 注入：sht40.begin();\n
+- 生成代码：`NAMEinclude_myLib_asr_sht40#include "myLib/asr_sht40.h"var_declare_float= 0_0;float= 0.0;var_declare_float= 0_0;float= 0.0;var_declare_SHT40SHT40__)SHT40SHT40(,)sht40_begin_);sht40`
+
+## JX90614红外测温传感器（id=847, v0.0.1, 适用: asr_pro）— 2 块
+
+### `jx90614_get_temp`
+
+- 显示：JX90614红外测温传感器 
+- 下拉 `temp` 取值：目标物体温度(℃)=getObjectTemp()；周围环境温度(℃)=getAmbientTemp()
+- 生成代码：`JX.`
+
+### `jx90614_init`
+
+- 显示： JX90614 红外测温传感器初始化 SDA SCL
+- 值输入：`SDA`, `SCL`
+- 自动包含：#include  JX90614 JX = JX90614(
+- setup 注入：JX.begin();
+- 生成代码：`include_JX90614#include<JX90614.h>var_declare_JX90614 JX = JX90614__JX90614 JX = JX90614(,);JX_beginJX.begin();`
+
+## 红外线（id=905, v0.02, 适用: asr_pro）— 1 块
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+- 自动包含：#include " #include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"include_import mylib#include "import mylib"var_declare_instance = mylib_)instance = mylib()instance.set()`
+
+## CRC16校验（id=991, v0.0.2, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asreasy/asr_mcu/ch32v103/ch32v003/ch57x/LS2K0300/stc32g144k/apm32f103）— 1 块
+
+### `crc_16`
+
+- 显示：CRC16校验 待校验数据数组 数据长度(字节)
+- 值输入：`data`, `len`
+- 自动包含：#include "
+- 生成代码：`include_CRC_16#include "CRC_16.h"CRC16(,)`
+
+## MAX98357测试（id=780, v1.0.00, 适用: asr_pro）— 9 块
+
+### `max98357_simple`
+
+- 显示：MAX98357简易初始化 BCLK
+- 值输入：`BCLK`
+- 自动包含：#include "
+- setup 注入：pinMode(BCLK,OUTPUT)；digitalWrite(BCLK,LOW);Serial.println(MAX98357测试OK);
+- 生成代码：`include_#include<Arduino.h>#include "#include<Arduino.h>"pinMode_BCLK_OUTPUT)；digitalWrite_BCLK_LOW);Serial_println_MAX98357测试OKpinMode(BCLK,OUTPUT)；digitalWrite(BCLK,LOW);Serial.p`
+
+### `sdard`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `sdcard`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `sdcard_begin`
+
+- 显示：SD卡初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#include "myLib/CH32V_SDCARD.h" SDCARD sdcard(
+- 生成代码：`include_CH32V_SDCARD#include "myLib/CH32V_SDCARD.h"var_declare_sdcardSDCARD sdcard();sdcard.begin();`
+
+### `sdcard_dis_select`
+
+- 显示：SD卡取消片选
+- 自动包含：#include "myLib/CH32V_SDCARD.h"
+- 生成代码：`include_CH32V_SDCARD#include "myLib/CH32V_SDCARD.h"sdcard.dis_select();`
+
+### `sdcard_get_sector_count`
+
+- 显示：SD卡获取总扇区数
+- 自动包含：#include "myLib/CH32V_SDCARD.h"
+- 生成代码：`include_CH32V_SDCARD#include "myLib/CH32V_SDCARD.h"sdcard.get_sector_count()`
+
+### `sdcard_read_disk`
+
+- 显示：SD卡读数据 扇区 扇区数 到
+- 值输入：`sector`, `cnt`
+- 自动包含：#include "myLib/CH32V_SDCARD.h"
+- 生成代码：`include_CH32V_SDCARD#include "myLib/CH32V_SDCARD.h"sdcard.read_disk(,,);`
+
+### `sdcard_write_disk`
+
+- 显示：SD卡写数据 扇区 扇区数 从
+- 值输入：`sector`, `cnt`
+- 自动包含：#include "myLib/CH32V_SDCARD.h"
+- 生成代码：`include_CH32V_SDCARD#include "myLib/CH32V_SDCARD.h"sdcard.write_disk(,,);`
+
+### `unnamed`
+
+- 显示：SD卡片选选中
+- 自动包含：#include "myLib/CH32V_SDCARD.h"
+- 生成代码：`include_CH32V_SDCARD#include "myLib/CH32V_SDCARD.h"sdcard.select();`
+
+## DFRobot_syn6288（id=750, v0.9, 适用: asr_pro）— 22 块
+
+### `bb`
+
+- 显示：重复执行 如果 结束循环
+- 值输入：`n`
+- 语句槽：`NAME`
+- 自动包含：from libs import lib import mylib
+- 生成代码：`NAMEwhile(true){if(){         break;}   }mmmmfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = mylib_)instance = mylib()instance.set()`
+
+### `begin`
+
+
+### `c`
+
+- 显示：重复执行 次 如果 结束循环
+- 值输入：`nn`
+- 语句槽：`bb`
+- 生成代码：`bbfor (int index=0,index<+1,index++){if(){         break;} }`
+
+### `cc`
+
+- 显示：DFRobot_SYN6288合成语音
+- 值输入：`NAME`
+- 生成代码：`int j=0;for(int count=0,count<String().length(),count++){   char write_text=((char)(String().substring(j,count);   Serial.println(gbk.find_gbk(write_text));   j=count;`
+
+### `example_value_input`
+
+- 显示：范例值输入块
+- 值输入：`value`
+
+### `get_the`
+
+- 显示：read
+- 自动包含：import urequests import json
+- setup 注入：my_wifi = wifi() my_wifi.connectWiFi(
+- 生成代码：`SBUFexample_value_inputinstance.set()weatherNTP serverimport_urequestsimport urequestsimport_jsonimport jsonimport_ntptimeimport ntptimeimport_networkimport networkfrom_board_impor`
+
+### `gfd`
+
+
+### `ghj`
+
+- 显示：初始化SYN6288 TXD RXD BUSY
+- 下拉 `NAME` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `UHG` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+- 下拉 `LKJ` 取值：IO00=0；IO01=1；IO02=2；IO03=3；IO04=4；IO05=5；IO06=6；IO07=7；IO08=8；IO09=9；IO10=10；IO18=18；IO19=19；IO20=20；IO21=21
+
+### `jj`
+
+- 显示：初始化DFRobot_SYN6288(tx:PB_5,rx:PB_6)
+- 自动包含：#include  #include 
+- setup 注入：setPinFun(13,SECOND_FUNCTION); setPinFun(14,SECOND_FUNCTION);
+- 生成代码：`include_myLib_gbk_encoder#include"myLib/gbk_encoder.h"include_HardwareSerial#include"HardwareSerial.h"var_declare_GBK_Encoder gbk;GBK_Encoder gbk;setPinFun_13_SECOND_FUNCTIONsetPin`
+
+### `m`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#define  #include "
+- setup 注入：myclass_
+- 生成代码：`define_LED PA0#defineLED PA0include_myLib_xxx#include "myLib/xxx.h"var_declare_uint8_t global_value;uint8_t global_value;var_declare_class_name myclass__class_name myclass_();mycla`
+
+### `m_m`
+
+
+### `mm`
+
+- 显示：等待直到播放完成
+
+### `mmb`
+
+- 显示：初始化SYN6288
+
+### `mmmm`
+
+
+### `mmmmm`
+
+- 显示：等待直到
+- 值输入：`value`
+- 自动包含：#include " from libs import lib
+- 生成代码：`include_import time#include "import time"while not:     time.sleep_ms(10)m*0.488ssssm_mmmbfrom_libs_import_libfrom libs import libimport_mylibimport mylibvar_declare_instance = myl`
+
+### `n`
+
+- 显示：读取
+
+### `nn`
+
+- 显示：SYN6288合成语音
+- 值输入：`value`
+- 自动包含：import syn6288 Syn=syn6288.SYN6288(
+- 生成代码：`Syn.Say_Text()ghjimport_syn6288import syn6288var_declare_Syn=syn6288_SYN6288___)Syn=syn6288.SYN6288(,,)Syn.init()gfdndef_def grt_): return ''_join_[str_x) for x in [w1["results"][0`
+
+### `q`
+
+- 显示：等待(非阻塞) 毫秒
+- 生成代码：`int waitms=; int waitsetup=0; int wakeup=millis(); if(wakeup-waitsetup==waitms){   waitsetup=wakeup; }`
+
+### `ssss`
+
+
+### `weather`
+
+- 显示：服务器 名称 密码 时区 城市
+- 值输入：`name`, `pass`, `mnb`, `country`
+
+### `xxx_init`
+
+- 显示：xxx_初始化或输出
+
+### `z`
+
+- 显示：请求天问AI内容 ESP_WIFI ssid password 请求内容 user
+- 值输入：`NAME`
+- 下拉 `NAME` 取值：Serial=Serial；Serial1=Serial1；Serial2=Serial2
+- 自动包含：#include  #include 
+- setup 注入：wifi_
+- 生成代码：`include_FS#include<FS.h>include_SPIFFS#include<SPIFFS.h>include_Arduino#include<Arduino.h>var_declare_struct FileOperation {    bool inProgress = false;    String currentFile = "";`
+
+## LED继电器控制（id=900, v0.01, 适用: asr_pro）— 1 块
+
+### `asr_init`
+
+- 显示：LED继电器 引脚
+- 值输入：`ARG1`
+- 下拉 `led1` 取值：开=1；关=0
+- 自动包含：#include "
+- setup 注入：pinMode( set_pin_to_gpio_mode(
+- 生成代码：`include_myLib_asr_event#include "myLib/asr_event.h"pinMode__ outputpinMode(, output);set_pin_to_gpio_mode_set_pin_to_gpio_mode();digitalWrite(,);`
+
+## MAX7219点阵屏（id=899, v1.0.0, 适用: asr_pro）— 10 块
+
+### `max7219_arrow`
+
+- 显示：显示箭头
+
+### `max7219_check`
+
+- 显示：显示对号
+
+### `max7219_clear`
+
+- 显示：点阵屏清屏
+
+### `max7219_exclaim`
+
+- 显示：显示感叹号
+
+### `max7219_heart`
+
+- 显示：显示爱心
+
+### `max7219_init`
+
+- 显示：MAX7219点阵屏初始化
+- 自动包含：#include "Max7219Matrix.h"\n uint8_t MAX_DIN = PA0;\\nuint8_t MAX_CS = PA1;\\nuint8_t MAX_CLK = PA2;\\nconst uint8_t EMOJI_SMILE[8] = {0x3C,0x42,0xA5,0x81,0xA5,0x99,0x42,0x3C};\\nconst uint8_t EMOJI_HEART[8] = {0x00,0x66,0xFF,0xFF,0x7E,0x3C,0x18,0x00};\\nconst uint8_t EMOJI_SAD[8] = {0x3C,0x42,0xA5,0x81,0x99,0xA5,0x42,0x3C};\\nconst uint8_t ARROW_UP[8] = {0x18,0x3C,0x7E,0xFF,0x18,0x18,0x18,0x18};\\nconst uint8_t EXCLAIM[8] = {0x18,0x18,0x18,0x18,0x18,0x00,0x18,0x18};\\nconst uint8_t CHECK[8] = {0x00,0x00,0x06,0x0C,0x18,0x30,0x60,0x00};\\nconst uint8_t NUM_PATTERNS[10][8] = {{0x3C,0x66,0x6E,0x76,0x66,0x66,0x66,0x3C},{0x18,0x38,0x18,0x18,0x18,0x18,0x18,0x7E},{0x3C,0x66,0x06,0x0C,0x30,0x60,0x7E,0x7E},{0x3C,0x66,0x06,0x1C,0x06,0x66,0x3C,0x00},{0x06,0x0E,0x1E,0x66,0x7F,0x06,0x06,0x00},{0x7E,0x60,0x7C,0x06,0x06,0x66,0x3C,0x00},{0x3C,0x66,0x60,0x7C,0x66,0x66,0x3C,0x00},{0x7E,0x06,0x0C,0x18,0x30,0x30,0x30,0x00},{0x3C,0x66,0x66,0x3C,0x66,0x66,0x3C,0x00},{0x3C,0x66,0x66,0x3E,0x06,0x66,0x3C,0x00}};\\nvoid Max7219_SendByte(uint8_t data) { for(uint8_t i=0;i<<8;i++) { digitalWrite(MAX_CLK,LOW); digitalWrite(MAX_DIN,(data&0x80)?HIGH:LOW); data<<=1; digitalWrite(MAX_CLK,HIGH); } }\\nvoid Max7219_SendCmd(uint8_t addr,uint8_t data) { digitalWrite(MAX_CS,LOW); Max7219_SendByte(addr); Max7219_SendByte(data); digitalWrite(MAX_CS,HIGH); }\\nvoid Max7219_SetPins(uint8_t din,uint8_t cs,uint8_t clk) { MAX_DIN=din; MAX_CS=cs; MAX_CLK=clk; }\\nvoid Max7219_Init() { pinMode(MAX_DIN,OUTPUT); pinMode(MAX_CS,OUTPUT); pinMode(MAX_CLK,OUTPUT); digitalWrite(MAX_CS,HIGH); Max7219_SendCmd(0x0C,0x01); Max7219_SendCmd(0x09,0x00); Max7219_SendCmd(0x0B,0x07); Max7219_SendCmd(0x0A,0x08); Max7219_SendCmd(0x0F,0x00); Max7219_Clear(); }\\nvoid Max7219_Clear() { for(uint8_t i=0;i<<8;i++) Max7219_SendCmd(0x01+i,0x00); }\\nvoid Max7219_SetIntensity(uint8_t intensity) { if(intensity>15) intensity=15; Max7219_SendCmd(0x0A,intensity); }\\nvoid Max7219_DrawPattern(const uint8_t pattern[8]) { for(uint8_t i=0;i<<8;i++) Max7219_SendCmd(0x01+i,pattern[i]); }\\nvoid Max7219_ShowNumber(uint8_t num) { if(num>9) num=9; Max7219_DrawPattern(NUM_PATTERNS[num]); }\\nvoid Max7219_ShowEmoji(uint8_t emoji) { switch(emoji) { case 0: Max7219_DrawPattern(EMOJI_SMILE); break; case 1: Max7219_DrawPattern(EMOJI_HEART); break; case 2: Max7219_DrawPattern(EMOJI_SAD); break; case 3: Max7219_DrawPattern(ARROW_UP); break; case 4: Max7219_DrawPattern(EXCLAIM); break; case 5: Max7219_DrawPattern(CHECK); break; default: Max7219_Clear(); } }\\n
+- 生成代码：`include_max7219#include "Max7219Matrix.h"max7219_codeuint8_t MAX_DIN = PA0;\ uint8_t MAX_CS = PA1;\ uint8_t MAX_CLK = PA2;\ const uint8_t EMOJI_SMILE[8] = {0x3C,0x42,0xA5,0x81,0xA5`
+
+### `max7219_number`
+
+- 显示：显示数字
+- 值输入：`__`
+
+### `max7219_pins`
+
+- 显示：设置点阵屏引脚 DIN CS CLK
+- 值输入：`DIN`, `CS`, `CLK`
+
+### `max7219_sad`
+
+- 显示：显示哭脸
+
+### `max7219_smile`
+
+- 显示：显示笑脸
+
+## VL6180X 激光测距传感器（id=892, v0.0.1, 适用: twen_asr/asr_pro）— 1 块
+
+### `vl6180x`
+
+- 自动包含：#include " #include "
+- 生成代码：`include_from libs import lib#include "from libs import lib"include_import mylib#include "import mylib"var_declare_instance = mylib_)instance = mylib()instance.set()`
+
+## 其他垃圾列表（id=987, v0.0.1, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asreasy/asr_mcu/ch32v103/ch32v003/ch57x/LS2K0300/custom_51/stc32g144k/apm32f103）— 1 块
+
+### `xxx_init`
+
+- 显示：其他垃圾列表
+- 自动包含：#include "mylib/xxx.h"
+- 生成代码：`include_mylib_xxx#include "mylib/xxx.h"xxx_init();//xxx初始化或输出`
+
+## 可回收垃圾列表（id=986, v0.0.2, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asreasy/asr_mcu/ch32v103/ch32v003/ch57x/LS2K0300/custom_51/stc32g144k/apm32f103）— 2 块
+
+### `_2`
+
+- 显示：可回收垃圾列表
+- 自动包含：#include "mylib/xxx.h"
+- 生成代码：`include_mylib_xxx#include "mylib/xxx.h"xxx_init();//xxx初始化或输出`
+
+### `xxx_init`
+
+- 显示：可回收垃圾列表
+- 自动包含：#include "mylib/xxx.h"
+- 生成代码：`include_mylib_xxx#include "mylib/xxx.h"xxx_init();//xxx初始化或输出`
+
+## 厨余垃圾列表（id=985, v0.0.1, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asreasy/asr_mcu/ch32v103/ch32v003/ch57x/LS2K0300/custom_51/stc32g144k/apm32f103）— 1 块
+
+### `xxx_init`
+
+- 显示：厨余垃圾列表
+- 自动包含：#include "mylib/xxx.h"
+- 生成代码：`include_mylib_xxx#include "mylib/xxx.h"xxx_init();//xxx初始化或输出`
+
+## 有害垃圾列表（id=984, v0.0.1, 适用: c51/stc12/stc15/stc8/stc16/stc32g/tw32f003/Air001/twen32/twen_asr/asr_pro/asreasy/asr_mcu/ch32v103/ch32v003/ch57x/LS2K0300/custom_51/stc32g144k/apm32f103）— 1 块
+
+### `xxx_init`
+
+- 显示：有害垃圾列表
+- 自动包含：#include "mylib/xxx.h"
+- 生成代码：`include_mylib_xxx#include "mylib/xxx.h"xxx_init();//xxx初始化或输出`
+
+## PCF857512c16路扩展库（id=972, v0.0.2, 适用: asr_pro）— 5 块
+
+### `derwn`
+
+- 显示：PCF8575 12c初始化 SDA SCL
+- 值输入：`SDA`, `SCL`
+- 自动包含：#include "
+- 生成代码：`include_myLib_pcf8575#include "myLib/pcf8575.h"PCF8575_Scan(,);`
+
+### `jsya`
+
+- 显示：输入程序写入串口打印的有效整数地址 设置引脚 设置开关
+- 值输入：`jg`
+- 下拉 `13` 取值：引脚0=0；引脚1=1；引脚2=2；引脚3=3；引脚4=4；引脚5=5；引脚6=6；引脚7=7；引脚8=8；引脚9=9；引脚10=10；引脚11=11；引脚12=12；引脚13=13；引脚14=14；引脚15=15
+- 下拉 `2` 取值：开=1；关=0
+- 自动包含：#include "
+- 生成代码：`include_myLib_pcf8575#include "myLib/pcf8575.h"PCF8575_Output(,,);`
+
+### `saeh`
+
+- 显示：输入读取的模块整数地址 读取引脚 按键高低电平触发
+- 值输入：`gu`
+- 下拉 `1` 取值：引脚0=0；引脚1=1；引脚2=2；引脚3=3；引脚4=4；引脚5=5；引脚6=6；引脚7=7；引脚8=8；引脚9=9；引脚10=10；引脚11=11；引脚12=12；引脚13=13；引脚14=14；引脚15=15
+- 下拉 `123` 取值：高电平触发=1；低电平触发=0
+- 自动包含：#include "
+- 生成代码：`include_myLib_pcf8575#include "myLib/pcf8575.h"PCF8575_Input(,,)`
+
+### `zswqe`
+
+- 显示：pcf8575整数地址 全部开关设置
+- 值输入：`aqsz`
+- 下拉 `137` 取值：全部关闭=0；全部打开=1
+- 自动包含：#include "
+- 生成代码：`include_myLib_pcf8575#include "myLib/pcf8575.h"PCF8575_SetAllPin(,);`
+
+### `zxcv`
+
+- 显示：读取设备物理整数地址 放入读取变量
+- 值输入：`sdfg`
+- 自动包含：#include "
+- 生成代码：`include_myLib_pcf8575#include "myLib/pcf8575.h"PCF8575_GetDevAddrByIndex()`
+
+## 舵机设置（id=1010, v1.0.0, 适用: asr_pro）— 1 块
+
+### `asrpro_my_servo_init`
+
+- 显示：初始化舵机 引脚 最小脉宽 最大脉宽 初始角度
+- 值输入：`PIN`, `MIN_US`, `MAX_US`, `ANGLE`
+- 自动包含：#include 
+- 生成代码：`include_ASRPRO_my_servo#include<ASRPRO_my_servo.h>asrpro_my_servo_init(,,,);`
+
+## 我的INA226（id=960, v0.0.0, 适用: asr_pro）— 1 块
+
+### `asrpro_my_lina226`
+
+- 显示：模块初始化 引脚
+- 值输入：`PIN`
+- 自动包含：#include " #include "
+- 生成代码：`include_#include ""include_#include ""include_#include ""include_#include ""include_#include ""include_#include ""include_#include ""include_#include ""`
 

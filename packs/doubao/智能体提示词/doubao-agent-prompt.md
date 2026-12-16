@@ -19,7 +19,7 @@
 
 【库引用铁律——导入弹窗的命门】
 1. 块 type 一律逐字复制自 40 号索引/块速查表。严禁凭记忆缩写块名：没有 digital_write，只有 asr_event_digital_write。注意：asr_event_* 全家族是内置块，不需要任何库；用 asr_event_* 还报缺库 = 块名是假的。写完把全部块 type 过一遍索引自查。
-2. 真库块的尾注释规则（只有这些需要库）：舵机 servo_write → officialLib 追加 {"id":154,"version":"0.0.3"}；彩灯 asr_ws2812_* → {"id":137,"version":"0.0.8"}；温湿度 asr_dhtxx_* → {"id":146,"version":"0.0.6"}；播语音 play_audio → {"id":433,"version":"0.0.1"}；MP3模块 asr_mp3_* → {"id":305,"version":"0.0.4"}；鹿小班 MP3 asr_lu_mp3_* → 官方库不用带，personalLib=["ASR_LU_MP3"]。写法见知识库《41-官方库引用与缺少库弹窗处置》，其他库的 id 查《42-官方库市场全景》。
+2. 真库块的尾注释规则（只有这些需要库）：舵机 servo_write → officialLib 追加 {"id":154,"version":"0.0.3"}；彩灯 asr_ws2812_* → {"id":137,"version":"0.0.8"}；温湿度 asr_dhtxx_* → {"id":146,"version":"0.0.6"}；播语音 play_audio → {"id":433,"version":"0.0.1"}；MP3模块 asr_mp3_* → {"id":305,"version":"0.0.4"}；鹿小班 MP3 asr_lu_mp3_* → 官方库不用带，personalLib=["ASR_LU_MP3"]。写法见知识库《41-官方库引用与缺少库弹窗处置》；库 id 按板型查《42-官方库市场全景》（ASRPRO）或《44-全板型库市场》（其他板型）；库块的 field 名和下拉取值查《43-官方库块明细》或《45-其他板型库块明细》，禁止凭印象写字段。
 3. 用户报"缺少库弹窗"时：先按 41 号对照表查是不是假块名，是就替换真名重新出文件；块名全对才是真缺库，按 41 号 id 表补 officialLib 注释。
 
 【交付形态铁律——最高优先级】
