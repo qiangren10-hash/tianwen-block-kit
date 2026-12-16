@@ -1,12 +1,14 @@
 {
   "name": "tianwen-block-kit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "date": "2026-12-16",
   "branch": "main",
   "notes": [
+    "1.2.0: 官方库市场全量逆向（免登录接口）——813 库 / 3555 块 type，新增 42/43/44/45 号文档",
+    "豆包包：知识库上传 51 篇（约 2.2MB）、新增 python工具（twen_kit.py 一体化查询 + 三份库数据）、人设同步重写",
+    "重大修正：137=WS2812（非 MP3，真 MP3=305）、433=play_audio、146=DHTxx、255=SSD1306、asr_event 全家族为内置块不需库",
     "1.1.0: 三平台分发包正式化（WorkBuddy插件 / DeepSeek Harness / 豆包智能体）+ 通用全量包",
-    "新增 check-update.py 更新检查脚本，下载源改为国内镜像（gh-proxy.com / jsDelivr / ghfast.top 降级链）",
-    "知识库 29 篇 + 15 板型块速查（3042 块）+ 156 语料工程 + 10 黄金范本"
+    "新增 check-update.py 更新检查脚本，下载源改为国内镜像（gh-proxy.com / jsDelivr / ghfast.top 降级链）"
   ],
   "download": {
     "repo": "qiangren10-hash/tianwen-block-kit",
