@@ -28,6 +28,15 @@
 - 中文名：给中国用户看的解释。
 - 英文名：平台管理系统依据，用于缺库报错弹窗和库管理，务必唯一。
 
+## 官方扩展库真实样本（2026-12-16 收录）
+
+官方发布的两个完整扩展库已入库，可直接对照本篇结构规范：
+
+- `sources-extension/PCF8563/`（RTC 时钟模块，14 个块，core=["ch32v003"]）
+- `sources-extension/Button/`（按键模块，5 个块）
+
+目录结构：`config.json`（id/名称/描述/version/core/color/files 清单，含块工厂元数据 opusList）+ `<Lib>.xml`（工具箱分类与 shadow 默认值）+ `js/blocks/*.js`（块定义）+ `js/generators/*.js`（C 代码生成）+ `src/<Lib>/*.h`（C 驱动）。19 个块的 type/message/tooltip 已并入 `_blocks_raw.json` 的 `official-extension` 分组（`block_lookup.py get official-extension pcf8563_read` 可查）。出处与 .hd 用法见 [23 篇](23-hd-sample-sources.md)。
+
 ## AI 如何参与
 
 AI 可生成扩展库的 XML 定义片段和 `.h` 驱动代码，但最终的"生成库"打包、本地导入测试必须在软件里由用户完成。AI 不能替代软件内的库编辑窗口操作。

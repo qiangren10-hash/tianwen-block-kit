@@ -18,9 +18,11 @@
 - 根元素固定：`<xml xmlns="http://www.w3.org/1999/xhtml">`
 - 每个顶层 block 是一个独立图形块堆栈，`id` 为任意唯一字符串（可用随机字符），`x/y` 为画布坐标（纵向排布递增）。
 - XML 后紧跟三行 HTML 注释元数据（可选但建议保留）：
-  - `edittype`：主板类型标识，如 `asr_pro`（ASRPRO）、其它主板对应各自标识
+  - `edittype`：主板类型标识，如 `asr_pro`（ASRPRO）、`ch32v003`（CH32V003）；**AI 读 .hd 时先看此标记判断板型**，块集合随板型变化
   - `officialLib`：官方库数字 id 列表 JSON 数组
   - `personalLib`：个人库 id 列表 JSON 数组
+
+> **跨板型验证（2026-12-16）**：官方 CH32V003 迷你时钟工程（`golden-samples/mini_clock-ch32v003-official.hd`）实测与 ASRPRO 的 XML 结构完全同构（block/value/shadow/field/next），本篇读写方法跨板型通用；差异只在块集合（ch32v003 用 `gpio_port_config`/`twen32_WritePin` 等）与扩展库块（如 `pcf8563_read`，块名与扩展库 blocks.js 的 `Blockly.Blocks['...']` 一致）。扩展库块定义见 `_blocks_raw.json` 的 `official-extension` 分组。
 
 ## 块的连接结构（Blockly 标准）
 

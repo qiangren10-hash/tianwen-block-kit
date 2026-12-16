@@ -30659,5 +30659,303 @@
    ],
    "source": "serial.js"
   }
+ },
+ "official-extension": {
+  "pcf8563_get_alarm_flag": {
+   "type": "pcf8563_get_alarm_flag",
+   "message": "闹钟标志位 pcf8563.alarmActive()",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": false,
+    "next": false,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_set_time": {
+   "type": "pcf8563_set_time",
+   "message": "RTC设置时间 时间",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "time"
+   ],
+   "extra": {
+    "inline": true,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_time": {
+   "type": "pcf8563_time",
+   "message": "时 分 秒",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "hour",
+    "minute",
+    "second"
+   ],
+   "extra": {
+    "inline": true,
+    "previous": false,
+    "next": false,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_read": {
+   "type": "pcf8563_read",
+   "message": "PCF8563获取",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": false,
+    "next": false,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_get_date_time": {
+   "type": "pcf8563_get_date_time",
+   "message": "PCF8563读取数据",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_set_date_time": {
+   "type": "pcf8563_set_date_time",
+   "message": "RTC设置时间 日期 时间",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "date",
+    "time"
+   ],
+   "extra": {
+    "inline": false,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_begin": {
+   "type": "pcf8563_begin",
+   "message": "PCF8563初始化 SDA SCL",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "SDA",
+    "SCL"
+   ],
+   "extra": {
+    "inline": true,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_date": {
+   "type": "pcf8563_date",
+   "message": "年 月 日 周",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "year",
+    "month",
+    "day",
+    "weekday"
+   ],
+   "extra": {
+    "inline": true,
+    "previous": false,
+    "next": false,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_set_alarm": {
+   "type": "pcf8563_set_alarm",
+   "message": "PCF8563设置闹钟       分 时 日 周",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "min",
+    "hour",
+    "day",
+    "weekday"
+   ],
+   "extra": {
+    "inline": true,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_clear_alarm": {
+   "type": "pcf8563_clear_alarm",
+   "message": "PCF8563清除闹钟标志",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_set_timer": {
+   "type": "pcf8563_set_timer",
+   "message": "PCF8563倒计时     倒计数数值     频率     模式",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "value"
+   ],
+   "extra": {
+    "inline": true,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_clear_timer": {
+   "type": "pcf8563_clear_timer",
+   "message": "PCF8563清除倒计数标志",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_set_square_wave": {
+   "type": "pcf8563_set_square_wave",
+   "message": "PCF8563设置方波引脚输出 频率",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "pcf8563_get_alarm": {
+   "type": "pcf8563_get_alarm",
+   "message": "PCF8563获取闹钟",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": false,
+    "next": false,
+    "colour": 260
+   },
+   "source": "extension-PCF8563.js"
+  },
+  "button_value": {
+   "type": "button_value",
+   "message": "键值赋值 g_KeyActionFlag",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "PIN"
+   ],
+   "extra": {
+    "inline": false,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-Button.js"
+  },
+  "button_read": {
+   "type": "button_read",
+   "message": "按键获取",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": false,
+    "next": false,
+    "colour": 260
+   },
+   "source": "extension-Button.js"
+  },
+  "button_sacn": {
+   "type": "button_sacn",
+   "message": "按键扫描",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [],
+   "extra": {
+    "inline": false,
+    "previous": true,
+    "next": true,
+    "colour": 45
+   },
+   "source": "extension-Button.js"
+  },
+  "button_init": {
+   "type": "button_init",
+   "message": "按键初始化 引脚 模式",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "PIN"
+   ],
+   "extra": {
+    "inline": false,
+    "previous": true,
+    "next": true,
+    "colour": 260
+   },
+   "source": "extension-Button.js"
+  },
+  "button_plus": {
+   "type": "button_plus",
+   "message": "++",
+   "tooltip": "",
+   "helpUrl": "http://bbs.haohaodada.com",
+   "args": [
+    "var"
+   ],
+   "extra": {
+    "inline": false,
+    "previous": false,
+    "next": false,
+    "colour": 260
+   },
+   "source": "extension-Button.js"
+  }
  }
 }
