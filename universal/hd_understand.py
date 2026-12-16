@@ -180,16 +180,51 @@ def understand_graphic(text):
         info["block_types"] = dict(Counter(b.get("type") for b in blocks))
         # 语音配置
         words = []
+        welcomes, sleeps, speaks = [], [], []
+        funcs, variables = [], []
+        peripherals = {}
         for b in blocks:
             t = b.get("type")
             fields = {f.get("name"): (f.text or "") for f in b if local(f.tag) == "field"}
             if t == "asr_speak":
                 info["voice"]["voice"] = fields.get("VOICE_SET")
                 info["voice"]["vol"] = fields.get("vol")
+            elif "asr_speak" in t:
+                speaks.append({k: v for k, v in fields.items()})
+            elif t == "asr_welcom":
+                welcomes.append(fields.get("NAME"))
+            elif t == "asr_sleep":
+                sleeps.append(fields.get("NAME"))
             elif t == "asr_id":
                 words.append({"id": fields.get("id"), "asr": fields.get("ASR"),
-                              "type": fields.get("leibie")})
+                              "type": fields.get("leibie"), "reply": fields.get("huifu")})
+            elif t == "procedures_defnoreturn":
+                funcs.append(fields.get("NAME"))
+            elif t in ("variables_set", "variables_get", "variables_declare"):
+                for k, v in fields.items():
+                    if v:
+                        variables.append(v)
         info["voice"]["words"] = words
+        info["voice"]["welcome"] = welcomes
+        info["voice"]["sleep"] = sleeps
+        info["voice"]["speaks"] = speaks
+        info["functions"] = funcs
+        info["variables"] = sorted(set(variables))
+        # 外设识别：从块类型名归纳
+        type_names = list(info["block_types"].keys())
+        def has(prefix):
+            return [t for t in type_names if t.startswith(prefix)]
+        if has("asr_ws2812"):
+            peripherals["WS2812灯带"] = has("asr_ws2812")
+        if has("asr_lu_mp3") or has("asr_mp3"):
+            peripherals["MP3模块"] = has("asr_lu_mp3") + has("asr_mp3")
+        if has("thread_app"):
+            peripherals["多线程任务"] = has("thread_app")
+        if has("create_queue") or has("rec_messga"):
+            peripherals["消息队列"] = has("create_queue") + has("rec_messga")
+        if has("gpio_digitalw"):
+            peripherals["GPIO输出"] = has("gpio_digitalw")
+        info["peripherals"] = peripherals
     except Exception as e:
         info["error"] = str(e)
     return info
@@ -234,11 +269,44 @@ def make_markdown(info, path, brief=False):
     L.append(f"- 格式：**{info['format']}**（{'字符代码工程' if info['format']=='code' else '图形积木工程'}）")
     if info["format"] == "graphic":
         L += [f"- 积木总数：{info['block_count']}",
-              f"- 积木类型：{', '.join(f'{k}×{v}' for k,v in info['block_types'].items())}",
               f"- 词条数：{len(info['voice'].get('words',[]))}",
               f"- 主板类型：{info.get('edittype')}"]
         if info.get("error"):
             L.append(f"- ⚠ 解析错误：{info['error']}")
+            return "\n".join(L)
+        # 外设
+        per = info.get("peripherals", {})
+        if per:
+            L += ["", "## 外设与能力", ""]
+            for name, types in per.items():
+                L.append(f"- {name}：{', '.join(types)}")
+        # 函数
+        if info.get("functions"):
+            L += ["", "## 函数清单（自定义功能）", ""]
+            L.append("- " + "、".join(info["functions"]))
+        # 变量
+        if info.get("variables") and not brief:
+            L += ["", "## 变量", ""]
+            L.append("- " + "、".join(info["variables"][:30]))
+        # 语音配置
+        v = info["voice"]
+        L += ["", "## 语音配置", ""]
+        if v.get("voice"):
+            L.append(f"- 音色：{v['voice']}，音量：{v.get('vol')}")
+        for sp in v.get("speaks", []):
+            L.append("- 播报音色块：" + ", ".join(f"{k}={val}" for k, val in sp.items()))
+        if v.get("welcome"):
+            L.append(f"- 欢迎语：{' / '.join(v['welcome'])}")
+        if v.get("sleep"):
+            L.append(f"- 退出语：{' / '.join(v['sleep'])}")
+        words = v.get("words", [])
+        wake = [w for w in words if w.get("type") == "唤醒词"]
+        cmds = [w for w in words if w.get("type") == "命令词"]
+        L.append(f"- 唤醒词 {len(wake)} 个，命令词 {len(cmds)} 个")
+        if not brief and words:
+            L += ["", "词条表（ID | 类型 | 词条 | 应答）：", ""]
+            for w in words:
+                L.append(f"- {w['id']} | {w.get('type')} | {w.get('asr')} | {w.get('reply')}")
         return "\n".join(L)
 
     # 字符工程
