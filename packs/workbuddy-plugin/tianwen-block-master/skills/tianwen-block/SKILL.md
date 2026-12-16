@@ -62,6 +62,8 @@ MCP 需用户在连接器页信任后才会激活。若工具不可用，可直�
 天问"图形编程"工程保存为 `.hd` 文件，本质是标准 Blockly XML 纯文本，可读可写——因此可以直接产出图形块工程，用户在天问Block里"打开项目"加载后就是图形编程模式。这是本技能最重要的能力，优先于输出 C 代码。
 
 - 格式规范、块类型字段表、连接结构、元数据说明见 `references/hd-project-format.md`，动手前先读。
+- **找块顺序（别通读全部文档）**：`references/40-find-blocks-by-function.md` 按功能跳转 → 全表 `blocks/<板型>.md` → 库块查 `references/43`（ASRPRO）/ `references/45`（其他板型）→ 都没有就明说"没有现成块"，禁止编块名。
+- **库引用**：只有真库块才写尾注释 `officialLib`；`asr_event_*` 全家族是内置块不带库。库 id/版本查 `references/42`（ASRPRO）/ `references/44`（其他板型），字段名与下拉取值查 `references/43`/`45`，缺库弹窗处置见 `references/41`。
 - 生成新工程 / 修改现有 .hd：用 `scripts/hd_tool.py`（list-blocks 列出块、validate 校验、也可作为拼装模板）。
 - 不确定某功能的块 type/字段时：① 读 `references/hd-project-format.md` 的 ASRPRO 块表；② 对照本机真实样本（`D:\课程教学\天问程序\*.hd`、`D:\舵机测试.hd` 等）；③ 不要臆造块类型。
 - 生成的 .hd 放 D 盘，把路径发给用户；.hd 只含图形块，编译产物在主板 `out/` 目录，实际编译下载在软件内完成。
@@ -101,6 +103,14 @@ MCP 需用户在连接器页信任后才会激活。若工具不可用，可直�
 - `references/17-asrpro-v5-module.md`：ASRPRO V5.0 板资料——板载 WS2812B 在 PA4、MP3/TF 卡文件序号由拖拽顺序决定（文件名无效）、MP3 库 BUG 规避（音量词条禁入初始化）、播放控制指令 ID 表。涉及 V5.0 板或 MP3 播放时必读。
 - `references/18-asr-lu-mp3-library.md`：ASR_LU_MP3（鹿小班MP3）用户库块参考——6 个块的 type/字段/生成代码映射、播放模式值表。解读或生成含 MP3 块的工程时用；块定义已并入 `_blocks_raw.json`，block_lookup 可查。
 - `references/19-asrpro-board-spec.md`：ASRPRO 开发板规格书要点——10 个 GPIO 完整管脚表、PA4=PG_EN 编程脚警示、3 路 UART/6 路 PWM 分配、供电电流约束。选引脚/接外设前先读。
+- `references/30-graphic-hd-template.md`：图形积木 `.hd` 生成模板（setup/hardware_init/ASR_CODE 骨架、next 串联、shadow、mutation、尾注释三件套）。出图形工程照这篇抄，用户要"积木工程"必读。
+- `references/40-find-blocks-by-function.md`：按功能找块索引（舵机/灯光/音乐/温湿度/引脚/语音…按真实工程频次排序）——找块第一入口。
+- `references/41-official-libs-and-missing-blocks.md`：官方库引用与"缺少库"弹窗处置（真块 vs 假块名判定、officialLib 补法）。
+- `references/42-official-library-market.md`：ASRPRO 官方+共享库市场全景（94 库 id/版本/块清单 + 块→库反查）。
+- `references/43-official-library-block-details.md`：ASRPRO 库块明细（每块 field 名、下拉取值、setup 注入、C 代码模板）。
+- `references/44-market-all-boards.md`：其他板型库市场全景（stc8/stc32g/ch32v003/twen_asr 等）。
+- `references/45-other-boards-block-details.md`：其他板型库块明细（field 真源）。
+- `scripts/twen_kit.py`：一体化查询工具（search 搜块 / who 反查库 / libinfo 查库 / get 查内置块定义，内置 2871 块 + 813 库 3555 块），数据读 `data/` 三个 json；需要批量查块时优先用它。
 - `references/_blocks_raw.json`：机器可读的块定义数据（block_lookup 的数据源）。
 - `references/tianwen-skill-spec.md`：天问元智 SKILL.md 技能的完整制作规范（来自官方 Models 技能制作指南）。
 - `scripts/hd_tool.py`：.hd 工程辅助（list 列块 / validate 校验 / set-field 改字段）。
