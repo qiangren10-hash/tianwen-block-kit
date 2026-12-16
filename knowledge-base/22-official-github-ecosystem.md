@@ -22,7 +22,7 @@
 | pxt-ASR-TWO | ASR-TWO 语音模块扩展（339 行，固定命令词组） | 2023-09 | ⭐⭐⭐ I2C 协议 |
 | pxt-AIIdentify | AI 摄像头扩展（112 行，图像/颜色/人脸识别） | 2022-01 | ⭐⭐ I2C 协议 |
 | pxt-haodaMIDI | MIDI 扩展（631 行） | 2022-11 | ⭐ |
-| pxt-HaodaAI | 未下载（网络中断），pxt 生态 | 2022-11 | 待补 |
+| pxt-HaodaAI | HaodaAI 视觉算法模块扩展（507+ 行：I2C 寄存器型，`initialize mode%addr`、算法开关 `vision_type`、坐标类型设置、Set/Get 寄存器读写） | 2022-11 | ⭐⭐ I2C 视觉协议 |
 | pxt-neopixel | 微软 pxt-neopixel 的 fork | 2019-05 | 无（上游通用库） |
 | docs | GitBook 时代文档资产：**只有图片和 26 个 PDF**，无 markdown | 2019-11 | ⭐⭐ 外设模块资料 |
 
