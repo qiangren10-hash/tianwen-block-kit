@@ -25,6 +25,45 @@ MODES = {
 SETS = ["start()", "pause()", "stop()", "previous()", "next()", "volumeUp()", "volumeDown()"]
 
 
+def desktop_dir():
+    """获取当前用户桌面目录（Windows 走 Shell API，兼容 OneDrive 重定向）。"""
+    env = os.environ.get("TIANWEN_MP3_DESKTOP")
+    if env:
+        return os.path.abspath(env)
+    if os.name == "nt":
+        try:
+            import ctypes
+            buf = ctypes.create_unicode_buffer(260)
+            if ctypes.windll.shell32.SHGetFolderPathW(0, 0x0010, 0, 0, buf) == 0 and buf.value:
+                return buf.value
+        except Exception:
+            pass
+    for name in ("Desktop", "桌面"):
+        p = os.path.join(os.path.expanduser("~"), name)
+        if os.path.isdir(p):
+            return p
+    return os.path.join(os.path.expanduser("~"), "Desktop")
+
+
+def resolve_organize_paths(dest, out):
+    """支持省略 --dest/--out：默认在桌面建 天问MP3_整理\\TF卡根目录 + 播放音乐.hd。"""
+    if not dest and not out:
+        base = os.path.join(desktop_dir(), "天问MP3_整理")
+        root = base
+        n = 2
+        while os.path.isdir(root) and os.listdir(root):
+            root = base + "_" + str(n)
+            n += 1
+        return os.path.join(root, "TF卡根目录"), os.path.join(root, "播放音乐.hd"), root
+    if dest and not out:
+        dest = os.path.abspath(dest)
+        return dest, os.path.join(os.path.dirname(dest), "播放音乐.hd"), None
+    if out and not dest:
+        out = os.path.abspath(out)
+        return os.path.join(os.path.dirname(out), "TF卡根目录"), out, None
+    return os.path.abspath(dest), os.path.abspath(out), None
+
+
 def tag(e):
     return e.tag.replace(NS, "")
 
@@ -84,8 +123,14 @@ def chain(items):
     return nxt
 
 
-def build_hd_commands(commands, mode="single", volume=45, wake="小鹿小鹿"):
-    """commands: [{"text","kind","folder","song","reply"}]；kind=play/stop/next/prev/volup/voldown"""
+def build_hd_commands(commands, mode="single", volume=45, wake="软小枣"):
+    """commands: [{"text","kind","folder","song","reply"}]；kind=play/stop/next/prev/volup/voldown
+
+    实测结论（2026-12-30，探针5，V5.0 板）：
+      可行 = TF 卡根目录纯 ASCII 名 1.mp3..6.mp3 + file=0 + set_mode(0x01 单曲) + start()
+      不可行 = file=1（文件夹）+ 0x00/0x04 → 点哪首都落到目录第1首
+    所以默认 mode=single(0x01)、folder 默认 0，选曲前不放 stop()（厂家例程也不放）。
+    """
     ids = IdGen()
     mode_val = MODES.get(mode, "0x01")
     setup_items = [
@@ -102,11 +147,11 @@ def build_hd_commands(commands, mode="single", volume=45, wake="小鹿小鹿"):
             ("ASR", text), ("leibie", "命令词"), ("huifu", reply), ("id", str(idx))]))
         kind = c.get("kind", "play")
         if kind == "play":
+            # 顺序严格照探针5（实测可行）：set_mode → 选曲 → start；前面不放 stop()
             st = chain([
-                block("asr_lu_mp3_set", ids(), fields=[("uart", "Serial1"), ("set", "stop()")]),
                 block("asr_lu_mp3_set_mode", ids(), fields=[("uart", "Serial1"), ("mode", mode_val)]),
                 block("asr_lu_mp3_file_song", ids(), fields=[("uart", "Serial1")],
-                      values=[("file", shadow_math(c.get("folder", 1), ids)),
+                      values=[("file", shadow_math(c.get("folder", 0), ids)),
                               ("song", shadow_math(c.get("song", 1), ids))]),
                 block("asr_lu_mp3_set", ids(), fields=[("uart", "Serial1"), ("set", "start()")]),
             ])
@@ -125,8 +170,9 @@ def build_hd_commands(commands, mode="single", volume=45, wake="小鹿小鹿"):
     hw = block("hardware_init", ids(), statements=[("DO", chain([serial, mp3_init, mp3_reset]))])
 
     sw = ['<block type="controls_switch_case" id="%s">' % ids(),
-          '<mutation elseif="%d" else="1"></mutation>' % max(0, len(cases) - 1),
-          '<value name="IF0"><block type="asr_snid" id="%s"></block></value>' % ids()]
+          '<mutation elseif="%d" else="1"></mutation>' % max(0, len(cases)),
+          '<value name="IF0"><block type="asr_snid" id="%s"></block></value>' % ids(),
+          '<statement name="DO0"></statement>']
     for i, st in enumerate(cases, 1):
         sw.append('<value name="IF%d">%s</value>' % (i, math_num(i, ids)))
         sw.append('<statement name="DO%d">%s</statement>' % (i, st))
@@ -142,7 +188,7 @@ def build_hd_commands(commands, mode="single", volume=45, wake="小鹿小鹿"):
             '<!-- personalLib="["ASR_LU_MP3"]" -->\n' % (setup, hw, asr_code))
 
 
-def build_hd(folder=1, song=1, mode="single", volume=45, wake="小鹿小鹿", play_word="播放音乐"):
+def build_hd(folder=1, song=1, mode="single", volume=45, wake="软小枣", play_word="播放音乐"):
     commands = [
         {"text": play_word, "kind": "play", "folder": folder, "song": song, "reply": "好的"},
         {"text": "停止播放", "kind": "stop", "reply": "已停止"},
@@ -246,6 +292,22 @@ def cmd_check(args):
     # 3. MP3 blocks checks
     var = None
     pm = parent_map(root)
+    _has_song = any((b.attrib.get("type") or "") == "asr_lu_mp3_file_song" for b in blocks)
+    _modes = sorted({f.text for b in blocks if (b.attrib.get("type") or "") == "asr_lu_mp3_set_mode"
+                     for f in b if tag(f) == "field" and f.attrib.get("name") == "mode"})
+    if _has_song and _modes and not set(_modes) <= {"0x01"}:
+        errors.append(
+            "指定曲目（asr_lu_mp3_file_song）必须配 set_mode 0x01（单曲），当前 mode=%s。"
+            "2026-12-30 探针5 实测：根目录 file=0 + 0x01 才能点哪首放哪首；"
+            "file=1 + 0x00/0x04 实测全部落到目录第1首" % "/".join(_modes))
+    if _has_song:
+        _files = sorted({e.text for b in blocks if (b.attrib.get("type") or "") == "asr_lu_mp3_file_song"
+                         for v in b if tag(v) == "value" and v.attrib.get("name") == "file"
+                         for e in v.iter() if tag(e) == "field" and e.attrib.get("name") == "NUM"})
+        if [f for f in _files if f != "0"]:
+            errors.append(
+                "选曲 file 只能填 0（根目录），当前 file=%s。实测 file=1 文件夹路线点哪首都放第1首；"
+                "根目录放 1.mp3、2.mp3… 纯 ASCII 数字名，file 填 0" % "/".join(_files))
     for b in blocks:
         t = b.attrib.get("type") or ""
         if not t.startswith("asr_lu_mp3_"):
@@ -367,7 +429,8 @@ def cmd_tf_plan(args):
     for n in sorted(set(x for x in names if names.count(x) > 1)):
         warns.append("出现重名文件：%s" % n)
     if seq > 30:
-        warns.append("总曲目 %d 超过 30，注意 TF 卡拖拽顺序" % seq)
+        warns.append("总曲目 %d 超过 30：一个文件夹放得下但播放列表会变长；要分夹就用 --group-by artist，"
+                     "并记住分夹后 file 序号变了，.hd 里的 file 必须跟着改" % seq)
     if args.json:
         print(json.dumps({"ok": not errors, "errors": errors, "warnings": warns, "plan": rows},
                          ensure_ascii=False, indent=1))
@@ -383,7 +446,8 @@ def cmd_tf_plan(args):
     if warns:
         print("\nWARN：")
         for x in warns: print(" -", x)
-    print("\n提示：先建目录（1-文件夹/2-文件夹），再按上表顺序逐个复制文件；文件名不要带一二三四五六七八九。")
+    print("\n提示：先建「第 N 个文件夹」（示例 `1-软小枣`，别照抄成字面的 1-文件夹），"
+          "再按上表顺序逐个复制文件；序号＝复制顺序，文件名开头数字只是排序辅助，不要带一二三四五六七八九。")
     return 0 if not errors else 1
 
 
@@ -406,10 +470,19 @@ def _safe_name(name):
     return re.sub(r'[<>:"/\\|?*]', "_", name).strip() or "未命名"
 
 
+def cmd_title(title):
+    """命令词用短名：去掉括号里的版本/改编说明，避免被 12 字截断切出半截括号。
+    例：'大东北我的家乡 (DJ何鹏版)' -> '大东北我的家乡'；'卡农（经典钢琴版）' -> '卡农'
+    """
+    t = re.sub(r"[（(].*?[)）]", "", title).strip()
+    return t or title.strip()
+
+
 def cmd_organize(args):
     src = os.path.abspath(args.src)
-    dest = os.path.abspath(args.dest)
-    out = os.path.abspath(args.out)
+    dest, out, auto_root = resolve_organize_paths(args.dest, args.out)
+    if auto_root:
+        print("未指定输出目录，使用桌面默认整理目录：%s" % auto_root)
     if not os.path.isdir(src):
         print("源目录不存在：%s" % src, file=sys.stderr)
         return 2
@@ -428,20 +501,24 @@ def cmd_organize(args):
     if not files:
         print("源目录里没有 .mp3/.wav 文件：%s" % src, file=sys.stderr)
         return 2
-    files.sort(key=lambda x: x.lower())
+    # 排序决定 song 号：name=按文件名（默认，文件名带 1-2- 前缀时就是数字序）
+    #                mtime=按源文件修改时间（想按你自己放进文件夹的顺序，用这个）
+    if getattr(args, "order", "name") == "mtime":
+        files.sort(key=lambda x: (os.path.getmtime(os.path.join(src, x)), x.lower()))
+    else:
+        files.sort(key=lambda x: x.lower())
 
     parsed = []
     for rel in files:
         title, artist = split_title_artist(rel)
         parsed.append({"rel": rel, "title": title, "artist": artist})
 
-    # 分组
-    groups = {}
-    if args.group_by == "none":
-        groups["全部歌曲"] = parsed
-    else:
-        for it in parsed:
-            groups.setdefault(it["artist"], []).append(it)
+    # 2026-12-30 实测：文件夹路线（1-xxx/ + file=1）点哪首都落到第 1 首，已停用。
+    # organize 只产出「TF 卡根目录平铺 1.mp3 / 2.mp3 …」+ file=0 的工程。
+    if args.group_by != "none":
+        print("--group-by %s 已停用：文件夹路线（file=1）实测点哪首都放第 1 首；"
+              "请用默认的根目录平铺（--group-by none）" % args.group_by, file=sys.stderr)
+        return 2
 
     mapping = []
     commands = []
@@ -459,34 +536,19 @@ def cmd_organize(args):
         used_text.add(cand)
         return cand
 
-    folder_no = 0
     os.makedirs(dest, exist_ok=True)
-    for gname, items in groups.items():
-        folder_no += 1
-        safe_g = _safe_name(gname)
-        if _has_cn_num(safe_g):
-            # 中文数字换成阿拉伯数字，避免目录名影响
-            trans = str.maketrans("一二三四五六七八九", "123456789")
-            safe_g = safe_g.translate(trans)
-        folder_dir = os.path.join(dest, "%d-%s" % (folder_no, safe_g))
-        os.makedirs(folder_dir, exist_ok=True)
-        if args.group_by != "none" and not args.no_folder_commands:
-            text = unique_cmd("播放" + gname)
-            commands.append({"text": text, "kind": "play", "folder": folder_no, "song": 1, "reply": "好的",
-                             "label": "文件夹:%s" % gname})
-        for song_no, it in enumerate(items, 1):
-            ext = os.path.splitext(it["rel"])[1].lower()
-            dst_name = "%d%s" % (song_no, ext)
-            dst = os.path.join(folder_dir, dst_name)
-            shutil.copy2(os.path.join(src, it["rel"]), dst)
-            row = {"folder": folder_no, "folder_name": "%d-%s" % (folder_no, safe_g),
-                   "song": song_no, "file": dst_name, "title": it["title"],
-                   "artist": it["artist"], "src": it["rel"]}
-            mapping.append(row)
-            if not args.no_song_commands:
-                text = unique_cmd("播放" + it["title"])
-                commands.append({"text": text, "kind": "play", "folder": folder_no, "song": song_no,
-                                 "reply": "好的", "label": "歌曲:%s" % it["title"]})
+    for song_no, it in enumerate(parsed, 1):
+        ext = os.path.splitext(it["rel"])[1].lower()
+        # 根目录纯 ASCII 数字名：song 号就是文件名里的数字（实测中文名认不到）
+        dst_name = "%d%s" % (song_no, ext)
+        dst = os.path.join(dest, dst_name)
+        shutil.copy2(os.path.join(src, it["rel"]), dst)
+        mapping.append({"folder": 0, "folder_name": "根目录", "song": song_no, "file": dst_name,
+                        "title": it["title"], "artist": it["artist"], "src": it["rel"]})
+        if not args.no_song_commands:
+            text = unique_cmd("播放" + cmd_title(it["title"]))
+            commands.append({"text": text, "kind": "play", "folder": 0, "song": song_no,
+                             "reply": "好的", "label": "歌曲:%s" % it["title"]})
     for text, kind, reply in (("停止播放", "stop", "已停止"), ("暂停播放", "pause", "已暂停"),
                               ("继续播放", "resume", "好的"), ("下一曲", "next", "好的"),
                               ("上一曲", "prev", "好的"), ("增大音量", "volup", "好的"),
@@ -514,17 +576,17 @@ def cmd_organize(args):
     with open(base_noext + "_tfmap.md", "w", encoding="utf-8", newline="\n") as f:
         f.write("# TF 卡目录与语音命令映射\n\n")
         f.write("源目录：`%s`\nTF 目标：`%s`\n\n" % (src, dest))
-        f.write("| 文件夹 | 曲目 | 放置文件 | 歌名 | 歌手 | 语音命令 |\n|---|---|---|---|---|---|\n")
+        f.write("| 位置 | 曲目 | 放置文件 | 歌名 | 歌手 | 语音命令 |\n|---|---|---|---|---|---|\n")
         cmap = {(c.get("folder"), c.get("song")): c["text"] for c in commands if c.get("kind") == "play"}
         for r in mapping:
             cmd = cmap.get((r["folder"], r["song"]), "")
-            f.write("| %d-%s | %d | %s | %s | %s | %s |\n" % (
-                r["folder"], r["folder_name"].split("-", 1)[-1], r["song"], r["file"],
+            f.write("| %s | %d | %s | %s | %s | %s |\n" % (
+                r["folder_name"], r["song"], r["file"],
                 r["title"], r["artist"], cmd))
         f.write("\n控制命令：%s\n" % "、".join(
             c["text"] for c in commands if c["kind"] != "play"))
-        f.write("\n注意：把 TF 目标目录里的文件夹按编号顺序逐个拖进 TF 卡根目录（别批量全选）。\n")
-    print("已建 TF 目录：%s（%d 个文件夹，%d 首歌）" % (dest, folder_no, len(mapping)))
+        f.write("\n注意：把 TF 目标目录里的 1.mp3、2.mp3… 直接复制到 TF 卡【根目录】，不要放进子文件夹。\n")
+    print("已建 TF 根目录平铺：%s（%d 首歌：1.mp3…）" % (dest, len(mapping)))
     print("已生成 hd：%s" % out)
     print("映射清单：%s / %s" % (base_noext + "_tfmap.json", base_noext + "_tfmap.md"))
     print("命令词：%d 条（含唤醒词 %d 条）" % (len(commands), len(commands) + 1))
@@ -537,11 +599,12 @@ def main():
     sub = ap.add_subparsers(dest="cmd")
     g = sub.add_parser("generate", help="生成 MP3 播放工程 .hd")
     g.add_argument("--out", required=True)
-    g.add_argument("--folder", type=int, default=1)
+    g.add_argument("--folder", type=int, default=0, help="文件夹号，默认 0（根目录）；实测只有 file=0 能点歌")
     g.add_argument("--song", type=int, default=1)
-    g.add_argument("--mode", default="single", choices=list(MODES.keys()))
+    g.add_argument("--mode", default="single", choices=list(MODES.keys()),
+                   help="播放模式，默认 single(0x01)；实测只有 single 配 file=0 能点哪首放哪首")
     g.add_argument("--volume", type=int, default=45)
-    g.add_argument("--wake", default="小鹿小鹿")
+    g.add_argument("--wake", default="软小枣")
     g.add_argument("--play-word", default="播放音乐")
     g.add_argument("--overwrite", action="store_true")
     c = sub.add_parser("check", help="校验 MP3 工程与库/串口/避坑规则")
@@ -552,12 +615,17 @@ def main():
     t.add_argument("--json", action="store_true")
     o = sub.add_parser("organize", help="扫描 mp3 文件夹→建 TF 卡目录→生成配套 hd")
     o.add_argument("--src", required=True, help="源音频文件夹（歌名-歌手.mp3）")
-    o.add_argument("--dest", required=True, help="TF 卡根目录（输出文件夹）")
-    o.add_argument("--out", required=True, help="输出 .hd 路径")
-    o.add_argument("--group-by", default="artist", choices=["artist", "none"])
+    o.add_argument("--dest", help="TF 卡根目录（输出文件夹）；省略则桌面默认 天问MP3_整理\\TF卡根目录")
+    o.add_argument("--out", help="输出 .hd 路径；省略则桌面默认 天问MP3_整理\\播放音乐.hd")
+    o.add_argument("--group-by", default="none", choices=["artist", "none"],
+                   help="只支持 none：根目录平铺 1.mp3…（artist 已停用，文件夹路线实测点哪首都出第1首）")
+    o.add_argument("--folder-name", default="全部歌曲",
+                   help="已废弃（旧文件夹路线的残留参数，保留只为兼容旧命令行，不再生效）")
+    o.add_argument("--order", default="name", choices=["name", "mtime"],
+                   help="song 号怎么排：name=按文件名（默认）；mtime=按源文件修改时间（≈你放进文件夹的顺序）")
     o.add_argument("--mode", default="single", choices=list(MODES.keys()))
     o.add_argument("--volume", type=int, default=45)
-    o.add_argument("--wake", default="小鹿小鹿")
+    o.add_argument("--wake", default="软小枣")
     o.add_argument("--no-song-commands", action="store_true")
     o.add_argument("--no-folder-commands", action="store_true")
     o.add_argument("--overwrite", action="store_true")

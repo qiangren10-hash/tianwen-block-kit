@@ -23,6 +23,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -119,7 +120,7 @@ def probe_wiztree(timeout=120):
     exe = locate_wiztree()
     if not exe:
         return None, None
-    tmp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_wt_export")
+    tmp = os.path.join(tempfile.gettempdir(), "twb_wt_export")
     os.makedirs(tmp, exist_ok=True)
     for drv in [d + ":/" for d in "CDEFGH" if os.path.exists(d + ":/")]:
         csv = os.path.join(tmp, drv[0] + ".csv")

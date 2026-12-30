@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-30 10:56:52",
+ "generated_at": "2026-12-30 18:54:52",
  "twen_version": "1.3.0-p2",
  "counts": {
   "blocks_raw_sum": 3207,
@@ -23,7 +23,7 @@
    "asrpro_v5_servo6"
   ],
   "docs_twdocs_md": 158,
-  "corpus_hd": 153
+  "corpus_hd": 152
  },
  "files": {
   "_blocks_raw.json": {

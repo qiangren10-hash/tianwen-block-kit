@@ -6,6 +6,34 @@
 
 ---
 
+## 铁律零（最高优先级）：先查知识库 → 查不到问客户 → 再查资料 → 都不行就说不知道
+
+任何外设、引脚、库、板型、格式类问题，回答前按这个顺序走，**不许跳步、不许倒序**：
+
+1. **第一步：查本技能包知识库。** 对应编号文档先读一遍再动手：
+   - TF 卡 / 点歌顺序 → `references\50-tf-card-audio-guide.md`
+   - MP3 库 / 播放打断 → `references\18-asr-lu-mp3-library.md`、`tianwen-mp3\references\mp3-playbook.md`
+   - 引脚 / 复用冲突 → `references\53-pin-map.md`（数据真源 `scripts\data\pin_map.json`）
+   - 扩展板电气与脚位 → `references\60-aspro-expansion-board-kb.md`、`47-user-hardware-asrpro-expansion.md`
+   - 报错 / 失败现象 → `references\48-error-quick-reference.md`、`21-error-cases.md`
+   - 块长什么样 / 字段 → `twen.py search|get|who|libinfo`
+2. **第二步：知识库里没有、或知识库与实测对不上，先问客户（使用者本人）。** 直说“这条知识库没有”或“这条跟你上次实测冲突”，请他给答案，或请他把一手资料目录指给你（例如 `D:\aspro扩展板资料`）。**别自己找台阶下。**
+3. **第三步：客户也给不了，才去搜外部资料。** 只认厂商一手资料（天问文档中心、鹿小班官方资料包、官方例程）；二手帖子、别人博客只能当线索，不能当结论。
+4. **第四步：三级都拿不到，就直接说“不确定，这条我没查到”。** 禁止用样例文件名、别的模块手册、“常见说法”推断出一个结论，再讲成事实。
+
+**为什么写死这条（真实事故）**：2026-12-30，跳过第 1 步，凭长音频样例的文件名推断“按文件名数字编号”，而 `references\50-tf-card-audio-guide.md` 里早就写着“序号 = 复制进卡的顺序，跟文件名里的数字无关”。结果卡连改三版、六首歌全错，你还得反复问我“为什么是两个文件夹”。
+
+**出口前自检**：我这句话的依据是哪份文档、哪次实测、哪份一手资料？**指不出出处，就不许说出口，也不许写进交付说明。**
+
+**禁止清单**
+- 禁止把 DFPlayer / DY-SV5W 等其它模块的规则（`01` / `001.mp3`）套到本板；
+- 禁止用“网上说”“一般是这么干的”“看起来合理”替代查证；
+- 禁止把自己的推断写成交付里的“已验证事实”；
+- 禁止拿“样例长这样”倒推“规则就该这样”；
+- 查不到就明说查不到，**不确定不等于可以猜**。
+
+---
+
 ## 0. 一页照抄版（先做这 6 步）
 
 设 `<PKG>` 为本技能包根目录（含 `twen.py` 的目录），`<PY>` 为 Python 3 解释器；Windows 建议统一加 `-X utf8`，避免中文路径/输出乱码。
@@ -34,7 +62,8 @@
 <PY> -X utf8 <PKG>\tianwen-mp3\scripts\mp3_tool.py check <输出.hd> --json
 ```
 
-**三句铁律**
+**四句铁律**
+0. 先查知识库（`references\`）；查不到**先问客户**，客户也给不了再搜厂商一手资料；都没有就说“不确定”。出处指不出来就不许说出口（见开头「铁律零」）。
 1. 不认识的块/引脚/库，一律先查脚本，**禁止编造**。
 2. 交付前必须 `hd_lint` 通过；MP3 工程还必须 `mp3_tool.py check` 通过。
 3. 静态校验通过 ≠ 实机通过；未导入天问Block、未编译、未烧录、未上板，就必须明说“尚未实机验证”。
@@ -170,85 +199,117 @@
 用户提到“语音点歌 / MP3 播放 / 鹿小班 MP3 / ASR_LU_MP3 / TF 卡放歌 / 歌名-歌手 文件夹 → 自动建目录 + 写 .hd”时，先读 `tianwen-mp3/SKILL.md` 与 `tianwen-mp3/references/mp3-playbook.md`，再用 `mp3_tool.py`。
 
 ### 6.2 输入约定（organize）
-- 源文件夹里放音频，推荐命名：`歌名-歌手.mp3`（分隔符 `-` 或 `－`）；也接受 `歌手-歌名` 的兜底解析，但 `歌名-歌手` 优先。
-- 默认按歌手分组：每位歌手一个 `序号-歌手名` 文件夹；`--group-by none` 则全部放一个文件夹。
-- 音频复制进 TF 根目录时按顺序重命名为安全 ASCII 文件名（`1.mp3`、`2.mp3`…），避免中文数字“一二三四五六七八九”触发乱播。
-- 同时输出映射文件：`<out名>_tfmap.json` 与 `<out名>_tfmap.md`，记录每首歌的 `folder` / `song` / 原文件名 / TF 相对路径 / 识别命令词。
+- 源文件夹里放音频，推荐命名：`歌名-歌手.mp3`（分隔符 `-` 或 `－`）。
+- **输出一律是 TF 卡根目录平铺**：`1.mp3`、`2.mp3`…（2026-12-30 实测：文件夹路线 `1-软小枣\` + `file=1` 配 0x00/0x04 全部只出第 1 首，已停用；`--group-by artist` 会直接报错退出）。
+- 曲目号决定 `song`：`--order name`（按文件名，默认）或 `--order mtime`（按源文件修改时间）。
+- 音频复制进 TF 目录时重命名为纯 ASCII 数字名 `1.mp3`…（中文名 FAT32 短名会被截成 `3-最佳~1.MP3`，实测认不到）。
+- 命令词自动去括号版本说明：`大东北我的家乡 (DJ何鹏版)` → `播放大东北我的家乡`，避免被 12 字上限切成半截括号。
+- 同时输出映射文件：`<out名>_tfmap.json` 与 `<out名>_tfmap.md`，记录每首歌的 `folder`(恒 0) / `song` / 原文件名 / TF 路径 / 识别命令词。
 
 ### 6.3 一键命令
 ```powershell
+# 最简：只给源文件夹，默认输出到桌面 天问MP3_整理\
+<PY> -X utf8 <PKG>\tianwen-mp3\scripts\mp3_tool.py organize --src "D:\music\我的歌曲"
+
+# 也可显式指定输出目录与工程路径
 <PY> -X utf8 <PKG>\tianwen-mp3\scripts\mp3_tool.py organize `
   --src "D:\music\我的歌曲" `
   --dest "D:\music\TF卡根目录" `
   --out "D:\music\播放音乐.hd" `
-  --group-by artist --mode single --volume 60 --wake 小鹿小鹿
+  --order mtime --mode single --volume 60 --wake 软小枣
 ```
 
+**默认桌面目录（省略 `--dest`/`--out` 时）**：
+```text
+桌面\天问MP3_整理\
+├── TF卡根目录\1.mp3、2.mp3、3.mp3…   # 纯数字 ASCII 名，直接复制到卡根目录
+├── 播放音乐.hd
+├── 播放音乐_tfmap.json
+└── 播放音乐_tfmap.md
+```
+如果 `天问MP3_整理` 已存在且非空，脚本会自动改用 `天问MP3_整理_2`、`_3`…，不覆盖旧结果。只给 `--dest` 时 `.hd` 放到其上级目录；只给 `--out` 时 TF 目录放到其同级 `TF卡根目录`。
+
 常用参数：
-- `--group-by artist|none`：按歌手分组 / 不分组。
-- `--mode`：`order` / `single`（默认）/ `single_loop` / `folder_loop` / `folder_single_loop` / `all_random` / `folder_random`。
+- `--group-by none`：只支持 `none`（根目录平铺，`file` 恒 0）。`artist` 已停用。
+- `--order name|mtime`：`song` 号按文件名 / 按源文件修改时间排。
+- `--mode`：默认 `single`(0x01)。`order`(0x00) / `single_loop`(0x02) / `folder_loop`(0x03) / `folder_single_loop`(0x04) 等其他值 `check` 不认。
+  **硬规则：点哪首放哪首的唯一实测可行组合 = 根目录 `1.mp3`… + `file=0` + `set_mode(0x01)` + `start()`，选曲前不放 `stop()`**。`check` 会把 mode≠0x01 或 file≠0 直接报 ERROR。
 - `--volume`：MP3 音量 0–100（与系统播报音量 `vol_set` 1–7 独立）。
-- `--wake`：唤醒词，默认 `小鹿小鹿`。
-- `--no-song-commands` / `--no-folder-commands`：命令词太多时裁剪（2M 板总命令词上限约 200，含唤醒）。
+- `--wake`：唤醒词，默认 `软小枣`（项目 IP 名）。**命名口径：装置叫什么，唤醒词就叫什么**——装置名、工程名、唤醒词必须是同一个名字（本项目一律用「软小枣」）；不许拿板厂出厂词「小鹿小鹿」当默认，也不许自己另起名。2~5 字最灵，换名字直接 `--wake 你的名字`。
+- `--no-song-commands`：命令词太多时裁剪（2M 板总命令词上限约 200，含唤醒）。
 - `--overwrite`：允许覆盖已存在的 `.hd`/映射文件；默认不覆盖，先确认再开启。
-- `--src` 只读源音频；`--dest` 下同名文件默认不覆盖，重跑先清理或换目录。
 
 ### 6.4 organize 生成逻辑（要能向用户解释清楚）
-1. 扫描源文件夹（递归），解析“歌名-歌手”，按歌手分组并稳定排序（同歌手按原顺序）。
-2. 创建 TF 目录：`1-歌手A`、`2-歌手B`…；每首音频复制为 `1.mp3`、`2.mp3`…，并写入映射 JSON/MD。
+1. 扫描源文件夹（递归），解析“歌名-歌手”，按 `--order` 稳定排序（默认文件名）。
+2. 在 TF 目录根下直接平铺复制为 `1.mp3`、`2.mp3`…（编号=曲目号=`song`），并写入映射 JSON/MD。
 3. 生成 `setup`：
    - 0 唤醒词；
-   - 1 “播放音乐”或各歌分支；
-   - 每个歌手一条“播放+歌手名”命令（可关）；
    - 每首歌一条“播放+歌名”命令（可关）；
    - 控制命令：停止播放、暂停播放、继续播放、下一曲、上一曲、增大音量、减小音量。
 4. `hardware_init` 固定顺序：`serial_begin Serial1 PA_2 PA_3 115200` → `asr_lu_mp3_init` → `asr_lu_mp3_reset`。
-5. `ASR_CODE`：开头 `asr_lu_mp3_set_vol`，然后 `switch(asr_snid)`：每个点歌分支都是 **先 `stop()` 打断 → `set_mode` → `file_song(folder,song)` → `start()`**；停止=`stop()`、暂停=`pause()`、继续=`start()`、切歌=`next/previous()`。
+5. `ASR_CODE`：开头 `asr_lu_mp3_set_vol`，然后 `switch(asr_snid)`：每个点歌分支 **`set_mode(0x01)` → `file_song(0,song)` → `start()`（不放 `stop()`）**；停止=`stop()`、暂停=`pause()`、继续=`start()`、切歌=`next/previous()`。
+   switch 结构必须是 `elseif=命令条数`、`IF0=asr_snid`、`IF1..IFN` + `DO1..DON` + **`DO0`（else 空分支）**；缺 DO0 或 elseif 少 1，最后一条命令只回话不执行。
 6. 尾注释：`edittype="asr_pro"`、`officialLib="[]"`、`personalLib="["ASR_LU_MP3"]"`。
 
 ### 6.5 歌曲打断（两层，都要讲）
-- **逻辑层（已内置）**：每个点歌分支先 `stop()` 再起新歌，避免两首叠播；停止/暂停/继续/切歌命令直接打断当前播放。说“下一曲/上一曲”会切歌。
+- **逻辑层（已内置）**：点歌分支直接 `set_mode(0x01)`→`file_song`→`start()`，新歌顶掉旧歌（实测带 `stop()` 会恒出第 1 首，所以不能加）；停止/暂停/继续/切歌命令用 `stop()/pause()/start()/next()/previous()`。
 - **声学层（需用户改 SDK）**：喇叭正在放歌时，麦克风可能听不到唤醒词/命令。要在 ASRPRO SDK 的 `projects/offline_asr_sample/src/user_config.h` 打开回声消除（打断）并 rebuild 烧录；这是固件层开关，`.hd` 改不了。不要声称已开启，只能提醒用户按手册操作并确认。
 
 ### 6.6 单曲模板 / 校验 / TF 计划
 ```powershell
-# 只生成单首播放模板
-<PY> -X utf8 <PKG>\tianwen-mp3\scripts\mp3_tool.py generate --out 播放音乐.hd --folder 1 --song 1 --mode single --volume 45 --wake 小鹿小鹿 --play-word 播放音乐
+# 只生成单首播放模板（默认就是 file=0 + single）
+<PY> -X utf8 <PKG>\tianwen-mp3\scripts\mp3_tool.py generate --out 播放音乐.hd --folder 0 --song 1 --mode single --volume 45 --wake 软小枣 --play-word 播放音乐
 
-# 校验 MP3 工程（检查 personalLib、UART1 引脚/波特率、初始化顺序、BUG、引脚冲突等）
+# 校验 MP3 工程（检查 personalLib、UART1 引脚/波特率、初始化顺序、BUG、mode/file 规则等）
 <PY> -X utf8 <PKG>\tianwen-mp3\scripts\mp3_tool.py check 播放音乐.hd --json
 
-# 手工给 TF 目录写拖拽计划
+# 手工给 TF 目录写复制计划
 <PY> -X utf8 <PKG>\tianwen-mp3\scripts\mp3_tool.py tf-plan --manifest tf.json
 ```
-`tf.json` 示例：
+`tf.json` 示例（**根目录平铺**，实测唯一可行路线）：
 ```json
-{"root":["开场.mp3"],
- "folders":[{"name":"1-陈奕迅","folder":1,"files":["富士山下.mp3","好久不见.mp3"]},
-            {"name":"2-毛不易","folder":2,"files":["消愁.mp3"]}]}
+{"root":["1.mp3","2.mp3","3.mp3","4.mp3","5.mp3","6.mp3"],"folders":[]}
 ```
-`tf-plan` 输出每个文件的拖拽顺序、`file/song` 映射，并警告文件名含“一二三四五六七八九”、重名、超量。
+- **2026-12-30 实机定论（探针5 实测，5/6 命中；第 6 条是 switch 缺 DO0 的生成器 bug，已修）**：
+  **唯一可行写法 = TF 卡根目录平铺纯 ASCII 数字名 `1.mp3`~`6.mp3` + `file=0` + `set_mode(0x01)` + `start()`，选曲前不放 `stop()`。**
+  - 文件夹路线（`1-软小枣\` + `file=1`）配 `0x00`/`0x04`：点哪首都出第 1 首（已废弃）。
+  - 选曲前带 `stop()`：也恒出第 1 首（已废弃）。
+  - 中文文件名：FAT32 短名被截成 `3-最佳~1.MP3`，模块认不到。
+- 实测结论已写进 `mp3_tool.py check`（mode 必须 0x01、file 必须 0）、`organize`（输出根目录平铺）和 `tianwen-block` 技能文档。
 
-### 6.7 TF 卡写入铁律
-- 文件 ID 由**拖入 TF 卡的先后顺序**决定，固件不读文件名数字；必须按 `organize`/`tf-plan` 的顺序**一首一首复制**，不要全选批量拖。
-- `folder=0` 根目录，`1/2/...` 对应数字开头文件夹；`song` 是该目录内第几首。
-- 文件名不能含中文数字“一二三四五六七八九”；`organize` 已重命名为 ASCII 数字，手工整理时也要遵守。
-- 9 张 2M 板注意总音频容量，替换音频总量尽量控制在约 1.5MB 内（历史经验，以实测为准）。
+**铁律一：`.hd` 是唯一依据，卡要跟着 hd 走，不是反过来。**
+- 改完工程，先把点歌分支的 `file/song` 从 hd 里解出来，再核对卡根目录 `N.mp3` 是不是那首歌。
+- 核对方法：读 `asr_id` 词条（词条 id）+ `controls_switch_case`（case 值 → DO 链里的 `asr_lu_mp3_file_song`），再和卡根目录比对。不许凭记忆排序。
+
+**铁律二：绝对禁止把别的模块的规则套过来。**
+- DFPlayer / DY-SV5W 用 `01/` + `001.mp3`、按文件名数字解析，**本板不吃这套**。
+
+**踩过的坑记在这里，别再犯：**
+
+| 错误 | 表现 | 正确做法 |
+|---|---|---|
+| 用 `1-软小枣\` 文件夹 + `file=1` | 点哪首都出第 1 首 | 根目录 `1.mp3`… + `file=0` + `0x01` |
+| 用 `mode 0x00`/`0x04` 配选曲 | 同上，全出第 1 首 | `set_mode(0x01)` |
+| 点歌分支前加 `stop()` | 同上，全出第 1 首 | 去掉 `stop()`，直接 `set_mode`→`file_song`→`start()` |
+| 套 DFPlayer `01/001` | 全部映射错乱 | 根目录 `1.mp3`、`2.mp3` |
+| switch 缺 `DO0` / `elseif` 少 1 | 最后一条命令只回话不执行 | `elseif=命令条数`、补齐 `DO0` |
+
+- 9 张 2M 板注意总音频容量，替换音频总量尽量控制在约 1.5MB 内（历史经验，以实测为准）。**TF 卡上的歌不吃芯片空间。**
 - 不在脚本里自动格式化 TF 卡；由用户手动清理/复制。
 
 ### 6.8 MP3 常见失败对照
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| 导入后缺块/缺库 | 没声明 `personalLib` 或未本地导入 `ASR_LU_MP3.zip` | 尾注释补 `personalLib="["ASR_LU_MP3"]"`；IDE 添加扩展→用户库→本地导入 |
+| 导入后缺块/缺库 | 没声明 `personalLib` 或没本地导入 `ASR_LU_MP3.zip` | 尾注释补 `personalLib="["ASR_LU_MP3"]"`；IDE 添加扩展→用户库→本地导入 |
 | 播放无声/无反应 | UART1 复用没配、PA2/PA3 被占、未初始化、喇叭没接 | 查初始化顺序；确认 PA2=TX、PA3=RX、115200 |
 | 开机重复播 1 号歌 | `set_vol`/`set_mode` 放进了 `setup`/`hardware_init` | `set_vol` 放 `ASR_CODE` 开头，`set_mode` 放命令分支（库 BUG） |
-| 播错歌/乱播 | TF 文件批量拖入乱序；名字含中文数字 | 按映射顺序逐首复制；重命名后再拷 |
+| 播错歌/乱播 | 用了文件夹路线/中文名/`mode` 非 0x01/带 `stop()` | 根目录 `1.mp3`… + `file=0` + `0x01` + 无 stop；`check` 报 ERROR |
+| 点哪首都放第一首 | 同上（旧结论“改 0x00”已被实测推翻） | 同上，**不要**改回 0x00 |
+| 只有某一首没声 | `song=N` 但卡根目录没有 `N.mp3` | 对表：`song=N ↔ 根目录 N.mp3` |
+| 最后一条命令只回话不执行 | `controls_switch_case` 缺 `DO0` 或 `elseif` 少 1 | `elseif=命令条数`、补齐 `DO0` 与 `DO1..DON` |
 | 音量调了没用 | 混淆 MP3 音量 0–100 与系统 `vol_set` 1–7 | 用 `asr_lu_mp3_set_vol` 或 `volumeUp/Down` |
 | 播放中叫不应 | 未开声学回声消除打断 | 按 6.5 改 SDK `user_config.h` 后 rebuild 烧录（需用户确认） |
-| 超 10/30 首乱 | TF 顺序/数量限制或命令词超限 | 分文件夹；减少命令词（`--no-song-commands` / `--no-folder-commands`） |
 | XML/BOM 导入失败 | 手改坏或带 BOM | UTF-8 无 BOM 另存，重跑 `mp3_tool.py check` + `hd_lint.py` |
-
----
 
 ## 7. 验证层级与交付口径
 
@@ -265,7 +326,7 @@
 产物：<绝对路径>
 板型/模式：asrpro / single / volume=60
 校验：mp3_tool check 通过；hd_lint 0 error / 0 warning
-TF 顺序：1-周杰伦/1.mp3(晴天) → 2.mp3(稻香) → 2-费玉清/1.mp3(一剪梅)
+TF：根目录 1.mp3(淘汰) 2.mp3(稳稳的幸福) 3.mp3(最佳损友) …（纯 ASCII 数字名，file=0，song=文件名数字）
 未实机：尚未在天问Block 导入/编译/烧录，需你上板确认
 ```
 
@@ -302,15 +363,15 @@ TF 顺序：1-周杰伦/1.mp3(晴天) → 2.mp3(稻香) → 2-费玉清/1.mp3(�
 4. `scripts/test_p2_features.py`
 5. `scripts/gen_counts.py --check`
 6. `tianwen-mp3/scripts/test_mp3_tool.py`（包内副本 + 独立/用户技能副本）
-7. 端到端假音频：`organize` → TF 目录/映射 → `check` → `hd_lint` → 校验 `.hd` 内 `file/song` 与映射一致、含 `stop()` 打断与暂停/继续命令
+7. 端到端假音频：`organize` → TF 目录/映射 → `check` → `hd_lint` → 校验 `.hd` 内 `file=0/song` 与映射一致、无 `stop()` 前置、mode=0x01、含暂停/继续命令
 8. 清理 `__pycache__` / `.twb_home.json` → 重打 zip → 校验 zip 内无缓存文件
 
 ---
 
 ## 11. 版本与交付物
 
-- 发布版本：`2.1`（见仓库根目录 `VERSION` / `CHANGELOG.md`）；底层工具版本：`1.3.0-p2`（`twen.py version --json` 为准）。
+- 发布版本：`2.2`（见仓库根目录 `VERSION` / `CHANGELOG.md`；2.2 推翻 2.1 的「必须 0x00」，改为根目录 `1.mp3`… + `file=0` + `0x01` + 无 stop）；底层工具版本：`1.3.0-p2`（`twen.py version --json` 为准）。
 - 合并包内容：天问Block 主技能 + `references/60` 扩展板总表 + `tianwen-mp3` MP3 子技能 + 本指南 + 仓库 README/CHANGELOG。
-- GitHub 仓库：`qiangren10-hash/tianwen-block-kit`（tag `v2.1`）。
+- GitHub 仓库：`qiangren10-hash/tianwen-block-kit`（已发布 tag 与 Release：`v2.2`）。
 - 源码包 zip：`<工作目录>/tianwen-block_含MP3_20261230.zip`（以实际最新文件名为准）。
 - 实机未完成项：P0-5 黄金测试（需 Windows 天问Block + ASRPRO V5.0 实板）、真实歌曲文件夹实测、exe 是否重打包待用户决定。

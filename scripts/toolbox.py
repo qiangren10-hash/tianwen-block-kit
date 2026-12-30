@@ -230,8 +230,12 @@ def main():
             do_open_usage()
             pause()
         elif choice == "10":
-            rc, out = run([PY, os.path.join(SCRIPTS, "twb_regression.py")])
-            print(out.rstrip())
+            script = os.path.join(SCRIPTS, "twb_regression.py")
+            if not os.path.isfile(script):
+                print(u"该全量回归脚本未随发布包提供（它针对旧的 universal/ 目录结构，已过期）。")
+            else:
+                rc, out = run([PY, script])
+                print(out.rstrip())
             pause()
         elif choice == "":
             continue

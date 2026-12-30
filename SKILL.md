@@ -115,8 +115,8 @@ agent_created: true
 
 MCP 缺失不影响核心能力，按此链路取官方资料：
 
-1. `references/` 知识文档 + `docs-twdocs/`（159 篇官方文档中心全文，含各芯片手册、编程手册、常见问题——查手册/官方说法首选）
-2. `corpus/`（151+ 个真实工程）与 `golden-samples/`（精选范本）——查"这种功能别人怎么搭"首选
+1. `references/` 知识文档 + `docs-twdocs/`（158 篇官方文档中心全文，含各芯片手册、编程手册、常见问题——查手册/官方说法首选）
+2. `corpus/`（152 个真实工程）与 `golden-samples/`（精选范本）——查"这种功能别人怎么搭"首选
 3. 本机 `{TWB}\<主板>\` 下的 `lib/`、实际范例文件、`main.c`（{TWB} 已解析时）
 4. `scripts/tianwen_mcp_client.py`——用 Python 直连官方 SSE/streamable-http 服务（同数据源，无需连接器授权）
 5. 都没有 → 明确告知用户哪些资料查不到，禁止臆造芯片 API 或寄存器定义
@@ -135,9 +135,9 @@ MCP 缺失不影响核心能力，按此链路取官方资料：
 - `references/15-user-preference-profile.md`：通用偏好模板（不含作者个人默认）。个人默认在本地 `profile/profile.json`；首次使用没有该文件时先问用户板型/扩展板/默认引脚，不得猜。字段见 `profile/README.md`。
 - `references/16-golden-sample-fengfeng.hd` + `references/16-golden-sample.md`：黄金范本——带灯带/喷雾/RTOS 的复杂字符工程完整样本（修复版，含 play_audio 异步等待的正确写法）和工程模式解读。用户要生成复杂语音机器人程序时照这份的结构与安全模式写。
 - `references/60-aspro-expansion-board-kb.md`：**ASRPRO V5.0 扩展板/开发板综合知识库总表**——规格书电气参数、16 脚定义与 5V 耐压、板载资源（PA4 WS2812/锂电/J1 麦克风跳线/3V3≤10mA）、MP3/TF 卡使用与 BUG、出厂例程 ID、6 路舵机扩展板引脚、排错速查。涉及 V5.0 板/扩展板/MP3 时先读它。
-- `references/17-asrpro-v5-module.md`：ASRPRO V5.0 板资料——板载 WS2812B 在 PA4、MP3/TF 卡文件序号由拖拽顺序决定（文件名无效）、MP3 库 BUG 规避（音量词条禁入初始化）、播放控制指令 ID 表。涉及 V5.0 板或 MP3 播放时必读。
+- `references/17-asrpro-v5-module.md`：ASRPRO V5.0 板资料——板载 WS2812B 在 PA4、MP3/TF 卡曲目号由**写入顺序**决定（文件名里的数字只是排序辅助）、MP3 库 BUG 规避（音量词条禁入初始化）、播放控制指令 ID 表。涉及 V5.0 板或 MP3 播放时必读。
 - `references/18-asr-lu-mp3-library.md`：ASR_LU_MP3（鹿小班MP3）用户库块参考——6 个块的 type/字段/生成代码映射、播放模式值表。解读或生成含 MP3 块的工程时用；块定义已并入 `_blocks_raw.json`，block_lookup 可查。
-- `tianwen-mp3/SKILL.md` + `tianwen-mp3/references/mp3-playbook.md` + `tianwen-mp3/scripts/mp3_tool.py`：**MP3 语音点歌子技能（已并入本包）**——`organize` 扫“歌名-歌手.mp3”文件夹自动建 TF 目录/映射/配套 `.hd`；`generate` 单曲模板；`check` 校验 personalLib/UART1/初始化顺序/库 BUG；含停止/暂停/继续/切歌与每分支 `stop()` 打断逻辑。用户要做语音点歌、TF 卡放歌、MP3 工程时先读它。
+- `tianwen-mp3/SKILL.md` + `tianwen-mp3/references/mp3-playbook.md` + `tianwen-mp3/scripts/mp3_tool.py`：**MP3 语音点歌子技能（已并入本包）**——`organize` 扫“歌名-歌手.mp3”文件夹自动建 TF 目录（**根目录平铺 `1.mp3`… 纯 ASCII 数字名**，`file=0`）+ 映射 + 配套 `.hd`；`generate` 单曲模板（默认 `folder=0`/`mode=single`）；`check` 校验 personalLib/UART1/初始化顺序/库 BUG 以及「点歌必须 `mode=0x01` 且 `file=0`、选曲前不许 `stop()`」；含停止/暂停/继续/切歌命令。用户要做语音点歌、TF 卡放歌、MP3 工程时先读它。
 - `references/19-asrpro-board-spec.md`：ASRPRO 开发板规格书要点——10 个 GPIO 完整管脚表、PA4=PG_EN 编程脚警示、3 路 UART/6 路 PWM 分配、供电电流约束。选引脚/接外设前先读。
 - `references/53-pin-map.md` + `scripts/data/pin_map.json`：**ASRPRO 引脚唯一真源**（丝印↔芯片脚↔.hd PIN 数字↔PWM 通道↔复用↔雷区；profile：asrpro_v5 / asrpro_v5_servo6 / asrpro_plus / asr_pro_e）。`hd_lint.py <x.hd> [--profile ...]` 按它校验引脚：不在白名单报 ERROR、雷区脚 WARN（PA4 会提示 PC4 写 20）。写任何 PIN 字段前先查它，不要凭记忆填数字。
 - `references/47-user-hardware-asrpro-expansion.md`：通用硬件参考（ASRPRO V5.0 主控 + 6路PWM舵机扩展板典型丝印/供电），引脚数字与 pin_map 对齐；个人装备以本地 `profile/profile.json` 为准。
