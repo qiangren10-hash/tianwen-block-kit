@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "note": "空白个人档案模板：复制为 profile/profile.json 后再填；未填/缺失时 AI 必须先问用户板型与硬件，不得默认套用。",
+ "board": null,
+ "expansion_board": null,
+ "reserved_pins": [],
+ "default_servo_sockets": {},
+ "preferences": {
+  "need_wiring_table": true,
+  "need_command_table": true,
+  "language": "zh"
+ },
+ "confirmed_by_user": false,
+ "confirmed_at": null
+}

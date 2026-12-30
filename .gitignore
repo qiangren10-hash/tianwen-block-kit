@@ -1,20 +1,4 @@
 __pycache__/
 *.pyc
-*.pyo
-*.egg-info/
-.pytest_cache/
-.venv/
-venv/
-env/
-.DS_Store
-Thumbs.db
-*.hd.bak
-
-# 官方GitHub仓库本地副本（285MB，不入git，见knowledge-base/22-official-github-ecosystem.md）
-tools/official-repos/
-
-# 第三方整仓/附件本地留存（142MB，含 tar.gz/pptx/PCB/截图，不入git，见knowledge-base/23/24）
-tools/official-hd/
-
-# 40MB 编程手册：内容已由 28 篇网页版全文覆盖，原件留在磁盘不入 git
-tools/attachments_v5/ASRPRO*编程模式开发手册.pdf
+.twb_home.json
+*.bak

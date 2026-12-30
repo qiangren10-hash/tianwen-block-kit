@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 tianwen-block-kit contributors
+Copyright (c) 2026 天问Block 技能包第三方整理贡献者
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+----------------------------------------------------------------------------
+范围说明：本许可仅覆盖本包中由整理者原创的脚本、说明与模板。
+下方所列第三方内容（天问官方文档/例程/软件、GitHub 社区 .hd 语料、
+官方库 XML 等）不适用本许可，其版权归各自权利人，详见 NOTICE 与
+THIRD-PARTY.md。若你对外分发本包，请先阅读 THIRD-PARTY.md 自行核实授权。

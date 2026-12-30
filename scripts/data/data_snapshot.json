@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-30 10:56:52",
+ "twen_version": "1.3.0-p2",
+ "counts": {
+  "blocks_raw_sum": 3207,
+  "blocks_raw_board_keys": 15,
+  "blocks_raw_real_board_keys": 13,
+  "blocks_raw_pseudo_keys": [
+   "corpus-observed",
+   "official-extension"
+  ],
+  "blocks_raw_builtin_distinct_types": 1052,
+  "official_libs_all": 813,
+  "official_lib_block_entries": 5748,
+  "official_lib_distinct_types": 3550,
+  "lib_block_map_keys": 3550,
+  "union_distinct_block_types": 4379,
+  "pin_map_profiles": [
+   "asr_pro_e",
+   "asrpro_plus",
+   "asrpro_v5",
+   "asrpro_v5_servo6"
+  ],
+  "docs_twdocs_md": 158,
+  "corpus_hd": 153
+ },
+ "files": {
+  "_blocks_raw.json": {
+   "bytes": 761975,
+   "sha256": "8ac60ca60c368e00022f5cf2c6e4440b39acef94807940332ad7655806d04fad"
+  },
+  "_official_libs_all.json": {
+   "bytes": 471947,
+   "sha256": "3514918416f26edd08476ca87648f20b7a6b50e87d16d432c796f27cd0d82c72"
+  },
+  "_lib_block_map.json": {
+   "bytes": 720334,
+   "sha256": "07d4cca0634ae82f5114b14b6ab4eb30cbc3859248610aaa8d008fa2d7e5de7d"
+  },
+  "board_registry.json": {
+   "bytes": 2960,
+   "sha256": "386e785ea33f907e894d3e97df740cec26f9f16287063094cf2e1680f200d274"
+  },
+  "pin_map.json": {
+   "bytes": 17371,
+   "sha256": "31683198e2c597d9d0a3900a1eb39fe1de4fc8544f85c6424c4cdbc8d17d9d31"
+  },
+  "synonyms.json": {
+   "bytes": 736,
+   "sha256": "3d7f17899f9f6f3bf204d0a49c33ad07476d8c9e22e8051caecdff753b1ade30"
+  }
+ }
+}

@@ -1,4 +1,4 @@
-# .hd 语料索引（151 个工程）
+# .hd 语料索引（153 个工程）
 
 > 结构：`corpus/<板型>/仓库名__文件名.hd`。全部经校验；XML=图形工程，CODE=字符模式 C++ 源码。
 > 块定义速查在 `blocks/`，无需读 `knowledge-base/_blocks_raw.json`。

@@ -1,0 +1,504 @@
+{
+ "schema": 1,
+ "id": "pin_map",
+ "updated": "2026-12-30",
+ "title": "ASRPRO 引脚唯一真源（pin_map.json）",
+ "what_it_is": "丝印 ↔ 芯片脚 ↔ .hd PIN 数字 ↔ PWM 通道 ↔ 复用 ↔ 雷区 的唯一结构化真源。人读版见 references/53-pin-map.md；hd_lint.py 的引脚校验直接读本文件。",
+ "how_to_use": [
+  "编号规律：PAx=x、PBx=8+x、PCx=16+x、PDx=24+x（例：PC4=20、PB5=13、PA4=4）。",
+  "找引脚：先在 profiles.<profile>.pins 里按 silk/name/pin 任一字段查。",
+  "生成工程：只用白名单内（profiles.<profile>.pins）的 pin；带 warn/msg 的脚先看雷区说明再决定。",
+  "Plus 专属脚（7/11/12/17/18/19/21/24/27/28）不得作为 V5 默认参考；V5 工程写这些值 lint 会报错。",
+  "校验：python scripts/hd_lint.py xxx.hd [--profile asrpro_v5|asrpro_v5_servo6|asrpro_plus|asr_pro_e]；默认 asr_pro→asrpro_v5、asr_pro_e→asr_pro_e。"
+ ],
+ "sources": [
+  {
+   "name": "ASRPRO 开发板规格书 V1.1 · 表4 管脚定义（p6-8）",
+   "path": "外部官方资料（未随包）：ASRPRO开发板规格书 V1.1.pdf",
+   "use": "10 个可用 IO、复用功能、PWM 通道、5V 耐压、上电默认状态、3V3 电流上限"
+  },
+  {
+   "name": "ASRPRO V5.0 开发板资料说明",
+   "path": "外部官方资料（未随包）：ASRPRO V5.0 开发板资料说明.md",
+   "use": "V5 板排针上下排丝印、板载 WS2812B 接 PA4、板载 MP3 走串口1 PA2/PA3(115200)"
+  },
+  {
+   "name": "ASRPRO V5.0 出厂例程 V1.1",
+   "path": "外部官方资料（未随包）：ASRPROV5.0出厂例程V1.1.hd",
+   "use": "实物验证：pins_digital=4(PA4 板载灯) ×9、pins_all=2/3(PA2/PA3 串口1) ×2，edittype=asr_pro"
+  },
+  {
+   "name": "ASRPRO 编程模式开发手册（p64-67、p122、p41/45）",
+   "path": "外部官方资料（未随包）：ASRPRO编程模式开发手册.pdf",
+   "use": "PA_4 板载灯第五功能=PWM2；串口0 固定 PB_5/PB_6、串口1=PA2/PA3、串口2=PA5/PA6；PA_0/PA_1/PC_4/PA_6 可作 GPIO 输出"
+  },
+  {
+   "name": "扩展板 6 路舵机座丝印样本（2026-12-16）",
+   "path": "references/47-user-hardware-asrpro-expansion.md（通用硬件参考）",
+   "use": "6路PWM舵机座丝印顺序 PC4/PA6/PA5/PA4/PA1/PA0；扩展板接口 ⑦串口0 ⑧IIC&串口1"
+  }
+ ],
+ "numbering": {
+  "PAx": "x",
+  "PBx": "8+x",
+  "PCx": "16+x",
+  "PDx": "24+x",
+  "range": "0-31（PA0-7=0-7，PB0-7=8-15，PC0-7=16-23，PD0-7=24-31）",
+  "accepted_forms": [
+   "数字 PIN 值（如 20）",
+   "芯片脚字符串 PA_4 / PA4 / PC_4 / PB_5（大小写不敏感，下划线可省）"
+  ]
+ },
+ "plus_only_pins": [
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  15,
+  16,
+  17,
+  18,
+  19,
+  21,
+  24,
+  25,
+  27,
+  28
+ ],
+ "plus_only_note": "ASRPRO-Plus 相对 V5 多出来的脚：方案给 10 个（7=PA7、11=PB3、12=PB4、17=PC1、18=PC2、19=PC3、21=PC5、24=PD0、27=PD3、28=PD4）；核对官方工程又观察到 6 个（8=PB0、9=PB1、10=PB2、15=PB7、16=PC0、25=PD1，见 ‘ASRPRO-Plus出厂程序.hd’ 与 4.扩展范例 7/8/9/19），一并归为 Plus 专属；24=PD0 只在方案里出现、语料未见。仅 Plus 板引出，V5 排针没有，不得作为 V5 默认参考。",
+ "chip_notes": [
+  "GPIO 外部中断只支持 PA0-PA7、PB0-PB7，不包含 PC 端口（28 号文档·手册中断范例）。",
+  "10 个可用 IO（规格书表2：可用 IO 口数量=10）：PA0 PA1 PA2 PA3 PA4 PA5 PA6 PB5 PB6 PC4。",
+  "3V3 排针（序列号14）是芯片内部 3.3V LDO 输出，电流不超过 10mA，别给外设供电。",
+  "V5 板载 MP3 占串口1（PA2=TX、PA3=RX，115200）；串口0 固定 PB5/PB6 且无法更改；串口2=PA5/PA6。"
+ ],
+ "profiles": {
+  "asrpro_v5": {
+   "title": "ASRPRO V5.0 开发板 / TW-ASR-Pro V1.0（单主控板，30×28mm，10 个可用 IO）",
+   "boards": [
+    "asr_pro"
+   ],
+   "is_default_for": "asr_pro",
+   "verification": "官方规格书 V1.1（表4）+ 出厂例程实测 + 扩展板丝印样本",
+   "pins": [
+    {
+     "pin": 0,
+     "name": "PA0",
+     "silk": "PA0（排针下排第5脚，序列号13）",
+     "header_pin": 13,
+     "funcs": [
+      "GPIO PA0",
+      "PWM5",
+      "外部晶振 XIN（上电默认，正常应用无需外接晶振）"
+     ],
+     "pwm": "PWM5",
+     "power_on": "XIN 晶振（上电默认）",
+     "five_v_tolerant": true,
+     "level": "info",
+     "msg": "PA0 上电默认外部晶振 XIN，作 GPIO/PWM5 需代码切回（图形块自动处理）；6路舵机座 PA0 位（PWM5）。",
+     "verified": "规格书表4 序列号13"
+    },
+    {
+     "pin": 1,
+     "name": "PA1",
+     "silk": "PA1（排针下排第6脚，序列号12）",
+     "header_pin": 12,
+     "funcs": [
+      "GPIO PA1",
+      "外部晶振 XOUT（上电默认，正常应用无需外接晶振）"
+     ],
+     "pwm": null,
+     "power_on": "XOUT 晶振（上电默认）",
+     "five_v_tolerant": true,
+     "level": "info",
+     "msg": "PA1 上电默认外部晶振 XOUT，作 GPIO 需代码切回（图形块自动处理）；官方规格书未给 PA1 分配 PWM 通道。",
+     "warn_if_pwm": true,
+     "pwm_msg": "PA1 无官方 PWM 通道（规格书表4 只列 XOUT/GPIO；6路舵机座 PA1 丝印虽标 PWM，但未实测，禁止默认分配为 PWM），要 PWM 请换 PA0/PA4/PA5/PA6/PC4。",
+     "verified": "规格书表4 序列号12"
+    },
+    {
+     "pin": 2,
+     "name": "PA2",
+     "silk": "PA2（排针上排第5脚，序列号5）",
+     "header_pin": 5,
+     "funcs": [
+      "GPIO PA2（上电默认）",
+      "IIS0_SDI",
+      "IIC0_SDA",
+      "UART1_TX",
+      "PWM0",
+      "RC_CLK_V"
+     ],
+     "pwm": "PWM0",
+     "power_on": "GPIO",
+     "five_v_tolerant": true,
+     "level": "warn",
+     "msg": "PA2 与板载 MP3（串口1 TX=PA2/115200）、IIC0_SDA、串口1_TX 共线，也是 6路扩展板 IIC&串口1 座信号脚；带板载 MP3 的工程不要挪用，改接别处外设请换 PA5/PA6/PC4 等。",
+     "verified": "规格书表4 序列号5"
+    },
+    {
+     "pin": 3,
+     "name": "PA3",
+     "silk": "PA3（排针上排第6脚，序列号6）",
+     "header_pin": 6,
+     "funcs": [
+      "GPIO PA3（上电默认）",
+      "IIS0_LRCLK",
+      "IIC0_SCL",
+      "UART1_RX",
+      "PWM1"
+     ],
+     "pwm": "PWM1",
+     "power_on": "GPIO",
+     "five_v_tolerant": true,
+     "level": "warn",
+     "msg": "PA3 与板载 MP3（串口1 RX=PA3/115200）、IIC0_SCL、串口1_RX 共线；带板载 MP3 的工程不要挪用。",
+     "verified": "规格书表4 序列号6"
+    },
+    {
+     "pin": 4,
+     "name": "PA4",
+     "silk": "PA4（排针下排第1脚，序列号16）",
+     "header_pin": 16,
+     "funcs": [
+      "GPIO PA4（上电默认）",
+      "PG_EN（上电高电平进编程模式）",
+      "IIS0_SDO",
+      "PWM2"
+     ],
+     "pwm": "PWM2",
+     "power_on": "GPIO（PG_EN 与编程模式共用）",
+     "five_v_tolerant": true,
+     "level": "warn",
+     "msg": "PA4 是 PG_EN 编程判断脚（上电高电平进编程模式）+ V5 板载 WS2812B 彩灯（官方出厂例程 pins_digital=4 ×9 即此脚）；接外设/舵机时上电瞬间不得拉高，烧录前先拔掉 PA4 上的外设。若本意是 6路舵机座的 PC4，请改 PIN=20。",
+     "verified": "规格书表4 序列号16 + 出厂例程 + 资料说明(RGB 接 PA4)"
+    },
+    {
+     "pin": 5,
+     "name": "PA5",
+     "silk": "PA5（排针上排第7脚，序列号7）",
+     "header_pin": 7,
+     "funcs": [
+      "GPIO PA5（上电默认）",
+      "IIS0_SCLK",
+      "PDM_DAT",
+      "UART2_TX",
+      "PWM3"
+     ],
+     "pwm": "PWM3",
+     "power_on": "GPIO",
+     "five_v_tolerant": true,
+     "verified": "规格书表4 序列号7；舵机实测（47 档案）"
+    },
+    {
+     "pin": 6,
+     "name": "PA6",
+     "silk": "PA6（排针上排第8脚，序列号8）",
+     "header_pin": 8,
+     "funcs": [
+      "GPIO PA6（上电默认）",
+      "IIS0_MCLK",
+      "PDM_CLK",
+      "UART2_RX",
+      "PWM4"
+     ],
+     "pwm": "PWM4",
+     "power_on": "GPIO",
+     "five_v_tolerant": true,
+     "verified": "规格书表4 序列号8"
+    },
+    {
+     "pin": 13,
+     "name": "PB5",
+     "silk": "PB5（排针上排第3脚，序列号3）",
+     "header_pin": 3,
+     "funcs": [
+      "GPIO PB5",
+      "UART0_TX（串口0 默认，无法更改）"
+     ],
+     "pwm": null,
+     "power_on": "IN, T+U（上拉输入）",
+     "five_v_tolerant": true,
+     "level": "warn",
+     "msg": "PB5 是下载/调试串口 UART0_TX（手册：串口0 默认 PB_5/PB_6，无法更改），6路扩展板 ⑦串口0口已引出；接普通外设会干扰烧录/日志，非故意请换脚。",
+     "verified": "规格书表4 序列号3 + 手册 p122"
+    },
+    {
+     "pin": 14,
+     "name": "PB6",
+     "silk": "PB6（排针上排第4脚，序列号4）",
+     "header_pin": 4,
+     "funcs": [
+      "GPIO PB6",
+      "UART0_RX（串口0 默认，无法更改）"
+     ],
+     "pwm": null,
+     "power_on": "IN, T+U（上拉输入）",
+     "five_v_tolerant": true,
+     "level": "warn",
+     "msg": "PB6 是下载/调试串口 UART0_RX（串口0 默认 PB_5/PB_6，无法更改）；接普通外设会干扰烧录/日志，非故意请换脚。",
+     "verified": "规格书表4 序列号4 + 手册 p122"
+    },
+    {
+     "pin": 20,
+     "name": "PC4",
+     "silk": "PC4（排针下排第7脚，序列号11）",
+     "header_pin": 11,
+     "funcs": [
+      "GPIO PC4（上电默认）",
+      "IIC0_SCL",
+      "PWM0",
+      "PDM_CLK"
+     ],
+     "pwm": "PWM0",
+     "power_on": "GPIO",
+     "five_v_tolerant": false,
+     "level": "info",
+     "msg": "PC4 非 5V 耐压（规格书 IO 5V 耐压列为空，上拉输入 T+U）：接 5V 外设要电平转换/分压；PWM 通道 PWM0 与 PA2 同名，两者不要同时当 PWM 用。",
+     "verified": "规格书表4 序列号11"
+    }
+   ],
+   "board_onboard": [
+    {
+     "what": "WS2812B 彩灯",
+     "pin": 4,
+     "name": "PA4",
+     "source": "资料说明（RGB 接 PA4）+ 出厂例程"
+    },
+    {
+     "what": "板载 MP3（鹿小班 ASR_LU_MP3，串口1 115200）",
+     "pins": [
+      2,
+      3
+     ],
+     "names": [
+      "PA2",
+      "PA3"
+     ],
+     "source": "资料说明 §3.3"
+    },
+    {
+     "what": "下载/烧录口（Type-C）+ 烧录/复位按键 + CH340",
+     "note": "USB 口供电 + 烧录；串口0 = PB5/PB6",
+     "source": "资料说明"
+    },
+    {
+     "what": "3V3 排针（序列号14）",
+     "note": "内部 3.3V LDO 输出，电流不超过 10mA，别给外设供电",
+     "source": "规格书表4"
+    },
+    {
+     "what": "排针上排",
+     "note": "GND 5V PB5 PB6 PA2 PA3 PA5 PA6",
+     "source": "资料说明"
+    },
+    {
+     "what": "排针下排",
+     "note": "PA4 GND 3V3 PA0 PA1 PC4 SPK- SPK+",
+     "source": "资料说明"
+    }
+   ],
+   "notes": [
+    "10 个可用 IO：PA0 PA1 PA2 PA3 PA4 PA5 PA6 PB5 PB6 PC4。",
+    "不需要外接晶振：PA0/PA1 上电默认做 XIN/XOUT，图形块会自动切回 GPIO；直写 ASR_CODE 才需要 dpmu_osc_pad_for_gpio。",
+    "舵机/大电流：走 6路舵机扩展板的舵机电源轨（DC 12V 输入），不要用 3V3 或主控 USB 供电。"
+   ]
+  },
+  "asrpro_v5_servo6": {
+   "title": "ASRPRO V5.0 主控 + 6路PWM舵机扩展板（通用参考）",
+   "inherit": "asrpro_v5",
+   "boards": [
+    "asr_pro"
+   ],
+   "verification": "继承 asrpro_v5（引脚白名单/雷区相同）；舵机座丝印来自扩展板丝印样本（2026-12-16），PWM 通道来自官方规格书表4",
+   "servo_sockets": [
+    {
+     "silk": "PC4",
+     "pin": 20,
+     "name": "PC4",
+     "pwm": "PWM0",
+     "note": "非5V耐压；PWM0 与 PA2 同名，别和 PA2 同时做 PWM"
+    },
+    {
+     "silk": "PA6",
+     "pin": 6,
+     "name": "PA6",
+     "pwm": "PWM4",
+     "note": ""
+    },
+    {
+     "silk": "PA5",
+     "pin": 5,
+     "name": "PA5",
+     "pwm": "PWM3",
+     "note": "常规舵机实测样本"
+    },
+    {
+     "silk": "PA4",
+     "pin": 4,
+     "name": "PA4",
+     "pwm": "PWM2",
+     "note": "PG_EN 共脚：外设上电瞬间不得拉高，烧录前拔掉；板载 WS2812B 也在此脚"
+    },
+    {
+     "silk": "PA1",
+     "pin": 1,
+     "name": "PA1",
+     "pwm": null,
+     "note": "丝印列 PWM，但规格书表4 只列 XOUT/GPIO → 未验证，禁止默认分配为 PWM"
+    },
+    {
+     "silk": "PA0",
+     "pin": 0,
+     "name": "PA0",
+     "pwm": "PWM5",
+     "note": "上电默认晶振 XIN，作 PWM 需代码切回"
+    }
+   ],
+   "extra_interfaces": [
+    {
+     "name": "⑦ 串口0接口",
+     "silk_pins": [
+      "GND",
+      "5V",
+      "PB6",
+      "PB5"
+     ],
+     "note": "下载/调试串口，与主控 PB5/PB6 相同"
+    },
+    {
+     "name": "⑧ IIC通信口&串口1",
+     "silk_pins": [
+      "GND",
+      "5V",
+      "PA3",
+      "PA2"
+     ],
+     "note": "IIC0/串口1，与板载 MP3 共线"
+    },
+    {
+     "name": "① 电源输入",
+     "note": "DC 口丝印 VIN:5-30V，12V1A 适配器 → 舵机电源轨"
+    },
+    {
+     "name": "④ 3.3V/5V 扩展口",
+     "note": "红排针，两组可选，只给小电流传感器供电；3V3 上限 10mA"
+    }
+   ],
+   "extra_notes": [
+    "扩展板把 V5 主控的 PA2/PA3 引到 ⑧ IIC&串口1 座，不在 PWM 舵机座上 —— 与‘板载 MP3 占线’约束一致。",
+    "PA1 丝印标 PWM 但官方规格书未给 PWM 通道：要 PWM 用 PA0/PA4/PA5/PA6/PC4；要用 PA1 先上板实测。"
+   ]
+  },
+  "asrpro_plus": {
+   "title": "ASRPRO-Plus（V5 的 10 脚 + 16 个 Plus 专属脚 = 26 脚）",
+   "boards": [
+    "asr_pro"
+   ],
+   "verification": "V5 部分来自官方规格书 V1.1；Plus 专属脚 = 方案给的 10 个 + 官方 ASRPRO-Plus 出厂程序/扩展范例实测用到的 6 个；复用/雷区未逐个核对",
+   "pins_from": "asrpro_v5",
+   "plus_pins": [
+    {
+     "pin": 7,
+     "name": "PA7",
+     "note": "方案给的 Plus 脚；语料未见使用；外部中断支持 PA0-PA7"
+    },
+    {
+     "pin": 8,
+     "name": "PB0",
+     "note": "Plus 专属（官方 4.扩展范例 8 的 rcswitch 用）；复用未逐个核对"
+    },
+    {
+     "pin": 9,
+     "name": "PB1",
+     "note": "Plus 专属（Plus出厂程序 / 4.扩展范例 9 的 st7735 CS 用）"
+    },
+    {
+     "pin": 10,
+     "name": "PB2",
+     "note": "Plus 专属（4.扩展范例 7 的 433M bluerf 用）"
+    },
+    {
+     "pin": 11,
+     "name": "PB3",
+     "note": "方案给的 Plus 脚；官方 tm1650 用"
+    },
+    {
+     "pin": 12,
+     "name": "PB4",
+     "note": "方案给的 Plus 脚；官方 tm1650 用"
+    },
+    {
+     "pin": 15,
+     "name": "PB7",
+     "note": "Plus 专属（官方 4.扩展范例 MODBUS 用；手册提到 RS485 RX1=PC_0/TX1=PB_7）"
+    },
+    {
+     "pin": 16,
+     "name": "PC0",
+     "note": "Plus 专属（官方 MODBUS 用）"
+    },
+    {
+     "pin": 17,
+     "name": "PC1",
+     "note": "Plus 板载亮度传感器（ADC）占用"
+    },
+    {
+     "pin": 18,
+     "name": "PC2",
+     "note": "Plus 板载按键 KEY1（AIN3，按下低电平）"
+    },
+    {
+     "pin": 19,
+     "name": "PC3",
+     "note": "Plus 板载按键 KEY2（AIN4，按下低电平）"
+    },
+    {
+     "pin": 21,
+     "name": "PC5",
+     "note": "Plus 板载彩屏背光灯（高电平点亮）"
+    },
+    {
+     "pin": 24,
+     "name": "PD0",
+     "note": "方案给的 Plus 脚；语料未见使用"
+    },
+    {
+     "pin": 25,
+     "name": "PD1",
+     "note": "Plus 专属（Plus出厂程序 / 4.扩展范例 9 的 st7735 用）"
+    },
+    {
+     "pin": 27,
+     "name": "PD3",
+     "note": "Plus 专属（Plus出厂程序 / 4.扩展范例 9 用）；方案亦列"
+    },
+    {
+     "pin": 28,
+     "name": "PD4",
+     "note": "Plus 板载继电器（28 号文档范例）；方案亦列"
+    }
+   ],
+   "notes": [
+    "Plus 的 16 个专属脚只允许在 asrpro_plus profile 下通过；V5 工程写这些值会报错。",
+    "Plus 板载资源（28 号文档·编程模式开发手册）：板载灯 PA_4、继电器 PD_4(28)、彩屏背光 PC_5(21)、亮度传感器 PC_1(17)、按键 KEY1=PC_2(18)/KEY2=PC_3(19)/KEY3=PA_4(4)。",
+    "验证方法：corpus/asr_pro 全量按 --profile asrpro_plus 跑 lint，引脚报错应为 0（2026-12-30 实测 0）。"
+   ]
+  },
+  "asr_pro_e": {
+   "title": "ASRPRO-E（edittype=asr_pro_e，语料 13 个 .hd 均无 PIN 字段）",
+   "boards": [
+    "asr_pro_e"
+   ],
+   "is_default_for": "asr_pro_e",
+   "verification": "未采集到 asr_pro_e 专属引脚定义：暂按同系列 ASRPRO 10 个 IO 处理（未实测）",
+   "pins_from": "asrpro_v5",
+   "notes": [
+    "asr_pro_e 语料 13 个 .hd 全部不含 <field name=\"PIN\">（走 easystart 系列块），本 profile 目前只做编号/雷区提示。",
+    "上板确认 asr_pro_e 实际引出脚后，把本 profile 的 pins 替换为实测表（不要改 asrpro_v5）。"
+   ]
+  }
+ }
+}

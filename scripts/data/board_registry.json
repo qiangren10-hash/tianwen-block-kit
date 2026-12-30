@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "updated": "2026-12-30",
+ "note": "板型名称注册表（P1-8 唯一真源）：id=内部板键(_blocks_raw.json 键)；edittype=工程尾注释里的板型标识；aliases=可接受的输入别名（大小写/连字符/下划线不敏感）；lib_cores=官方库 core 命中集合；pseudo=true 表示不是真实板型，只是数据分类桶。",
+ "pseudo_boards": ["corpus-observed", "official-extension"],
+ "boards": [
+  {"id": "asrpro", "edittype": "asr_pro", "display": "ASRPRO", "aliases": ["asrpro", "asr_pro", "asr_pro_v5", "asrpro_v5", "asrpro_v5_servo6"], "lib_cores": ["asr_pro", "asrpro"]},
+  {"id": "asrpro_e", "edittype": "asr_pro_e", "display": "ASRPRO-E", "aliases": ["asrproe", "asr_pro_e", "asreasy"], "lib_cores": ["asr_pro_e", "asrpro_e"]},
+  {"id": "twen_asr", "edittype": "twen_asr", "display": "天问ASR(twen_asr)", "aliases": ["twen_asr", "twenasr", "asrone"], "lib_cores": ["twen_asr"]},
+  {"id": "stc8", "edittype": "stc8", "display": "STC8", "aliases": ["stc8", "stc8h", "twen"], "lib_cores": ["stc8"]},
+  {"id": "stc12", "edittype": "stc12", "display": "STC12", "aliases": ["stc12"], "lib_cores": ["stc12"]},
+  {"id": "stc15", "edittype": "stc15", "display": "STC15", "aliases": ["stc15"], "lib_cores": ["stc15"]},
+  {"id": "stc32g", "edittype": "stc32g", "display": "STC32G", "aliases": ["stc32g"], "lib_cores": ["stc32g"]},
+  {"id": "stc32g144k", "edittype": "stc32g144k", "display": "STC32G144K", "aliases": ["stc32g144k"], "lib_cores": ["stc32g144k"]},
+  {"id": "c51", "edittype": "c51", "display": "C51", "aliases": ["c51", "51", "stc89"], "lib_cores": ["c51"]},
+  {"id": "ch32v003", "edittype": "ch32v003", "display": "CH32V003", "aliases": ["ch32v003"], "lib_cores": ["ch32v003"]},
+  {"id": "ch32v103", "edittype": "ch32v103", "display": "CH32V103", "aliases": ["ch32v103"], "lib_cores": ["ch32v103"]},
+  {"id": "tw32f003", "edittype": "tw32f003", "display": "TW32F003", "aliases": ["tw32f003"], "lib_cores": ["tw32f003"]},
+  {"id": "apm32f103", "edittype": "apm32f103", "display": "APM32F103", "aliases": ["apm32f103"], "lib_cores": ["apm32f103"]},
+  {"id": "apm32f407", "edittype": "apm32f407", "display": "APM32F407", "aliases": ["apm32f407"], "lib_cores": ["apm32f407"]},
+  {"id": "asr_procode", "edittype": "asr_procode", "display": "ASRPRO 字符编程", "aliases": ["asrprocode", "asr_procode"], "lib_cores": [], "char_mode": true},
+  {"id": "corpus-observed", "edittype": null, "display": "（伪分类）语料中观察到但未归属板型的块", "aliases": [], "lib_cores": [], "pseudo": true},
+  {"id": "official-extension", "edittype": null, "display": "（伪分类）官方扩展块", "aliases": [], "lib_cores": [], "pseudo": true}
+ ],
+ "non_board_lib_cores": ["stc16", "custom_51", "twen32", "asr_mcu", "ch57x", "ch32v208", "Air001", "ESP32", "ESP32C3", "arduino-haohaodada", "haodausb", "AISeeKer", "python", "HaodaPython", "Vision", "LS2K0300", "ePython", "lv_python_4g", "asrpro"]
+}

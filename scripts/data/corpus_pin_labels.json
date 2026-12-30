@@ -1,0 +1,878 @@
+{
+ "asr_pro/DIYSmartHome8__Asrpro-ESP8266__ASRPro__ESP8266_ASRPRO.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   2,
+   20
+  ]
+ },
+ "asr_pro/HuilliLiu__The-Illusion-of-Control__Voice command writing.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/LJRice__Bugtuituitui-pcb_detect__语音程序.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/QingM0__Graduation-Project_Quadruped-Robot__其他文件__语音控制.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/SFMgoodboy__ESP32_AI__ESP32+ASRPRO AI语音助手 -网页配网+显示__AL对话__AL对话.hd": {
+  "label": "v5_only",
+  "pins": [
+   20
+  ]
+ },
+ "asr_pro/SFMgoodboy__ESP32_AI__ESP32+ASRPRO AI语音助手-可网页配网版__AL对话__AL对话.hd": {
+  "label": "v5_only",
+  "pins": [
+   20
+  ]
+ },
+ "asr_pro/SFMgoodboy__ESP32_AI__ESP32+ASRPRO AI语音助手-配网+屏幕自动熄屏__AL对话__AL对话.hd": {
+  "label": "v5_only",
+  "pins": [
+   4,
+   20
+  ]
+ },
+ "asr_pro/Stray8__stm32_smart_teach__Software__asrpro__stm32.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/WilliamFang1110__RobotDog_Project_Finally__voice_contro__狗子.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/YongleDuanmu__qianrushi__语音模块代码__多媒体智能门禁.hd": {
+  "label": "v5_only",
+  "pins": [
+   2,
+   4
+  ]
+ },
+ "asr_pro/aneysha-w__voice-control-fan__1-9.语音控制单路电机驱动.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/aystmjz__Smart-Wake-Up-Light__ASRPRO__ASRPRO.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "asr_pro/bobbycumt__innovation-Competition__快递分拣__语音程序.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/datawhalechina__whale-bot__WhaleBot智能鲸鱼小车__hardware__天问ASRPRO__天问ASRPRO.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/hongtiansun__Smart_home__智能家居项目设计.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   6
+  ]
+ },
+ "asr_pro/jayxtt999__arspro_esp8266__语音控制电脑开关机.hd": {
+  "label": "v5_only",
+  "pins": [
+   2,
+   3
+  ]
+ },
+ "asr_pro/larythks__desktop_dog__Keil5代码__天问语音代码__天问语音代码.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/larythks__desktop_dog__天问语音代码__天问语音代码.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/linbeiyao__HAL_Drive__ASRPRO__语音模块部分.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/liuhuapiaoyuan__esp32-ai-demos__client__esp-ai__examples__asrpro-wakeup__voice.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/liuhuapiaoyuan__esp32-ai-demos__client__esp-ai__examples__diy-server__voice.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/rainforest622__xingliandui__ASR_PRO_Soundmodule__语音控制音量（范围1-7）__语音控制音量__语音控制音量.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__12.串口0接收十六进制数打开继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__1.智能语音对话.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__10.引脚低电平控制播报.hd": {
+  "label": "v5_only",
+  "pins": [
+   0
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__11.引脚高电平控制播报.hd": {
+  "label": "v5_only",
+  "pins": [
+   0
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__12.软件定时器延时关闭.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__13.软件定时器控制闪烁.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__14.PWM控制板载灯亮度.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__15.ADC读取亮度传感器值.hd": {
+  "label": "needs_plus",
+  "pins": [
+   17
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__16.内部存储器保存数据.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__17.英文自定义语音识别.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__18.自学习(方言自定义）范例.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__2.GPIO口输出设置.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   21,
+   28
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__3.GPIO口输入设置.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   18,
+   19,
+   21,
+   28
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__4.语音控制单继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   0
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__5.语音控制四路继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   1,
+   6,
+   20
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__6.语音控制八路继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   14,
+   20
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__7.语音控制单继电器10秒后关闭.hd": {
+  "label": "v5_only",
+  "pins": [
+   0
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__8.语音控制继电器延时后关闭.hd": {
+  "label": "v5_only",
+  "pins": [
+   0
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__1.基础范例__9.语音控制引脚（脉冲）点动.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__1.串口0输出字符串.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__10.串口1接收到字符串打开继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__11.串口2接收到字符串打开继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__12.串口0接收十六进制数打开继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__13.串口1接收十六进制数打开继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__14.串口2接收十六进制数打开继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__2.串口1输出字符串.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__3.串口2输出字符串.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__4.串口0-1-2同时输出字符串.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__5.串口0输出十六进制数.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__6.串口1输出十六进制数.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__7.串口2输出十六进制数.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__8.串口0-1-2输出十六进制数.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__2.串口范例__9.串口0接收到字符串打开继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__3.多线程范例__1.第一个多线程程序.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   21
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__3.多线程范例__2.串口多线程发送程序.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__3.多线程范例__3.串口多线程接收程序.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__3.多线程范例__4.多线程使用--消息队列.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__3.多线程范例__5.PA_4中断发送消息播放语音.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__1.语音控制RGB灯.hd": {
+  "label": "needs_plus",
+  "pins": [
+   27
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__10.MODBUS主机案例.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   15,
+   16
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__11.MODBUS从机案例.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   13,
+   14,
+   24
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__12.MODBUS控制继电器.hd": {
+  "label": "needs_plus",
+  "pins": [
+   5,
+   15,
+   16
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__13.OLED显示（SSD1306）.hd": {
+  "label": "v5_only",
+  "pins": [
+   5,
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__14.ESP32_Wi-Fi_TCP.hd": {
+  "label": "v5_only",
+  "pins": [
+   5,
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__15.ESP32_Wi-Fi_HTT.hd": {
+  "label": "v5_only",
+  "pins": [
+   5,
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__16.ESP32_Wi-Fi_HTT.hd": {
+  "label": "v5_only",
+  "pins": [
+   5,
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__17.ESP32_Wi-Fi_HTT.hd": {
+  "label": "needs_plus",
+  "pins": [
+   5,
+   6,
+   11,
+   12,
+   20
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__18.ESP32_Wi-Fi_MQT.hd": {
+  "label": "needs_plus",
+  "pins": [
+   5,
+   6,
+   11,
+   12,
+   17,
+   27,
+   28
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__19.ESP32_BLE蓝牙控制.hd": {
+  "label": "needs_plus",
+  "pins": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   9,
+   11,
+   12,
+   20,
+   21,
+   24,
+   25,
+   27,
+   28
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__2.语音播报温湿度.hd": {
+  "label": "v5_only",
+  "pins": [
+   20
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__20.DS3231设置时间.hd": {
+  "label": "v5_only",
+  "pins": [
+   4,
+   5,
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__21.DS3231设置定时闹钟.hd": {
+  "label": "v5_only",
+  "pins": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__22.DS3231设置每分或每秒报警.hd": {
+  "label": "v5_only",
+  "pins": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__3.语音控制红外发射NEC码.hd": {
+  "label": "v5_only",
+  "pins": [
+   0
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__4.红外接收NEC码.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   7,
+   24
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__5.数码管（TM1650）使用.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   11,
+   12
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__6.数码管显示温湿度.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   11,
+   12,
+   20
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__7.发送数据（433M）控制无线面板.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   10
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__8.无线接收（433M）控制板载灯.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   8
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__4.扩展范例__9.彩屏（7735）综合范例.hd": {
+  "label": "needs_plus",
+  "pins": [
+   1,
+   2,
+   3,
+   9,
+   10,
+   11,
+   12,
+   17,
+   20,
+   21,
+   25,
+   27
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__5.综合范例__1.ASRPRO-Plus出厂程序.hd": {
+  "label": "needs_plus",
+  "pins": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11,
+   12,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   25,
+   27,
+   28
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__5.综合范例__2.ASRPRO-Plus空调伴侣程.hd": {
+  "label": "needs_plus",
+  "pins": [
+   0,
+   4,
+   7
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__5.综合范例__3.红外伴侣简易库-红外伴侣.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   2,
+   3,
+   5,
+   6,
+   20
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__1.语音控制继电器.hd": {
+  "label": "v5_only",
+  "pins": [
+   2
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__2.串口输出字符串.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__3.串口控制.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__4.定时控制.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__5.RGB灯.hd": {
+  "label": "v5_only",
+  "pins": [
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__6.按键控制.hd": {
+  "label": "v5_only",
+  "pins": [
+   3,
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__7.舵机.hd": {
+  "label": "v5_only",
+  "pins": [
+   2
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__asr_pro_2024__asr_pro__6.编程模式范例-核心板__8.OLED显示.hd": {
+  "label": "v5_only",
+  "pins": [
+   5,
+   6
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__串口0接收到字符串进行语音播报.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__串口0接收十六进制数进行语音播报.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/songshuqiang__stm32-__语音工程__我的第一个程序.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   1,
+   2,
+   5,
+   6
+  ]
+ },
+ "asr_pro/techeditor__PandaBot-ESP8266__asrpro__PandaBot_20250416.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/wancen-1__Smart-electric-fan-with-a-51-chip__程序__liwu5.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   1,
+   4
+  ]
+ },
+ "asr_pro/wancen-1__Smart-electric-fan-with-a-51-chip__程序__liwu522.hd": {
+  "label": "needs_plus",
+  "pins": [
+   4,
+   5,
+   6,
+   12
+  ]
+ },
+ "asr_pro/wangzongming__esp-ai-business-arduino__main__other__voice.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/wangzongming__esp-ai-business-arduino__main__voice.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/windyouzi-dev__mambo_dog__语音存档__新_曼波机器狗(图形编程).hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/windyouzi-dev__mambo_dog__语音存档__新_曼波机器狗(图形编程)_V0.2.hd": {
+  "label": "v5_only",
+  "pins": [
+   4
+  ]
+ },
+ "asr_pro/windyouzi-dev__mambo_dog__语音存档__曼波_调试v0.1.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/windyouzi-dev__mambo_dog__语音存档__曼波_调试v0.2__曼波_调试v0.2.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/xingzourenjian__intelligent_housing_system__STM32客户端__资源附录__语音模块文件__安可语音助手.hd": {
+  "label": "v5_only",
+  "pins": [
+   2,
+   3
+  ]
+ },
+ "asr_pro/xuancong84__OpenSmartHome__tools__asr-pro__smarthome.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/xuancong84__OpenSmartHome__tools__asr-pro__smarthome.template.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro/xuancong84__OpenSmartHome__tools__voice__for_tts.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/AAZl3l4__IOT-ESP32CAM__IOT-PZ.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/CocoDrama__F405-Smart-Home__ASRPRO语音指令.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/Jacakebum__NextPalCode__天问语音包__NextPal语音交互.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/QX0826__CH32H417-EdgeGimbal__voice_control.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/cteamx__JinTime__ASRPRO.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/cy2016-1__desktop-dog__1.智能语音对话.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/derricktsai0904__Arduino__08. 紅外線發送以及接收__03.語音控制紅外線發射__紅外線控制家電_1211.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/lhx66__signal_identify__语音模块__示波器控制代码.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/lookc4__pet-water-dispenser__1.智能语音对话.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/mcu-coder__stm32_SmartWater__02.NET硬件端源码__ASR-PRO.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/openecos-projects__embedded-prj-mambot__asr-pro__HD__Manbot.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/snakepig66__-__src__语音__未命名.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "asr_pro_e/songshuqiang__stm32-__语音工程__配置模式.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "other/rainforest622__xingliandui__raspberry_pi__asrpro__robot_voice_control_baidu.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "other/rainforest622__xingliandui__raspberry_pi__asrpro__robot_voice_control_dynamic_repor.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/Dustin-Hayes-Hong__Smart_home_control_system_based_on_s__智能家居控制系统.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_00.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_01.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_02.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_03.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_04.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_05.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_06.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_07.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_08.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_09.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_10.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_11.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_12.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_13.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/LzxOL__WHUT-CeKong-Junior__hd_15.hd": {
+  "label": "no_pin",
+  "pins": []
+ },
+ "twen_asr/jitaosky__STM32-IntelligentFan__5.语音对应程序__fan.hd": {
+  "label": "v5_only",
+  "pins": [
+   0,
+   1,
+   2,
+   3
+  ]
+ }
+}

@@ -1,113 +1,180 @@
-# tianwen-block-kit
+# 天问Block AI 技能包 v2.1
 
-> 天问Block 图形化编程 AI 接入工具包：一套共享知识库 + 通用 MCP Server + 多平台适配，让各类 AI 都能查官方资料、读写 `.hd` 图形工程。
+> 让 AI 接入天问Block 图形化编程：查块 / 查库 / 查报错 / 生成与校验 `.hd` 工程，并内置 **ASRPRO V5.0 MP3 语音点歌**子技能。
+>
+> **版本：2.1**（2026-12-30 合并版）
+> **品牌声明**：本仓库是第三方社区整理的资料与工具集合，**非天问Block官方发布**，与好好搭搭 / twen51 官方无隶属或授权关系。软件与芯片文档著作权归各自权利人，详见 [NOTICE](NOTICE)、[LICENSE](LICENSE)、[THIRD-PARTY.md](THIRD-PARTY.md)。
 
-天问Block 是好好搭搭（twen51）出品的单片机图形化编程 IDE，覆盖 STC 全系列 51、32 位 ARM、RISC-V（ASRPRO 语音、ESP32C3、CH32V003 等）。本工具包把"查官方资料、生成图形工程、字符转图形、图形块注释查询"封装成可复用能力：同一套知识库提供四种形态——标准 MCP Server、零依赖 CLI、SKILL.md 技能、智能体提示词与项目规则，适配豆包、WorkBuddy、Trae、DeepSeek Harness、Claude 等客户端。
+---
 
-## 核心能力
+## ✨ v2.1 有什么
 
-1. 查官方资料：封装天问官方两个 MCP 服务的 16 个工具（范例代码、芯片手册、Arduino 库、STC 手册/论坛），无需登录。
-2. 生成图形工程：天问 `.hd` 工程是纯文本 Blockly XML，可直接读写生成——用户在软件里打开即为图形编程模式。
-3. 字符转图形：c2hd.py 把 C 代码反推回 .hd 图形工程，对天问自己生成的 ASRPRO 代码高保真还原（官方软件本身不支持此功能）。
-4. 完整块注释：从软件源码提取 2871 个自带图形块的官方注释，AI 可精确查询。
-5. 多平台适配：同一套知识库，提供 MCP Server / SKILL.md / 智能体提示词 / 项目规则四种形态。
+- **完整知识库**：14 个真实板型 / 2 个伪分类，块原始条目 3207、去重 1052；官方库块条目 5748、并集块类型 4379；文档 158 篇、语料工程 153 个。
+- **统一工具入口 `twen.py`**：`doctor / boards / search / who / libinfo / get / err / docs / sample / lint / twb / version`，全部支持 `--json` 与统一退出码。
+- **强校验 `scripts/hd_lint.py`**：假块名、缺库、officialLib 写法、字段名、id 重复、缺头文件、SDK 惯用法、引脚白名单一次拦完。
+- **P0–P2 工程化改造**：板型过滤、`officialLib` 唯一 canonical 写法、`pin_map.json` 引脚真源、中文同义词、板型注册表、统一计数、去重 blocks、数据更新/权限/来源授权说明、个人 profile 与包分离。
+- **扩展板知识库**：`references/60-aspro-expansion-board-kb.md` —— ASRPRO V5.0 开发板 / 扩展板电气参数、16 脚定义、板载资源（PA4 WS2812、锂电、J1 麦克风跳线、3V3 ≤10mA）、MP3/TF 卡 BUG、6 路舵机扩展板引脚与排错。
+- **MP3 语音点歌子技能 `tianwen-mp3/`**：
+  - 输入“歌名-歌手.mp3”音频文件夹 → 自动按歌手建 TF 卡目录、重命名音频、生成映射表；
+  - 联动生成可直接导入的 `.hd` 语音点歌工程（`ASR_LU_MP3` 个人库）；
+  - 支持播放/停止/暂停/继续/上一曲/下一曲/音量加减；
+  - **打断逻辑**：点歌分支先 `stop()` 再起播；声学打断（播放中说话唤醒）给出 SDK 开启回声消除的说明与边界。
+- **完整 AI 使用指南**：[AI使用指南.md](AI使用指南.md) —— 命令、工作流、MP3、TF 卡铁律、排错、验证层级、禁止项、回归清单。
 
-## 仓库结构
+---
 
+## 🚀 快速开始
+
+环境要求：Python 3.6+（Windows 推荐 `-X utf8` 避免中文输出乱码）；完整校验/烧录还需要本机安装天问Block（探测不到时由 `doctor` 提示，不影响知识库查询）。
+
+```powershell
+git clone https://github.com/qiangren10-hash/tianwen-block-kit.git
+cd tianwen-block-kit
+
+# 1. 自检（core.ok=true 即知识库可用；IDE 未装不算失败）
+python -X utf8 twen.py doctor --json
+
+# 2. 查板型、查块
+python -X utf8 twen.py boards --json
+python -X utf8 twen.py search 舵机 asrpro --json
+python -X utf8 twen.py get asrpro servo_write --json
+
+# 3. 校验 .hd
+python -X utf8 scripts/hd_lint.py 你的工程.hd --profile asrpro_v5 --json
 ```
+
+先读 **[AI使用指南.md](AI使用指南.md)**，新会话入口见 [AI-START-HERE.md](AI-START-HERE.md)，主技能说明见 [SKILL.md](SKILL.md)。
+
+---
+
+## 🎵 MP3 语音点歌（v2.1 新增）
+
+### 一键整理 TF 卡 + 生成配套 `.hd`
+
+源文件夹放 `歌名-歌手.mp3`，运行：
+
+```powershell
+python -X utf8 tianwen-mp3/scripts/mp3_tool.py organize `
+  --src "D:\music\我的歌曲" `
+  --dest "D:\music\TF卡根目录" `
+  --out "D:\music\播放音乐.hd" `
+  --group-by artist --mode single --volume 60 --wake 小鹿小鹿
+```
+
+输出：
+- TF 卡目录：`1-歌手A/1.mp3`、`2-歌手B/1.mp3`…（按歌手分组，可 `--group-by none`）
+- 映射表：`播放音乐_tfmap.json` / `播放音乐_tfmap.md`
+- 播放工程：`播放音乐.hd`（含每个歌手 / 每首歌的语音命令与控制命令）
+
+### 校验
+
+```powershell
+python -X utf8 tianwen-mp3/scripts/mp3_tool.py check "D:\music\播放音乐.hd" --json
+python -X utf8 scripts/hd_lint.py "D:\music\播放音乐.hd" --profile asrpro_v5 --json
+```
+
+### 关键约束（脚本会检查，AI 必须知道）
+
+- 尾注释：`edittype="asr_pro"`、`officialLib="[]"`、`personalLib="["ASR_LU_MP3"]"`；
+- UART1：`PA2=TX`、`PA3=RX`、`115200`；初始化顺序：串口配置 → `asr_lu_mp3_init` →（可选模式）→ `asr_lu_mp3_reset`；
+- `set_vol` / `set_mode` 禁止放 `setup` / `hardware_init`（库 BUG，否则会重复播根目录 1 号歌）；
+- TF 卡文件序号 = 拖入顺序，必须按映射**逐首复制**，文件名不能含中文数字“一二三四五六七八九”；
+- 播放打断：逻辑层每分支 `stop()` 已内置；声学层需在 SDK `user_config.h` 打开回声消除并 rebuild 烧录，`.hd` 改不了。
+
+详见 [tianwen-mp3/SKILL.md](tianwen-mp3/SKILL.md) 与 [tianwen-mp3/references/mp3-playbook.md](tianwen-mp3/references/mp3-playbook.md)。
+
+---
+
+## 📁 目录结构
+
+```text
 tianwen-block-kit/
-├── knowledge-base/          # 共享知识库（9 篇 + 索引）
-│   ├── README.md
-│   ├── 01-overview.md       生态概览
-│   ├── 02-boards-and-chips.md  芯片标识对照
-│   ├── 03-mcp-tools-reference.md  16 个官方 MCP 工具
-│   ├── 04-hd-project-format.md  .hd 图形工程格式（核心）
-│   ├── 05-block-types-asrpro.md  ASRPRO 块类型速查
-│   ├── 06-dev-workflow.md    开发工作流
-│   ├── 07-extension-library.md  扩展库制作
-│   ├── 08-tianwen-skill-spec.md 元智技能规范
-│   ├── 09-faq.md             FAQ
-│   ├── 10-blocks-reference.md   2871个自带图形块的官方注释手册
-│   ├── 11-annotated-examples.md 带逐行中文注释的官方示范代码
-│   └── _blocks_raw.json         机器可读块定义数据
-├── universal/               # 通用版：任何 MCP 客户端
-│   ├── server.py           标准 MCP Server（stdio，19 个工具）
-│   ├── cli.py              零依赖命令行工具
-│   ├── find_mcp.py          内置 MCP 接口发现器（自动寻找接口位置）
-│   ├── block_lookup.py      图形块注释查询器（2871个块）
-│   ├── c2hd.py              字符编程→图形编程逆向转换器
-│   ├── hd_understand.py     .hd 文件 AI 理解器（识别图形/字符，输出可读报告）
-│   ├── intent_trace.py      意图推断器（代码+提示词→意图逆向+对齐+经验固化）
-│   ├── tianwen_mcp_client.py  底层 MCP 客户端
-│   ├── hd_tool.py           .hd 工程处理
-│   ├── requirements.txt
-│   └── README.md
-├── deepseek-harness/        # DeepSeek Harness 版
-│   ├── README.md
-│   └── skills/tianwen-block/SKILL.md
-└── workbuddy-doubao/        # WorkBuddy + 豆包版
-    ├── README.md
-    ├── doubao-agent-prompt.md   豆包智能体人设 + 知识库清单
-    ├── .trae/rules/project_rules.md  Trae 项目规则
-    └── skills/tianwen-block/    WorkBuddy 技能
-        ├── SKILL.md
-        ├── references/
-        └── scripts/
-└── packs/                   # ★ 分发出口（1.1.0 起）：三平台自包含包 + 更新检查
-    ├── README.md            # 选哪个包、怎么下载（国内镜像）、怎么查更新
-    ├── workbuddy-plugin/    # WorkBuddy 完整插件（知识库全内嵌）
-    ├── deepseek-harness/    # dsh 技能包（自包含）
-    ├── doubao/              # 豆包智能体提示词 ×3 + 知识库上传文件 44 个
-    ├── generic/             # 通用全量包（知识库+块速查+语料库）
-    └── update/              # version.json（远端真源）+ check-update.py（镜像降级检查）
+├── README.md                     # 本文件
+├── AI使用指南.md                 # ★ AI 完整使用指南（v2.1）
+├── AI-START-HERE.md              # 一页入口与路由
+├── SKILL.md                      # 天问Block 主技能
+├── VERSION                       # 2.1
+├── CHANGELOG.md                  # 版本记录
+├── twen.py / twen.cmd / twen.sh  # Python 统一工具入口
+├── scripts/
+│   ├── hd_lint.py                # 工程强校验器
+│   ├── twen_kit.py               # 查询/检索核心
+│   ├── gen_counts.py             # 计数一致性检查
+│   ├── data/                     # board_registry / synonyms / pin_map / 快照
+│   └── test_*.py                 # 回归测试
+├── tianwen-mp3/                  # ★ MP3 语音点歌子技能（已合并）
+│   ├── SKILL.md
+│   ├── references/mp3-playbook.md
+│   ├── scripts/mp3_tool.py
+│   ├── scripts/test_mp3_tool.py
+│   └── examples/播放音乐示例.hd
+├── references/                   # 板型块表 + 深度文档 + 扩展板总表
+├── docs-twdocs/                  # 官方文档整理层
+├── docs-user/                    # 用户向说明
+├── corpus/                       # 语料工程与来源清单
+├── profile/                      # 个人配置模板（不内置个人档案）
+├── blocks/                       # 块数据指针说明
+├── LICENSE / NOTICE / THIRD-PARTY.md
 ```
 
-## 快速开始
+> 个人配置放包外 `profile/profile.json`（模板见 `profile/profile.example.json`），仓库不内置任何个人路径/硬件档案。
 
-### 通用 MCP Server（推荐）
+---
 
-```bash
-cd universal
-pip install -r requirements.txt
+## ✅ 验证状态（2026-12-30）
+
+| 项目 | 结果 |
+|---|---|
+| `test_twen_kit_regression.py` | 2186 项，0 失败 |
+| `test_officiallib_regression.py` | 19 项，0 失败 |
+| `test_pin_map_regression.py` | 41 项，0 失败（V5 出厂例程 SKIP） |
+| `test_p2_features.py` | 57 项，0 失败 |
+| `gen_counts.py --check` | 一致 |
+| `tianwen-mp3/scripts/test_mp3_tool.py` | 0 失败（合并包内 + 独立/用户副本） |
+| 端到端：假音频 `organize → check → hd_lint` | 0 error / 0 warning |
+
+**尚未验证（明确边界）**：
+- Windows 天问Block 导入 / 编译 / 烧录；
+- ASRPRO V5.0 实板播放与听感测试；
+- 真实歌曲文件夹实测；
+- exe 重打包（当前仅源码包，按用户之前要求暂不重打包）。
+
+---
+
+## 🧭 文档导航
+
+| 想做什么 | 去哪看 |
+|---|---|
+| 让 AI 快速会用整套工具 | [AI使用指南.md](AI使用指南.md) |
+| 一页入口 / 任务路由 | [AI-START-HERE.md](AI-START-HERE.md) |
+| 主技能能力与约束 | [SKILL.md](SKILL.md) |
+| 语音点歌 / TF 卡整理 | [tianwen-mp3/SKILL.md](tianwen-mp3/SKILL.md) |
+| 扩展板参数 / 引脚 / MP3 坑 | [references/60-aspro-expansion-board-kb.md](references/60-aspro-expansion-board-kb.md) |
+| 数据口径 | [references/55-data-counts.md](references/55-data-counts.md) |
+| 数据更新流程 | [references/56-data-update.md](references/56-data-update.md) |
+| 转载/来源授权 | [corpus/PROVENANCE.md](corpus/PROVENANCE.md)、[THIRD-PARTY.md](THIRD-PARTY.md) |
+
+---
+
+## 🛠 回归测试
+
+```powershell
+cd scripts
+python -X utf8 test_twen_kit_regression.py
+python -X utf8 test_officiallib_regression.py
+python -X utf8 test_pin_map_regression.py
+python -X utf8 test_p2_features.py
+python -X utf8 gen_counts.py --check
+cd ..
+python -X utf8 tianwen-mp3/scripts/test_mp3_tool.py
 ```
 
-客户端配置（command 用你的 python 路径）：
-```json
-{
-  "mcpServers": {
-    "tianwen": {
-      "command": "python",
-      "args": ["/绝对路径/universal/server.py"]
-    }
-  }
-}
-```
+---
 
-### 零依赖 CLI
+## 📌 版本
 
-```bash
-python universal/cli.py tools
-python universal/cli.py example-search LED stc8
-python universal/cli.py example-get stc8 "3-2.语音控制板载LED"
-python universal/cli.py hd-validate D:/your_project.hd
-```
+当前版本：**2.1**（见 [VERSION](VERSION) 与 [CHANGELOG.md](CHANGELOG.md)）。
 
-### 各平台安装（1.1.0 起统一走 packs/，自包含包）
+## 📄 License
 
-- WorkBuddy：复制 `packs/workbuddy-plugin/tianwen-block-master/` 到本地市场目录，详见 [packs/workbuddy-plugin/安装说明.md](packs/workbuddy-plugin/安装说明.md)
-- 豆包：按 [packs/doubao/README.md](packs/doubao/README.md) 建智能体并上传知识库（提示词×3 + 44 个 md）
-- Trae：复制 `.trae/rules/project_rules.md` 到项目规则目录
-- DeepSeek Harness：按 [packs/deepseek-harness/README.md](packs/deepseek-harness/README.md) 安装技能
-- 其他 AI：直接用 [packs/generic/](packs/generic/README.md) 全量包
-- 更新检查：`python packs/update/check-update.py`（走国内镜像降级链）
-
-## 重要说明
-
-- 天问Block 无对外控制 API，AI 无法远程操控 IDE 或烧录硬件，只能产出规范文件由用户在软件内导入/编译。
-- 官方 MCP 服务地址：`http://zs.haohaodada.com/project/MTOKEN/mcp`、`https://help.stcaimcu.com/mcp`，无需登录。
-- 芯片标识用硬件英文标识（stc8 而非 stc8h）。
-- 所有资料来自实测验证，详见知识库。
-
-## License
-
-MIT
+见 [LICENSE](LICENSE)、[NOTICE](NOTICE)、[THIRD-PARTY.md](THIRD-PARTY.md)。第三方资料与语料来源授权状态见 `corpus/PROVENANCE.md`。
