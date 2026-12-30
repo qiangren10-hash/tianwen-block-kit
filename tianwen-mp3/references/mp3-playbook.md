@@ -114,6 +114,8 @@ python scripts/mp3_tool.py organize --src 源音频目录
 
 命令词自动去掉括号里的版本说明（`大东北我的家乡 (DJ版)` → `播放大东北我的家乡`）。
 
+> 本节是 2026-12-30 点歌事故（点哪首都放第一首）的沉淀，完整根因与防复发清单见 `references/19-postmortem-pointsong.md`。
+
 ## 6. 常见失败对照
 
 | 现象 | 原因 | 处理 |

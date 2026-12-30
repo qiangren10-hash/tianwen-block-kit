@@ -1,8 +1,8 @@
-# 天问Block AI 技能包 v2.2
+# 天问Block AI 技能包 v2.3
 
 > 让 AI 接入天问Block 图形化编程：查块 / 查库 / 查报错 / 生成与校验 `.hd` 工程，并内置 **ASRPRO V5.0 MP3 语音点歌**子技能。
 >
-> **版本：2.2**（2026-12-30）
+> **版本：2.3**（2026-12-30）
 > **品牌声明**：本仓库是第三方社区整理的资料与工具集合，**非天问Block官方发布**，与好好搭搭 / twen51 官方无隶属或授权关系。软件与芯片文档著作权归各自权利人，详见 [NOTICE](NOTICE)、[LICENSE](LICENSE)、[THIRD-PARTY.md](THIRD-PARTY.md)。
 
 ---
@@ -11,10 +11,22 @@
 
 | 版本 | 说明 | 下载 |
 |---|---|---|
-| **v2.2（Latest）** | 推翻 v2.1 的「必须 0x00」结论，改为根目录 + `file=0` + `0x01` + 无 `stop()` | [tianwen-block_含MP3_v2.2.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.2/tianwen-block_含MP3_v2.2.zip) |
+| **v2.3（Latest）** | 点歌事故复盘入包，文档/脚本防复发条款齐全 | [tianwen-block_含MP3_v2.3.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.3/tianwen-block_含MP3_v2.3.zip) |
+| v2.2 | 推翻 v2.1 的「必须 0x00」结论，改为根目录 + `file=0` + `0x01` + 无 `stop()` | [tianwen-block_含MP3_v2.2.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.2/tianwen-block_含MP3_v2.2.zip) |
 | v1.2.0 | 早期完整包（含语料/旧工具） | [tianwen-block-kit.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v1.2.0/tianwen-block-kit.zip) |
 
-## 🆕 改了什么（v2.2）
+也可以直接 `git clone` 仓库，或用 `git checkout v2.2` / `git checkout v2.3` 切到对应版本。
+
+---
+
+## 🆕 改了什么（v2.3 / v2.2）
+
+### v2.3 —— 点歌事故复盘入包（2026-12-30）
+
+- 新增 `tianwen-mp3/references/19-postmortem-pointsong.md`：把「点哪首都放第一首」整场事故的经过、根因、修正、实机证据写成复盘。
+- `tianwen-mp3/SKILL.md` 新增「失败复盘（必读，防复发）」章节，8 条硬约束。
+- `AI使用指南.md` 铁律零追加第二次事故说明，新增 6.9 复盘表；根 `SKILL.md` 的 MP3 条目加必读提示；`mp3-playbook.md` 第 6 节前加复盘指引。
+- 顺手修正 `references/18` 里残留的「文件夹 + 拖入顺序」旧口径，以及使用指南第 11 节的发布状态。
 
 ### v2.2 —— 推翻 v2.1 的 0x00 结论，改走根目录路线（2026-12-30）
 
@@ -80,6 +92,8 @@ python -X utf8 scripts/hd_lint.py 你的工程.hd --profile asrpro_v5 --json
 
 ## 🎵 MP3 语音点歌
 
+> 动手前必读：`tianwen-mp3/references/19-postmortem-pointsong.md`（事故复盘，防复发）。
+
 ### 一键整理 TF 卡 + 生成配套 `.hd`
 
 源文件夹放 `歌名-歌手.mp3`，运行：
@@ -130,7 +144,7 @@ python -X utf8 scripts/hd_lint.py "D:\music\播放音乐.hd" --profile asrpro_v5
 - 选曲链顺序固定：`set_mode(0x01 单曲)` → `set_file_song(file=0, song=N)` → `start()`；**选曲前不要放 `stop()`**；
 - 播放打断：控制命令里的 `stop()` 可以保留（手动停止用）；声学层打断需在 SDK `user_config.h` 打开回声消除并 rebuild 烧录，`.hd` 改不了。
 
-详见 [tianwen-mp3/SKILL.md](tianwen-mp3/SKILL.md)、[tianwen-mp3/references/mp3-playbook.md](tianwen-mp3/references/mp3-playbook.md)。
+详见 [tianwen-mp3/SKILL.md](tianwen-mp3/SKILL.md)、[tianwen-mp3/references/mp3-playbook.md](tianwen-mp3/references/mp3-playbook.md)、[tianwen-mp3/references/19-postmortem-pointsong.md](tianwen-mp3/references/19-postmortem-pointsong.md)。
 
 ---
 
@@ -139,10 +153,10 @@ python -X utf8 scripts/hd_lint.py "D:\music\播放音乐.hd" --profile asrpro_v5
 ```text
 tianwen-block-kit/
 ├── README.md                     # 本文件
-├── AI使用指南.md                 # ★ AI 完整使用指南（v2.2）
+├── AI使用指南.md                 # ★ AI 完整使用指南（v2.3）
 ├── AI-START-HERE.md              # 一页入口与路由
 ├── SKILL.md                      # 天问Block 主技能
-├── VERSION                       # 2.2
+├── VERSION                       # 2.3
 ├── CHANGELOG.md                  # 版本记录
 ├── twen.py / twen.cmd / twen.sh  # Python 统一工具入口
 ├── scripts/
@@ -154,7 +168,8 @@ tianwen-block-kit/
 ├── tianwen-mp3/                  # ★ MP3 语音点歌子技能
 │   ├── SKILL.md
 │   ├── references/mp3-playbook.md
-│   │   ├── scripts/mp3_tool.py
+│   ├── references/19-postmortem-pointsong.md   # 点歌事故复盘（必读）
+│   ├── scripts/mp3_tool.py
 │   ├── scripts/test_mp3_tool.py
 │   └── examples/播放音乐示例.hd
 ├── references/                   # 板型块表 + 深度文档 + 扩展板总表
@@ -199,6 +214,7 @@ tianwen-block-kit/
 | 一页入口 / 任务路由 | [AI-START-HERE.md](AI-START-HERE.md) |
 | 主技能能力与约束 | [SKILL.md](SKILL.md) |
 | 语音点歌 / TF 卡整理 | [tianwen-mp3/SKILL.md](tianwen-mp3/SKILL.md) |
+| 点歌为什么总出错（复盘） | [tianwen-mp3/references/19-postmortem-pointsong.md](tianwen-mp3/references/19-postmortem-pointsong.md) |
 | 扩展板参数 / 引脚 / MP3 坑 | [references/60-aspro-expansion-board-kb.md](references/60-aspro-expansion-board-kb.md) |
 | 数据口径 | [references/55-data-counts.md](references/55-data-counts.md) |
 | 数据更新流程 | [references/56-data-update.md](references/56-data-update.md) |
@@ -223,9 +239,9 @@ python -X utf8 tianwen-mp3/scripts/test_mp3_tool.py
 
 ## 📌 版本
 
-当前版本：**2.2**（见 [VERSION](VERSION) 与 [CHANGELOG.md](CHANGELOG.md)）。
+当前版本：**2.3**（见 [VERSION](VERSION) 与 [CHANGELOG.md](CHANGELOG.md)）。
 
-历史：`v2.2`（2026-12-30，点歌路线改为根目录+0x01）→ `v2.1`（2026-12-30，合并 MP3 子技能）→ `v1.2.0`（2026-12-16）。
+历史：`v2.3`（2026-12-30，复盘入包）→ `v2.2`（2026-12-30，点歌路线改为根目录+0x01）→ `v2.1`（2026-12-30，合并 MP3 子技能）→ `v1.2.0`（2026-12-16）。
 
 ## 📄 License
 
