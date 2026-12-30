@@ -23,7 +23,7 @@
 | 显示 | 值 | 2026-12-30 实测结论 |
 |---|---|---|
 | 指定播放 | `0x00` | 配 `file=1` 文件夹路线时：**点哪首都出第 1 首**（已弃用） |
-| 单曲播放 | `0x01` | ✅ **可行**：配 `file=0` 根目录 `1.mp3`~`6.mp3`，点哪首放哪首（探针5 实测 5/6，第 6 条是 switch 缺 DO0 已修） |
+| 单曲播放 | `0x01` | ✅ **可行**：配 `file=0` 根目录 `1.mp3`~`6.mp3`，点哪首放哪首（探针5 六首全对） |
 | 单曲循环 | `0x02` | 未验证 |
 | 全文件循环 | `0x03` | 未验证 |
 | 指定文件循环 | `0x04` | 配 `file=1` 实测仍出第 1 首（已弃用） |
@@ -84,7 +84,7 @@ SD卡根目录/
 - `procedures_defnoreturn` `NAME=ASR_CODE`：`asr_lu_mp3_set_vol` + `controls_switch_case`（切换 `asr_snid`）
   - 1：set_mode(0x01) → file_song(0, song) → start()（默认 mode=single，file=0，见 2.1 硬规则）
   - 2：stop()；3：next()；4：previous()；5：volumeUp()；6：volumeDown()
-  - **switch 结构**：`<mutation elseif="N" else="1"/>`（N=命令条数）、`IF0=asr_snid`、`IF1..IFN` + `DO1..DON`、**必须有 `DO0`（else）**；缺 DO0 会让最后一条命令只回话不执行
+  - **switch 结构**：`<mutation elseif="N" else="1"/>`（N=命令条数）、`IF0=asr_snid`、`IF1..IFN` + `DO1..DON`、默认分支必须是 **`ELSE`**；`DO0` 会被生成器忽略。最后一条命令只回话时应查 `elseif` 和末尾 `IFN/DON`
 - 尾注释：`edittype="asr_pro"`、`officialLib="[]"`、`personalLib="["ASR_LU_MP3"]"`。
 
 参数：
@@ -126,7 +126,7 @@ python scripts/mp3_tool.py organize --src 源音频目录
 | 播错歌/全放第 1 首 | TF 卡用了中文文件名或放进子文件夹；或 `mode` 不是 0x01；或选曲前有 `stop()` | 根目录 `1.mp3`… + `file=0` + `0x01` + 无 stop；`check` 直接报 ERROR |
 | **点哪首都放第一首** | `file=1` 文件夹路线、或 `mode` 0x00/0x04、或带 `stop()` | 改根目录路线（见 2.1 硬规则）；`check` 报 ERROR |
 | 某首没声、别的正常 | `.hd` 的 `song` 在卡上根目录找不到对应 `N.mp3` | 对表：`song=N` ↔ 根目录 `N.mp3` |
-| 最后一条命令只回话不执行 | `controls_switch_case` 缺 `DO0` 或 `elseif` 少 1 | `elseif=命令条数`、`IF0=asr_snid`、补齐 `DO1..DON` 与 `DO0` |
+| 最后一条命令只回话不执行 | `controls_switch_case` 的 `elseif` 少 1、末尾 `IFN/DON` 缺失 | `elseif=命令条数`、`IF0=asr_snid`、补齐 `DO1..DON`；默认分支用 `ELSE` 而非 `DO0` |
 | 音量调了没用 | 把 MP3 的 0–100 与系统 vol_set 1–7 搞混 | 用 `asr_lu_mp3_set_vol` 或 volumeUp/Down |
 | 导入失败报 XML/BOM | 文件被带 BOM 或手改坏 | 另存 UTF-8 无 BOM；运行 `mp3_tool.py check` 与 `hd_lint.py` |
 

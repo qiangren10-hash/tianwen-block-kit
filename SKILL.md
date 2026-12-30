@@ -8,7 +8,7 @@ agent_created: true
 
 > **品牌声明**：本技能包是第三方社区整理的资料与工具集合，**非天问Block官方发布**，与好好搭搭 / twen51 官方无隶属或授权关系；软件与芯片文档的著作权归各自权利人。
 
-> **新版指南（2026-12-18，twen 1.3.0）**：先读同目录的 `AI使用指南.md`（v2.2）。它与本文件或 `references/` 里的旧文档（04/30/41/50 号、AI-START-HERE.md）冲突时，一律以 `AI使用指南.md` 和 `bin\twen.exe` 的实测输出为准（例如 `officialLib` 必须是 `[{"id":154,"version":"0.0.3"}]` 这样的 JSON 数组格式，块 type 与库 id 用 `twen.exe search/who/libinfo` 查询）。P0 改动后：引脚以 `scripts/data/pin_map.json` + 53 号文档为准，lint 校验以 `scripts/hd_lint.py` 为准。
+> **新版指南（2026-12-18，twen 1.3.0）**：先读同目录的 `AI使用指南.md`（v2.4）。它与本文件或 `references/` 里的旧文档（04/30/41/50 号、AI-START-HERE.md）冲突时，一律以 `AI使用指南.md` 和 `bin\twen.exe` 的实测输出为准（例如 `officialLib` 必须是 `[{"id":154,"version":"0.0.3"}]` 这样的 JSON 数组格式，块 type 与库 id 用 `twen.exe search/who/libinfo` 查询）。P0 改动后：引脚以 `scripts/data/pin_map.json` + 53 号文档为准，lint 校验以 `scripts/hd_lint.py` 为准。
 
 ## 工具入口：twen.exe（一双手，CLI + MCP，零依赖）
 

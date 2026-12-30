@@ -38,6 +38,11 @@ except Exception:
     j = {}
 check(rc == 0 and j.get("ok") is True and j.get("error_count") == 0, "check 应通过: %s %s" % (o[:200], e))
 
+# switch 默认分支必须是 ELSE；DO0 会被天问生成器忽略（2026-12-30 源码复核）
+raw_gen = open(out, encoding="utf-8").read()
+check('name="ELSE"' in raw_gen, "generate 的 switch 必须包含 ELSE 默认分支")
+check('name="DO0"' not in raw_gen, "generate 的 switch 不得使用无效 DO0 默认分支")
+
 # 反例：旧写法 file=1 + mode 0x00 必须报错（2026-12-30 实测这条路线永远出第1首）
 badmode = os.path.join(tmp, "badmode.hd")
 run([TOOL, "generate", "--out", badmode, "--folder", "1", "--song", "2", "--mode", "order", "--volume", "60"])
@@ -89,6 +94,9 @@ flat = sorted(os.listdir(rdir))
 check(flat == ["1.mp3", "2.mp3", "3.mp3"], "organize 应根目录平铺 1..3.mp3（不建子文件夹）: %s" % flat)
 rc_o, o_o, _ = run([TOOL, "check", os.path.join(root, "播放音乐.hd"), "--json"])
 check(rc_o == 0, "organize 生成的 hd 应通过 check: %s" % o_o[:200])
+raw_org = open(os.path.join(root, "播放音乐.hd"), encoding="utf-8").read()
+check('name="ELSE"' in raw_org and 'name="DO0"' not in raw_org,
+      "organize 生成的 switch 默认分支应为 ELSE 而不是 DO0")
 rc_a, o_a, e_a = run([TOOL, "organize", "--src", src_dir, "--dest", os.path.join(tmp, "d2"),
                       "--out", os.path.join(tmp, "d2.hd"), "--group-by", "artist"])
 check(rc_a == 2 and "停用" in e_a, "artist 分夹应被拒绝并提示停用: rc=%s %s" % (rc_a, e_a[:120]))

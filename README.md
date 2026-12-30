@@ -1,8 +1,8 @@
-# 天问Block AI 技能包 v2.3
+# 天问Block AI 技能包 v2.4
 
 > 让 AI 接入天问Block 图形化编程：查块 / 查库 / 查报错 / 生成与校验 `.hd` 工程，并内置 **ASRPRO V5.0 MP3 语音点歌**子技能。
 >
-> **版本：2.3**（2026-12-30）
+> **版本：2.4**（2026-12-30）
 > **品牌声明**：本仓库是第三方社区整理的资料与工具集合，**非天问Block官方发布**，与好好搭搭 / twen51 官方无隶属或授权关系。软件与芯片文档著作权归各自权利人，详见 [NOTICE](NOTICE)、[LICENSE](LICENSE)、[THIRD-PARTY.md](THIRD-PARTY.md)。
 
 ---
@@ -11,15 +11,22 @@
 
 | 版本 | 说明 | 下载 |
 |---|---|---|
-| **v2.3（Latest）** | 点歌事故复盘入包，文档/脚本防复发条款齐全 | [tianwen-block_MP3_v2.3.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.3/tianwen-block_MP3_v2.3.zip) |
+| **v2.4（Latest）** | 修正 switch 默认分支为 `ELSE`（`DO0` 无效），生成器/示例/测试/文档全量同步 | [tianwen-block_MP3_v2.4.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.4/tianwen-block_MP3_v2.4.zip) |
+| v2.3 | 点歌事故复盘入包，文档/脚本防复发条款齐全 | [tianwen-block_MP3_v2.3.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.3/tianwen-block_MP3_v2.3.zip) |
 | v2.2 | 推翻 v2.1 的「必须 0x00」结论，改为根目录 + `file=0` + `0x01` + 无 `stop()` | [tianwen-block_MP3_v2.2.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.2/tianwen-block_MP3_v2.2.zip) |
 | v1.2.0 | 早期完整包（含语料/旧工具） | [tianwen-block-kit.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v1.2.0/tianwen-block-kit.zip) |
 
-也可以直接 `git clone` 仓库，或用 `git checkout v2.2` / `git checkout v2.3` 切到对应版本。
+也可以直接 `git clone` 仓库，或用 `git checkout v2.2` / `git checkout v2.3` / `git checkout v2.4` 切到对应版本。
 
 ---
 
-## 🆕 改了什么（v2.3 / v2.2）
+## 🆕 改了什么（v2.4 / v2.3 / v2.2）
+
+### v2.4 —— 修正 switch 默认分支为 `ELSE`（2026-12-30）
+
+- 经天问生成器源码复核，`controls_switch_case` 的默认分支字段是 **`ELSE`**；此前写的 `DO0` 不会被读取。
+- 同步修改：`tianwen-mp3/scripts/mp3_tool.py`（`generate` / `organize`）、`scripts/c2hd.py`、示例工程 `tianwen-mp3/examples/播放音乐示例.hd`、`tianwen-mp3/scripts/test_mp3_tool.py`（新增 `ELSE`/无 `DO0` 断言）。
+- 文档同步：`tianwen-mp3/SKILL.md`、`mp3-playbook.md`、`19-postmortem-pointsong.md`、`AI使用指南.md`、`README.md`、`CHANGELOG.md`；并更正 2.2 关于「测试六只回话是缺 DO0」的错误归因（实际是 `elseif` 少 1、缺 `IF6/DO6`）。
 
 ### v2.3 —— 点歌事故复盘入包（2026-12-30）
 
@@ -41,7 +48,7 @@ TF 卡根目录：1.mp3 ~ 6.mp3（纯 ASCII 数字名，中文名认不到）
 
 - `tianwen-mp3/scripts/mp3_tool.py`：`generate` 默认 `--folder 0` / `--mode single`；`organize` 改为根目录平铺（`--group-by artist` 直接报错退出）；`check` 规则反转为「有 file_song 必须 mode=0x01 且 file=0」。
 - `tianwen-mp3/scripts/test_mp3_tool.py`：新增 3 项断言（默认 folder=0 / 模式 single / 带 folder 或 mode 不符即报错）。
-- `scripts/c2hd.py`：`switch` 的 `elseif="命令条数"` 改为 `elseif="命令条数" else="1"` 并补 `DO0` 占位分支——否则最后一条命令词执行不到（表现就是「只回好、不放歌」）。
+- `scripts/c2hd.py`：`switch` 的 `elseif="命令条数"` 改为 `elseif="命令条数" else="1"`，补齐末尾 `IFN/DON` 与默认 `ELSE` 分支——否则最后一条命令词执行不到（表现就是「只回好、不放歌」）。注：2.2 曾误写为 `DO0`，2.4 已更正为 `ELSE`。
 - 文档全量改写：`tianwen-mp3/SKILL.md`、`mp3-playbook.md`、`AI使用指南.md`（6.2~6.8 / 7 / 10）、`references/18`、`references/17/48/50/60`、根 `SKILL.md`、`README.md`、`CHANGELOG.md`。
 - 示例 `tianwen-mp3/examples/播放音乐示例.hd` 按新路线重新生成。
 - 其它顺手修复：`twen.py` 系工具里 `detect_twb.py` 临时导出改到系统 temp、`toolbox.py` 缺 `twb_regression.py` 时不再报错、计数快照更新为语料 152。
@@ -153,10 +160,10 @@ python -X utf8 scripts/hd_lint.py "D:\music\播放音乐.hd" --profile asrpro_v5
 ```text
 tianwen-block-kit/
 ├── README.md                     # 本文件
-├── AI使用指南.md                 # ★ AI 完整使用指南（v2.3）
+├── AI使用指南.md                 # ★ AI 完整使用指南（v2.4）
 ├── AI-START-HERE.md              # 一页入口与路由
 ├── SKILL.md                      # 天问Block 主技能
-├── VERSION                       # 2.3
+├── VERSION                       # 2.4
 ├── CHANGELOG.md                  # 版本记录
 ├── twen.py / twen.cmd / twen.sh  # Python 统一工具入口
 ├── scripts/
@@ -194,7 +201,8 @@ tianwen-block-kit/
 | `test_pin_map_regression.py` | 41 项，0 失败（V5 出厂例程 SKIP） |
 | `test_p2_features.py` | 57 项，0 失败 |
 | `gen_counts.py --check` | 一致 |
-| `tianwen-mp3/scripts/test_mp3_tool.py` | 0 失败（合并包内 + 独立/用户副本） |
+| `tianwen-mp3/scripts/test_mp3_tool.py` | 0 失败（含 `ELSE` 默认分支、无 `DO0`、默认参数与 `organize` 回归） |
+| `scripts/c2hd.py --demo` | `switch` 默认分支为 `ELSE`，无 `DO0` |
 | 端到端：假音频 `organize → check → hd_lint` | 0 error / 0 warning |
 | `hd_lint.py --profile asrpro_v5`（4 个软小枣工程） | 全部「可以导入软件」 |
 | **实机：ASRPRO V5.0 + 探针5（六首点歌）** | **六首全对**：①淘汰 ②稳稳的幸福 ③最佳损友 ④指纹 ⑤卡农 ⑥大东北（含上次只回「好」的第 6 条） |
@@ -239,9 +247,9 @@ python -X utf8 tianwen-mp3/scripts/test_mp3_tool.py
 
 ## 📌 版本
 
-当前版本：**2.3**（见 [VERSION](VERSION) 与 [CHANGELOG.md](CHANGELOG.md)）。
+当前版本：**2.4**（见 [VERSION](VERSION) 与 [CHANGELOG.md](CHANGELOG.md)）。
 
-历史：`v2.3`（2026-12-30，复盘入包）→ `v2.2`（2026-12-30，点歌路线改为根目录+0x01）→ `v2.1`（2026-12-30，合并 MP3 子技能）→ `v1.2.0`（2026-12-16）。
+历史：`v2.4`（2026-12-30，switch 默认分支改为 `ELSE`）→ `v2.3`（2026-12-30，复盘入包）→ `v2.2`（2026-12-30，点歌路线改为根目录+0x01）→ `v2.1`（2026-12-30，合并 MP3 子技能）→ `v1.2.0`（2026-12-16）。
 
 ## 📄 License
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.4] - 2026-12-30（修正 switch 默认分支：ELSE，不是 DO0）
+
+### Fixed
+- **`controls_switch_case` 默认分支字段修正**：天问生成器实际读取 `<statement name="ELSE">`，不读取 `DO0`。2.2/2.3 把默认分支写成 `DO0` 属于错误归因，`DO0` 会被静默忽略。现已统一改为 `ELSE`：
+  - `tianwen-mp3/scripts/mp3_tool.py`：`generate` / `organize` 生成的点歌工程默认分支改为 `ELSE`。
+  - `scripts/c2hd.py`：`switch` 反向生成同样改用 `ELSE`。
+  - `tianwen-mp3/examples/播放音乐示例.hd`：按 2.4 生成器重新生成，switch 默认分支为 `ELSE`。
+  - `tianwen-mp3/scripts/test_mp3_tool.py`：新增断言——`generate` 与 `organize` 生成的工程必须含 `ELSE` 且不得含 `DO0`。
+  - 同步清理文档冲突：`tianwen-mp3/SKILL.md` 的 `tf-plan` 示例改为根目录平铺（`file=0`）；`mp3_tool.py` 的 `tf-plan` 提示不再推荐已废弃的文件夹路线与已停用的 `--group-by artist`。
+- **历史归因更正**：2.2 的「测试六只回话是因为缺 DO0」更正为「`elseif` 少 1，末尾 `IF6/DO6` 缺失」；`DO0` 只是无效字段。文档同步修正：`tianwen-mp3/SKILL.md`、`tianwen-mp3/references/mp3-playbook.md`、`tianwen-mp3/references/19-postmortem-pointsong.md`、`AI使用指南.md`、`README.md`、`CHANGELOG.md`。
+
+### Verified
+- `tianwen-mp3/scripts/test_mp3_tool.py`：0 失败（含新 `ELSE`/`DO0` 断言）。
+- `c2hd.py --demo`：生成工程的 switch 分支名为 `['ELSE', 'DO1', 'DO2']`，无 `DO0`。
+- 示例工程 `check`：0 error / 0 warning。
+- 全量回归：`test_twen_kit_regression.py` 2186 项、`test_officiallib_regression.py` 19 项、`test_pin_map_regression.py` 41 项、`test_p2_features.py` 57 项、`gen_counts.py --check` 全部 0 失败。
+
 ## [2.3] - 2026-12-30（点歌事故复盘入包）
 
 ### Added
@@ -15,11 +32,11 @@
 > 2.1 写的「指定曲目必须 `set_mode 0x00`、每分支先 `stop()`、TF 卡用 `1-软小枣\` 文件夹 + `file=1`」是**错的**，以下为实机定论。
 
 ### Fixed
-- **点歌可行路线（探针5 实测 5/6 命中，V5.0 板）**：TF 卡**根目录**平铺纯 ASCII 数字名 `1.mp3`~`6.mp3` + `file=0` + `set_mode(0x01 单曲)` + `start()`，**选曲前不放 `stop()`**。
+- **点歌可行路线（探针5 实测，V5.0 板；后续已复测六首全对）**：TF 卡**根目录**平铺纯 ASCII 数字名 `1.mp3`~`6.mp3` + `file=0` + `set_mode(0x01 单曲)` + `start()`，**选曲前不放 `stop()`**。
   - 实测不可行：`file=1` 文件夹 + `0x00`/`0x04` → 点哪首都落到第 1 首；选曲前带 `stop()` → 同样恒出第 1 首；中文名 FAT32 短名（`3-最佳~1.MP3`）认不到。
 - `mp3_tool.py`：`generate` 默认 `--folder 0`、`--mode single`；`organize` 改为**根目录平铺输出 `1.mp3`/`2.mp3`…**（`--group-by artist` 停用并报错退出）；`check` 规则反转为「有 `file_song` 时必须 `mode=0x01` 且 `file=0`」。
 - `test_mp3_tool.py`：新增「默认参数生成的工程直接过 check」「organize 产出根目录平铺 1..3.mp3 且 hd 过 check」「artist 分夹被拒绝」三项断言。
-- **switch 结构 bug（生成器）**：`controls_switch_case` 的 `elseif` 少算 1、缺 `DO0`，导致每个工程**最后一条命令只回话不执行**（实测「测试六」只回「好」）。现统一 `elseif=命令条数 else="1"` + `DO0..DON`（对齐厂家例程 `elseif="21" else="1"`、IF1..21、DO0..21）。`scripts/c2hd.py` 同步修正。
+- **switch 结构 bug（生成器）**：`controls_switch_case` 的 `elseif` 少算 1，导致每个工程**最后一条命令只回话不执行**（实测「测试六」只回「好」）。现统一 `elseif=命令条数 else="1"` + `DO1..DON` + 默认 `ELSE`。**2.4 更正**：本版当时写的「缺 `DO0`」是错误归因，`DO0` 会被天问生成器忽略；正确默认分支字段是 `ELSE`。`scripts/c2hd.py` 也已同步修正。
 - 技能包文档全量改写为新结论：`tianwen-mp3/SKILL.md`、`tianwen-mp3/references/mp3-playbook.md`（模式表/硬规则/第 4 节 TF 卡/4.5/5/5.5/6/7）、`AI使用指南.md`（6.2~6.8、7、10）、`references/18-asr-lu-mp3-library.md`、`SKILL.md`、`README.md`。
 
 ## [2.1] - 2026-12-30

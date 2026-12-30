@@ -172,7 +172,7 @@ def build_hd_commands(commands, mode="single", volume=45, wake="软小枣"):
     sw = ['<block type="controls_switch_case" id="%s">' % ids(),
           '<mutation elseif="%d" else="1"></mutation>' % max(0, len(cases)),
           '<value name="IF0"><block type="asr_snid" id="%s"></block></value>' % ids(),
-          '<statement name="DO0"></statement>']
+          '<statement name="ELSE"></statement>']
     for i, st in enumerate(cases, 1):
         sw.append('<value name="IF%d">%s</value>' % (i, math_num(i, ids)))
         sw.append('<statement name="DO%d">%s</statement>' % (i, st))
@@ -429,8 +429,8 @@ def cmd_tf_plan(args):
     for n in sorted(set(x for x in names if names.count(x) > 1)):
         warns.append("出现重名文件：%s" % n)
     if seq > 30:
-        warns.append("总曲目 %d 超过 30：一个文件夹放得下但播放列表会变长；要分夹就用 --group-by artist，"
-                     "并记住分夹后 file 序号变了，.hd 里的 file 必须跟着改" % seq)
+        warns.append("总曲目 %d 超过 30：当前唯一实测可行路线是根目录平铺（file=0），建议控制在这个范围内；"
+                     "不要改回已废弃的文件夹路线或已停用的 --group-by artist" % seq)
     if args.json:
         print(json.dumps({"ok": not errors, "errors": errors, "warnings": warns, "plan": rows},
                          ensure_ascii=False, indent=1))
@@ -446,8 +446,8 @@ def cmd_tf_plan(args):
     if warns:
         print("\nWARN：")
         for x in warns: print(" -", x)
-    print("\n提示：先建「第 N 个文件夹」（示例 `1-软小枣`，别照抄成字面的 1-文件夹），"
-          "再按上表顺序逐个复制文件；序号＝复制顺序，文件名开头数字只是排序辅助，不要带一二三四五六七八九。")
+    print("\n提示：实测可行路线是 TF 卡根目录平铺 `1.mp3`、`2.mp3`…（file=0），不要建子文件夹，"
+          "不要套用 DFPlayer 的 `01/001.mp3` 规则；文件名带中文数字的请改成纯 ASCII 数字名。")
     return 0 if not errors else 1
 
 

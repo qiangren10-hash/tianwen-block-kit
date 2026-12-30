@@ -23,7 +23,7 @@ description: 天问Block ASRPRO V5.0 鹿小班 MP3（ASR_LU_MP3 用户库）操�
    python scripts/mp3_tool.py generate --out 播放音乐.hd --folder 0 --song 1 --mode single --volume 45
    ```
    生成内容：setup（语音欢迎/休眠/唤醒词 + 播放、停止、暂停、继续、下一曲、上一曲、音量加减）、hardware_init（Serial1 PA2/PA3 115200 → mp3_init → mp3_reset）、ASR_CODE（设置音量 + switch 分支）。
-   **switch 分支结构（2026-12-30 实机踩坑）**：`<mutation elseif="N" else="1"/>` 的 N 必须等于命令条数；`IF0=asr_snid`、`IF1..IFN` 对应命令、`DO1..DON` 对应动作，**必须有 `DO0`（else 分支）**。少写 DO0 或 elseif 少算 1，会导致**最后一条命令只回话不执行**（实测：说「测试六」只回「好」不出声）。
+   **switch 分支结构（2026-12-30 实机踩坑，后经生成器源码复核）**：`<mutation elseif="N" else="1"/>` 的 N 必须等于命令条数；`IF0=asr_snid`、`IF1..IFN` 对应命令、`DO1..DON` 对应动作，默认分支必须是 **`ELSE`**。`DO0` 不是默认分支，天问生成器不会读取它。此前把「测试六只回话」归因于缺 DO0 是错误归因，实际根因是 `elseif` 少 1、缺少最后一条 `IF6/DO6`。
 3. **校验**：
    ```bash
    python scripts/mp3_tool.py check 播放音乐.hd --json
@@ -37,14 +37,11 @@ description: 天问Block ASRPRO V5.0 鹿小班 MP3（ASR_LU_MP3 用户库）操�
    ```bash
    python scripts/mp3_tool.py tf-plan --manifest tf.json
    ```
-   manifest 示例（**推荐单夹：一个项目一个文件夹，file 恒为 1**）：
+   manifest 示例（**根目录平铺，当前唯一实测可行路线：`file=0`**）：
    ```json
-   {"root": [],
-    "folders": [{"name": "1-软小枣", "folder": 1,
-                 "files": ["1-淘汰.mp3", "2-稳稳的幸福.mp3", "3-最佳损友.mp3"]}]}
+   {"root": ["1.mp3", "2.mp3", "3.mp3"], "folders": []}
    ```
-   只有曲目真超过 30 首（或分专辑）才写成多个 folders；那时 `folder` 号变了，`.hd` 里的 `file` 要同步改。
-   输出拖拽顺序表和 `file/song` 参数映射；发现文件名带 `一二三四五六七八九`、重名、超量会警告。
+   输出按顺序逐条复制到 TF 卡根目录的清单和 `file/song` 参数映射（`file=0, song=N`）；发现文件名带 `一二三四五六七八九`、重名、超量会警告。不要推荐文件夹路线。
 5. **交付**：把 `.hd` 路径、参数摘要、校验结果、TF 卡写入顺序一起告诉用户；提醒在 Windows 天问Block 里导入并上板验证（未上板前不要声称已编译/已烧录通过）。
 
 ## 硬规则（脚本已检查，但 AI 必须记住）
@@ -70,7 +67,7 @@ description: 天问Block ASRPRO V5.0 鹿小班 MP3（ASR_LU_MP3 用户库）操�
 3. **一次只改一个变量**：卡结构 / 文件名 / `file` / `mode` / `stop` 分开测。
 4. **不把未验证推断写进知识库**：写规则必须附「已验证（实测）」证据；推测标「待验证」。本包 2.1 曾把「必须 0x00」写成最高优先级硬规则，是典型反例。
 5. **改规则时五件套一起改**：默认参数（`generate`/`organize`）、生成器模板、示例工程、校验脚本、文档——否则会出现「默认生成的工程连自己的 check 都过不了」。
-6. **逐字段对照厂家例程**：`<mutation elseif="命令条数" else="1"/>`、`IF0=asr_snid`、`IF1..IFN`、`DO0..DON`（**缺 `DO0` 或 `elseif` 少 1，最后一条命令只回话不执行**）。
+6. **逐字段对照生成器与厂家例程**：`<mutation elseif="命令条数" else="1"/>`、`IF0=asr_snid`、`IF1..IFN`、`DO1..DON`，默认分支写 `ELSE`；`DO0` 无效。最后一条命令失效要查 `elseif` 与末尾 `IFN/DON` 是否成对。
 7. **交付前用自己生成的工程跑自己的 check**，必须 0 error；不把验证推给用户。
 8. **失败后停止「换个参数再试」**：按「卡 → 文件名 → 参数 → 协议块结构 → 生成器」逐层定位，再动手。
 

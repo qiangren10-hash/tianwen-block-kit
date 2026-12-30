@@ -250,7 +250,7 @@
    - 控制命令：停止播放、暂停播放、继续播放、下一曲、上一曲、增大音量、减小音量。
 4. `hardware_init` 固定顺序：`serial_begin Serial1 PA_2 PA_3 115200` → `asr_lu_mp3_init` → `asr_lu_mp3_reset`。
 5. `ASR_CODE`：开头 `asr_lu_mp3_set_vol`，然后 `switch(asr_snid)`：每个点歌分支 **`set_mode(0x01)` → `file_song(0,song)` → `start()`（不放 `stop()`）**；停止=`stop()`、暂停=`pause()`、继续=`start()`、切歌=`next/previous()`。
-   switch 结构必须是 `elseif=命令条数`、`IF0=asr_snid`、`IF1..IFN` + `DO1..DON` + **`DO0`（else 空分支）**；缺 DO0 或 elseif 少 1，最后一条命令只回话不执行。
+   switch 结构必须是 `elseif=命令条数`、`IF0=asr_snid`、`IF1..IFN` + `DO1..DON` + **`ELSE`（默认空分支）**；`DO0` 不是默认分支，天问生成器不读取。缺末尾 `IFN/DON` 或 elseif 少 1，最后一条命令只回话不执行。
 6. 尾注释：`edittype="asr_pro"`、`officialLib="[]"`、`personalLib="["ASR_LU_MP3"]"`。
 
 ### 6.5 歌曲打断（两层，都要讲）
@@ -272,7 +272,7 @@
 ```json
 {"root":["1.mp3","2.mp3","3.mp3","4.mp3","5.mp3","6.mp3"],"folders":[]}
 ```
-- **2026-12-30 实机定论（探针5 实测，5/6 命中；第 6 条是 switch 缺 DO0 的生成器 bug，已修）**：
+- **2026-12-30 实机定论（探针5 实测六首全对；第 6 条最初只回话的根因是 `elseif` 少 1、缺 `IF6/DO6`，不是 DO0）**：
   **唯一可行写法 = TF 卡根目录平铺纯 ASCII 数字名 `1.mp3`~`6.mp3` + `file=0` + `set_mode(0x01)` + `start()`，选曲前不放 `stop()`。**
   - 文件夹路线（`1-软小枣\` + `file=1`）配 `0x00`/`0x04`：点哪首都出第 1 首（已废弃）。
   - 选曲前带 `stop()`：也恒出第 1 首（已废弃）。
@@ -294,7 +294,7 @@
 | 用 `mode 0x00`/`0x04` 配选曲 | 同上，全出第 1 首 | `set_mode(0x01)` |
 | 点歌分支前加 `stop()` | 同上，全出第 1 首 | 去掉 `stop()`，直接 `set_mode`→`file_song`→`start()` |
 | 套 DFPlayer `01/001` | 全部映射错乱 | 根目录 `1.mp3`、`2.mp3` |
-| switch 缺 `DO0` / `elseif` 少 1 | 最后一条命令只回话不执行 | `elseif=命令条数`、补齐 `DO0` |
+| switch `elseif` 少 1 / 缺末尾 `IFN/DON` | 最后一条命令只回话不执行 | `elseif=命令条数`、补齐 `DO1..DON`；默认分支用 `ELSE` |
 
 - 9 张 2M 板注意总音频容量，替换音频总量尽量控制在约 1.5MB 内（历史经验，以实测为准）。**TF 卡上的歌不吃芯片空间。**
 - 不在脚本里自动格式化 TF 卡；由用户手动清理/复制。
@@ -308,7 +308,7 @@
 | 播错歌/乱播 | 用了文件夹路线/中文名/`mode` 非 0x01/带 `stop()` | 根目录 `1.mp3`… + `file=0` + `0x01` + 无 stop；`check` 报 ERROR |
 | 点哪首都放第一首 | 同上（旧结论“改 0x00”已被实测推翻） | 同上，**不要**改回 0x00 |
 | 只有某一首没声 | `song=N` 但卡根目录没有 `N.mp3` | 对表：`song=N ↔ 根目录 N.mp3` |
-| 最后一条命令只回话不执行 | `controls_switch_case` 缺 `DO0` 或 `elseif` 少 1 | `elseif=命令条数`、补齐 `DO0` 与 `DO1..DON` |
+| 最后一条命令只回话不执行 | `controls_switch_case` 的 `elseif` 少 1 或末尾 `IFN/DON` 缺失 | `elseif=命令条数`、补齐 `DO1..DON`；默认分支用 `ELSE`，不要写 `DO0` |
 | 音量调了没用 | 混淆 MP3 音量 0–100 与系统 `vol_set` 1–7 | 用 `asr_lu_mp3_set_vol` 或 `volumeUp/Down` |
 | 播放中叫不应 | 未开声学回声消除打断 | 按 6.5 改 SDK `user_config.h` 后 rebuild 烧录（需用户确认） |
 | XML/BOM 导入失败 | 手改坏或带 BOM | UTF-8 无 BOM 另存，重跑 `mp3_tool.py check` + `hd_lint.py` |
@@ -324,7 +324,7 @@
 | 连续猜参数代替对照实验 | 探针 1~4 没控制单一变量，每轮只有「还是淘汰」 | 一次只动一个变量 |
 | 把未验证推断写进技能包当硬规则 | 2.1 把「必须 0x00」写进 5 份文档 + `check` 报 ERROR | 没做「对照探针 + 实机回放」只写「未验证」 |
 | 改了规则没改默认参数 | `check` 要求 `0x01/file=0`，`generate` 默认还是 `folder=1/order`，示例 `.hd` 还是旧路线 | 默认参数、模板、示例、校验、文档五件套一起改 |
-| switch 结构没逐字段对照例程 | `elseif` 少 1、缺 `DO0` → 最后一条命令只回话不执行 | `elseif=命令条数 else="1"`、补 `DO0`、IF↔DO 一一对应 |
+| switch 结构没逐字段对照生成器 | `elseif` 少 1、末尾 `IF6/DO6` 缺失 → 最后一条命令只回话不执行；另曾误把默认分支写成 `DO0` | `elseif=命令条数 else="1"`、默认分支用 `ELSE`、IF↔DO 一一对应 |
 | 校验脚本绑死旧路线 | `verify_card_vs_hd.py` 按文件夹名核对，换路线误判 | 校验脚本随路线同步重写 |
 | 把验证推给用户 | 反复让用户复测、失败后仍给新猜测 | 交付前自己跑 self-check，0 error 才交付 |
 
@@ -391,8 +391,8 @@ TF：根目录 1.mp3(淘汰) 2.mp3(稳稳的幸福) 3.mp3(最佳损友) …（�
 
 ## 11. 版本与交付物
 
-- 发布版本：`2.3`（见仓库根目录 `VERSION` / `CHANGELOG.md`；2.2 推翻 2.1 的「必须 0x00」，改为根目录 `1.mp3`… + `file=0` + `0x01` + 无 stop；2.3 把点歌事故复盘写进包）；底层工具版本：`1.3.0-p2`（`twen.py version --json` 为准）。
+- 发布版本：`2.4`（见仓库根目录 `VERSION` / `CHANGELOG.md`；2.2 推翻 2.1 的「必须 0x00」，2.3 把点歌事故复盘写进包，2.4 修正 switch 默认分支为 `ELSE` 并同步生成器/示例/测试/文档）；底层工具版本：`1.3.0-p2`（`twen.py version --json` 为准）。
 - 合并包内容：天问Block 主技能 + `references/60` 扩展板总表 + `tianwen-mp3` MP3 子技能 + 本指南 + 仓库 README/CHANGELOG。
-- GitHub 仓库：`qiangren10-hash/tianwen-block-kit`（已发布 tag 与 Release：`v2.2`、`v2.3`，`v2.3` 为 Latest）。
+- GitHub 仓库：`qiangren10-hash/tianwen-block-kit`（已发布 tag 与 Release：`v2.2`、`v2.3`、`v2.4`，`v2.4` 为 Latest）。
 - 源码包 zip：`<工作目录>/tianwen-block_含MP3_20261230.zip`（以实际最新文件名为准）。
 - 实机未完成项：P0-5 黄金测试（需 Windows 天问Block + ASRPRO V5.0 实板）、真实歌曲文件夹实测、exe 是否重打包待用户决定。

@@ -248,9 +248,9 @@ def convert(code, chip="asrpro"):
             n = len(logic['branches'])
             sw = Block("controls_switch_case").set_mutation(f'<mutation elseif="{n}" else="1"/>')
             sw.block_value("IF0", Block("asr_snid"))
-            # 厂家结构：DO0 是 else 分支，必须存在，否则末条命令词执行不到
+            # 天问生成器读取 ELSE 作为默认分支；写 DO0 会被静默忽略
             _d0 = Block("haodabit_DELAY1").shadow_value("ioinput", "math_number", "NUM", 100)
-            sw.statement("DO0", _d0)
+            sw.statement("ELSE", _d0)
             for idx, (case_val, actions) in enumerate(logic['branches'], start=1):
                 sw.block_value(f"IF{idx}", Block("math_number").field("NUM", case_val))
                 act_blocks = [Block(atype).add_action_values(vals) for atype, vals in actions]
