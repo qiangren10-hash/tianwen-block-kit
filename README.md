@@ -11,8 +11,8 @@
 
 | 版本 | 说明 | 下载 |
 |---|---|---|
-| **v2.3（Latest）** | 点歌事故复盘入包，文档/脚本防复发条款齐全 | [tianwen-block_含MP3_v2.3.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.3/tianwen-block_含MP3_v2.3.zip) |
-| v2.2 | 推翻 v2.1 的「必须 0x00」结论，改为根目录 + `file=0` + `0x01` + 无 `stop()` | [tianwen-block_含MP3_v2.2.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.2/tianwen-block_含MP3_v2.2.zip) |
+| **v2.3（Latest）** | 点歌事故复盘入包，文档/脚本防复发条款齐全 | [tianwen-block_MP3_v2.3.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.3/tianwen-block_MP3_v2.3.zip) |
+| v2.2 | 推翻 v2.1 的「必须 0x00」结论，改为根目录 + `file=0` + `0x01` + 无 `stop()` | [tianwen-block_MP3_v2.2.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v2.2/tianwen-block_MP3_v2.2.zip) |
 | v1.2.0 | 早期完整包（含语料/旧工具） | [tianwen-block-kit.zip](https://github.com/qiangren10-hash/tianwen-block-kit/releases/download/v1.2.0/tianwen-block-kit.zip) |
 
 也可以直接 `git clone` 仓库，或用 `git checkout v2.2` / `git checkout v2.3` 切到对应版本。
